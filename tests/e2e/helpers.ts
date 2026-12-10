@@ -19,7 +19,12 @@ export async function signUp(page: Page, opts: { email?: string; org?: string; n
   return email;
 }
 
+export async function signOut(page: Page): Promise<void> {
+  await page.context().clearCookies();
+}
+
 export async function signIn(page: Page, email = DEMO.email, password = DEMO.password): Promise<void> {
+  await signOut(page);
   await page.goto('/login');
   await page.getByLabel('Work email').fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);

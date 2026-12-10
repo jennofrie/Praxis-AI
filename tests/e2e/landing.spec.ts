@@ -23,6 +23,7 @@ test.describe('landing page', () => {
 
   test('reliable-change explorer reflects the real scoring engine', async ({ page }) => {
     await page.goto('/#measures');
+    await page.waitForLoadState('networkidle'); // interact only after hydration
     const verdict = page.locator('#measures [aria-live]');
     await expect(verdict).toContainText('Within measurement error');
     await page.locator('#ce-latest').fill('9');
@@ -33,6 +34,7 @@ test.describe('landing page', () => {
 
   test('funding simulator projects exhaustion when the pace is too high', async ({ page }) => {
     await page.goto('/#funding');
+    await page.waitForLoadState('networkidle'); // interact only after hydration
     await page.locator('#sim-sessions-per-fortnight').fill('5');
     await expect(page.locator('#funding [aria-live]')).toContainText('Runs out 18 October');
     await page.locator('#sim-sessions-per-fortnight').fill('3.5');
@@ -41,6 +43,7 @@ test.describe('landing page', () => {
 
   test('language guard flags and fixes terminology live', async ({ page }) => {
     await page.goto('/#compliance');
+    await page.waitForLoadState('networkidle'); // interact only after hydration
     const input = page.locator('#lint-input');
     await input.fill('The patient made significant progress.');
     await expect(page.getByText('“patient”')).toBeVisible();

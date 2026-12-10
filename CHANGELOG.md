@@ -6,6 +6,16 @@ All notable changes to Praxis. Dates are in Australian format (day month year).
 
 A ground-up rebuild into an evidence-grounded clinical workbench for NDIS allied health. Rationale: [ADR 0001](docs/adr/0001-postgres-and-app-managed-auth.md) and [ADR 0002](docs/adr/0002-retire-support-coordination-toolkit.md).
 
+### Phase 2: clinical record core
+- Participants: list (filters, search), create/edit, a 360° workspace with tabs (Overview, Goals, Session notes, Measures, Funding, Reports, Safety & consent) and a unified timeline.
+- NDIS plans and budget categories. Spend is derived from billable sessions priced against the practice's support catalogue, plus spend recorded for other providers. Per-category forecasts.
+- Goals with five-level Goal Attainment Scales, attainment reviews, and the aggregate Kiresuk–Sherman T-score (`src/domain/gas.ts`).
+- Session notes: composer with live language guard, SOAP structure, goal linking and server-side billing (price-limit and remoteness aware). Author-only editing and signing. Blocking language prevents signing. Signed notes are locked; amendments are appended.
+- Consent register (AI processing, information sharing, service agreement, telehealth) with expiry states. Risk register with severity, monitoring and resolution, and a 24-hour NDIS Commission prompt for reportable incidents. Care team (internal and external).
+- ⌘K palette searches participants by name or NDIS number.
+- Deterministic, idempotent synthetic seed: 4 clinicians, 12 participants, 169 sessions and 67 measures, plus an isolation-check organisation.
+- Tests: server actions against the real database (billing, goal-link filtering, sign/lock/amend, author-only signing, cross-tenant attachment) and an E2E record flow including a cross-organisation 404.
+
 ### Phase 1: landing, login, signup
 - New landing page with four interactive demonstrations, each running the production engines in the browser: an animated evidence chain (note → goal and measure links → reliable change → cited report sentence), a reliable-change explorer, a funding simulator, and a live language guard.
 - Split-screen login and signup with an animated outcome trajectory, inline validation (first error per field), a password-strength meter and an open-redirect-safe `next` parameter.
