@@ -1,0 +1,26 @@
+# Local development database for Praxis.
+# These credentials are for a disposable local container only. Never reuse them in a hosted environment.
+name: praxis
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: praxis-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: praxis
+      POSTGRES_USER: praxis
+      POSTGRES_PASSWORD: praxis_local_owner
+      PRAXIS_APP_PASSWORD: praxis_local_app
+      TZ: Australia/Sydney
+    ports:
+      - "54329:5432"
+    volumes:
+      - praxis-db-data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U praxis -d praxis"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  praxis-db-data:

@@ -45,3 +45,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local database / tooling
+supabase/.temp/
+/test-results/
+/playwright-report/
+/blob-report/

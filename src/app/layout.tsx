@@ -1,33 +1,40 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import { AIProviderProvider } from "@/components/providers/AIProviderContext";
-import { AdminProvider } from "@/components/providers/AdminContext";
+import type { Metadata, Viewport } from 'next';
+import { Fraunces, Geist, Geist_Mono } from 'next/font/google';
+import './globals.css';
 
-const inter = Inter({ subsets: ["latin"] });
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  variable: '--font-fraunces',
+  axes: ['SOFT', 'WONK', 'opsz'],
+  display: 'swap',
+});
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' });
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: "Praxis AI",
-  description: "Clinical documentation platform for NDIS practitioners",
+  title: { default: 'Praxis — the clinical workbench for NDIS allied health', template: '%s · Praxis' },
+  description:
+    'Praxis turns the participant record into evidence-locked NDIS reports. Outcome measures with reliable change, funding forecasts, compliance checks and a caseload agent for OTs, psychologists, physiotherapists and speech pathologists.',
+  applicationName: 'Praxis',
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f5f3ee' },
+    { media: '(prefers-color-scheme: dark)', color: '#0c0f16' },
+  ],
+};
+
+// Applies the saved theme before first paint, so the page never flashes.
+const themeScript = `(function(){try{var t=localStorage.getItem('praxis-theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark')}catch(e){}})()`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-50 antialiased`}>
-        <ThemeProvider>
-          <AdminProvider>
-            <AIProviderProvider>
-              {children}
-            </AIProviderProvider>
-          </AdminProvider>
-        </ThemeProvider>
-      </body>
+    <html lang="en-AU" suppressHydrationWarning className={`${fraunces.variable} ${geist.variable} ${geistMono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-dvh">{children}</body>
     </html>
   );
 }
