@@ -36,7 +36,7 @@ export default async function MeasuresPage() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-left text-[13.5px]">
                 <thead>
-                  <tr className="border-b border-line text-xs uppercase tracking-wide text-ink-3">
+                  <tr className="border-b border-hair text-xs uppercase tracking-wide text-ink-3">
                     <th className="px-5 py-3 font-medium">Date</th>
                     <th className="px-3 py-3 font-medium">Participant</th>
                     <th className="px-3 py-3 font-medium">Instrument</th>
@@ -46,7 +46,7 @@ export default async function MeasuresPage() {
                 </thead>
                 <tbody>
                   {recent.map((m) => (
-                    <tr key={m.id} className="border-b border-line last:border-0 hover:bg-surface-2/50">
+                    <tr key={m.id} className="border-b border-hair last:border-0 hover:bg-white/[0.05]">
                       <td className="numeric whitespace-nowrap px-5 py-2.5 text-ink-3">{fmtDate(m.administeredOn)}</td>
                       <td className="px-3 py-2.5">
                         <Link href={`/app/measures/${m.id}`} className="font-medium text-ink hover:underline">
@@ -70,7 +70,7 @@ export default async function MeasuresPage() {
         </Card>
         <Card>
           <CardHeader eyebrow="Library" title="Instruments" description="All are public domain or free for clinical use." />
-          <CardBody className="divide-y divide-line py-0">
+          <CardBody className="divide-y divide-hair py-0">
             {INSTRUMENT_LIST.map((i) => (
               <div key={i.id} className="py-3.5">
                 <div className="flex items-baseline justify-between">

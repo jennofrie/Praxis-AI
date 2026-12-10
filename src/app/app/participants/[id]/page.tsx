@@ -67,7 +67,7 @@ export default async function ParticipantOverview({ params, searchParams }: { pa
               </Link>
             }
           />
-          <CardBody className="divide-y divide-line py-1">
+          <CardBody className="divide-y divide-hair py-1">
             {plan?.budgets.length ? plan.budgets.map((b) => <BudgetForecastRow key={b.id} budget={b} plan={plan} asOf={today} compact />) : <p className="py-4 text-[13px] text-ink-3">No budget categories yet.</p>}
           </CardBody>
         </Card>

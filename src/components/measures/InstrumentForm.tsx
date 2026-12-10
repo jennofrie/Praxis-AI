@@ -51,7 +51,7 @@ export function InstrumentForm({ participantId, instrumentId, today }: { partici
                       value={seconds}
                       onChange={(e) => setSeconds(e.target.value)}
                       placeholder="e.g. 12.4"
-                      className="numeric mt-1.5 h-14 w-full rounded-xl border border-line-strong bg-surface px-4 text-[24px] text-ink outline-none focus:border-transparent focus:ring-2 focus:ring-ink/80"
+                      className="numeric mt-1.5 h-14 w-full rounded-xl border border-hair-strong bg-white/[0.03] px-4 text-[24px] text-ink outline-none focus:border-sky/60 focus:ring-2 focus:ring-sky/25"
                     />
                   </div>
                   <ul className="space-y-1.5 self-center text-[12.5px] text-ink-3">
@@ -66,7 +66,7 @@ export function InstrumentForm({ participantId, instrumentId, today }: { partici
                   </ul>
                 </div>
               ) : (
-                <ol className="divide-y divide-line">
+                <ol className="divide-y divide-hair">
                   {inst.items.map((item, i) => (
                     <li key={item.id} className={cn('px-6 py-4', answers[i] === null && state.error ? 'bg-danger-soft/40' : '')}>
                       <fieldset>
@@ -80,7 +80,7 @@ export function InstrumentForm({ participantId, instrumentId, today }: { partici
                               key={o.value}
                               className={cn(
                                 'flex min-h-10 cursor-pointer items-center gap-2 rounded-full border px-3 py-2 text-[12.5px] leading-snug transition-colors',
-                                answers[i] === o.value ? 'border-ink bg-ink text-bg' : 'border-line-strong text-ink-2 hover:bg-surface-2',
+                                answers[i] === o.value ? 'glass-active border-transparent text-white' : 'border-hair-strong text-ink-2 hover:bg-white/[0.05]',
                               )}
                             >
                               <input
@@ -91,7 +91,7 @@ export function InstrumentForm({ participantId, instrumentId, today }: { partici
                                 onChange={() => setAnswers((a) => a.map((v, j) => (j === i ? o.value : v)))}
                                 className="sr-only"
                               />
-                              <span className={cn('numeric shrink-0 text-[11px]', answers[i] === o.value ? 'text-bg/70' : 'text-ink-3')}>{o.value}</span>
+                              <span className={cn('numeric shrink-0 text-[11px]', answers[i] === o.value ? 'text-white/70' : 'text-ink-3')}>{o.value}</span>
                               {o.label}
                             </label>
                           ))}
@@ -121,7 +121,7 @@ export function InstrumentForm({ participantId, instrumentId, today }: { partici
             <CardHeader eyebrow="Score" title={preview ? `${preview.total}${inst.unit ?? ''} · ${preview.band.label}` : inst.kind === 'timed' ? 'Enter the time' : `${answered} of ${inst.items.length} answered`} />
             <CardBody className="space-y-4">
               {inst.kind !== 'timed' ? (
-                <div className="h-1.5 overflow-hidden rounded-full bg-surface-3">
+                <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
                   <div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${(answered / inst.items.length) * 100}%` }} />
                 </div>
               ) : null}

@@ -104,7 +104,7 @@ export default async function SessionPage({ params, searchParams }: { params: Pr
                     ] as const
                   ).map(([k, label]) =>
                     s.soap?.[k] ? (
-                      <div key={k} className="rounded-2xl bg-surface-2/60 p-4">
+                      <div key={k} className="rounded-2xl bg-white/[0.03] p-4">
                         <dt className="eyebrow">{label}</dt>
                         <dd className="mt-1.5 whitespace-pre-line text-[13.5px] leading-relaxed text-ink">{s.soap[k]}</dd>
                       </div>
@@ -114,7 +114,7 @@ export default async function SessionPage({ params, searchParams }: { params: Pr
               ) : null}
               {s.aiStructured ? <p className="text-[12px] text-ink-3">SOAP structure drafted with AI assistance and reviewed by the clinician before signing.</p> : null}
               {s.status === 'signed' ? (
-                <div className="border-t border-line pt-4 text-[12.5px] text-ink-3">
+                <div className="border-t border-hair pt-4 text-[12.5px] text-ink-3">
                   Electronically signed by <span className="text-ink-2">{s.signedByName}</span> · {fmtDateTime(s.signedAt)}
                 </div>
               ) : null}

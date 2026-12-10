@@ -70,8 +70,8 @@ export function SignupForm() {
               <span
                 key={n}
                 className={cn(
-                  'h-[3px] flex-1 rounded-full bg-surface-3 transition-colors',
-                  st.score >= n && (st.score <= 1 ? 'bg-danger' : st.score === 2 ? 'bg-caution' : 'bg-ink'),
+                  'h-[3px] flex-1 rounded-full bg-white/10 transition-colors',
+                  st.score >= n && (st.score <= 1 ? 'bg-danger' : st.score === 2 ? 'bg-caution' : 'bg-positive'),
                 )}
               />
             ))}

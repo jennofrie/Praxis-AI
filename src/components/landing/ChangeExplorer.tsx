@@ -36,7 +36,7 @@ export function ChangeExplorer() {
   const set = (which: 0 | 1, v: number) => setVals((s) => ({ ...s, [id]: which === 0 ? [v, curr] : [base, v] }));
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-6 shadow-soft md:p-8">
+    <div className="rounded-2xl border border-hair bg-white/[0.03] p-6 md:p-8">
       <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Instrument">
         {CHOICES.map((c) => (
           <button
@@ -46,7 +46,7 @@ export function ChangeExplorer() {
             onClick={() => setId(c.id)}
             className={cn(
               'rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors',
-              c.id === id ? 'border-ink bg-ink text-bg' : 'border-line-strong text-ink-2 hover:bg-surface-2',
+              c.id === id ? 'glass-active border-transparent text-white' : 'border-hair-strong text-ink-2 hover:bg-white/[0.05]',
             )}
           >
             {getInstrument(c.id).shortName}
@@ -60,10 +60,10 @@ export function ChangeExplorer() {
           {bands.map((b) => (
             <div
               key={b.label}
-              className="h-full border-r border-surface last:border-0"
+              className="h-full border-r border-[#03060c]/70 last:border-0"
               style={{
                 width: `${pos(b.hi) - pos(b.lo)}%`,
-                background: `color-mix(in srgb, var(--${b.level >= 3 ? 'danger' : b.level === 2 ? 'caution' : b.level === 1 ? 'caution' : 'positive'}) ${8 + b.level * 6}%, var(--surface-2))`,
+                background: `color-mix(in srgb, var(--${b.level >= 3 ? 'danger' : b.level === 2 ? 'caution' : b.level === 1 ? 'caution' : 'positive'}) ${26 + b.level * 9}%, transparent)`,
               }}
               title={b.label}
             />
@@ -90,7 +90,7 @@ export function ChangeExplorer() {
           'mt-6 rounded-2xl border px-4 py-3.5',
           change.direction === 'improved' && 'border-positive/30 bg-positive-soft',
           change.direction === 'deteriorated' && 'border-danger/30 bg-danger-soft',
-          change.direction === 'no-reliable-change' && 'border-line bg-surface-2',
+          change.direction === 'no-reliable-change' && 'border-hair bg-white/[0.03]',
         )}
       >
         <div
@@ -113,7 +113,7 @@ export function ChangeExplorer() {
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
 function Marker({ at, label, tone, below }: { at: number; label: string; tone: 'ink' | 'positive' | 'danger'; below?: boolean }) {
-  const color = tone === 'positive' ? 'bg-positive' : tone === 'danger' ? 'bg-danger' : 'bg-ink';
+  const color = tone === 'positive' ? 'bg-positive' : tone === 'danger' ? 'bg-danger' : 'bg-white';
   return (
     <div className="absolute top-0 h-12 -translate-x-1/2 transition-[left] duration-300" style={{ left: `${at}%` }}>
       <div className={cn('mx-auto mt-2.5 h-7 w-[3px] rounded-full', color)} />

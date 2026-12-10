@@ -1,9 +1,9 @@
 import { forwardRef, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { cn } from '@/lib/cn';
 
-// Motionsites inputs: pill fields with a hairline border and an ink focus ring.
+// NEURAL inputs: dark glass pills with a steel hairline and the sky focus ring.
 const control =
-  'w-full border border-line-strong bg-surface text-[15px] text-ink placeholder:text-ink-3 transition-[border,box-shadow] outline-none focus:border-transparent focus:ring-2 focus:ring-ink/80 disabled:bg-surface-2 disabled:opacity-70 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger/40';
+  'w-full border border-hair bg-white/[0.035] text-[15px] text-ink placeholder:text-ink-3 transition-[border,box-shadow,background] outline-none hover:border-hair-strong focus:border-sky/60 focus:bg-white/[0.05] focus:ring-2 focus:ring-sky/25 disabled:opacity-60 aria-[invalid=true]:border-danger/70 aria-[invalid=true]:ring-danger/25';
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...props }, ref) {
   return <input ref={ref} className={cn(control, 'h-12 rounded-full px-5', className)} {...props} />;
@@ -37,7 +37,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
 
 export function Label({ htmlFor, children, className }: { htmlFor?: string; children: ReactNode; className?: string }) {
   return (
-    <label htmlFor={htmlFor} className={cn('block text-sm font-medium text-ink', className)}>
+    <label htmlFor={htmlFor} className={cn('block text-[13.5px] font-[506] text-feat', className)}>
       {children}
     </label>
   );

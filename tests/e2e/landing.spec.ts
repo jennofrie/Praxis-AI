@@ -1,19 +1,36 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('landing page', () => {
-  test('renders one h1, working anchors and no console errors', async ({ page }) => {
+  test('renders the NEURAL hero: one h1, nav, panels, looping muted video, no console errors', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    page.on('console', (m) => m.type() === 'error' && !/cloudfront|media|net::/i.test(m.text()) && errors.push(m.text()));
     await page.goto('/');
     await expect(page.locator('h1')).toHaveCount(1);
-    // The headline types itself out; its accessible name is the full sentence from the first frame.
-    await expect(page.locator('h1')).toHaveAttribute('aria-label', 'your notes, become the report.');
-    await expect(page.getByRole('link', { name: /start a practice workspace/i }).first()).toHaveAttribute('href', '/signup');
-    for (const id of ['spade-hero', 'reports', 'measures', 'funding', 'compliance', 'safety']) {
+    await expect(page.locator('h1')).toContainText('Evidence-Locked NDIS Reports');
+    await expect(page.getByRole('link', { name: 'Create practice' })).toHaveAttribute('href', '/signup');
+    await expect(page.getByRole('link', { name: /open workspace/i })).toHaveAttribute('href', '/login');
+    for (const id of ['hero', 'reports', 'measures', 'funding', 'compliance']) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
+    const video = page.locator('video.art');
+    await expect(video).toHaveAttribute('muted', '');
+    await expect(video).toHaveAttribute('loop', '');
+    await expect(video).toHaveAttribute('autoplay', '');
+    await expect(video).toHaveAttribute('playsinline', '');
     expect(errors).toEqual([]);
+  });
+
+  test('the page never scrolls, and nav links open and close the demo panels', async ({ page, isMobile }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    expect(await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)).toBeLessThanOrEqual(1);
+    await expect(page.locator('#measures')).toBeHidden();
+    if (isMobile) await page.locator('label.burger').click();
+    await page.locator('#product').click(); // the visible glyph span inside the nav link
+    await expect(page.locator('#measures')).toBeVisible();
+    await page.locator('#measures').getByRole('link', { name: 'Close' }).click();
+    await expect(page.locator('#measures')).toBeHidden();
   });
 
   test('has no horizontal overflow', async ({ page }) => {
@@ -52,16 +69,6 @@ test.describe('landing page', () => {
     await expect(input).toHaveValue('The participant made significant progress.');
     await input.fill('Sam made progress, from 5 prompts to 2.');
     await expect(page.getByText(/Clean\. Person-first/)).toBeVisible();
-  });
-
-  test('service pills open the chosen workspace area after sign-in', async ({ page }) => {
-    await page.goto('/');
-    await page.waitForLoadState('networkidle');
-    await page.getByRole('button', { name: 'Outcome measures' }).click();
-    await expect(page.getByRole('button', { name: 'Outcome measures' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByText('Ready to open: Outcome measures')).toBeVisible();
-    await page.getByRole('button', { name: /let.s go/i }).click();
-    await expect(page).toHaveURL(/\/login\?next=%2Fapp%2Fmeasures%2Fnew/);
   });
 
   test('captures a full-page screenshot for visual review', async ({ page }, info) => {

@@ -41,13 +41,13 @@ export default async function FundingTab({ params }: { params: Promise<{ id: str
             description={`${PLAN_MANAGEMENT[plan.management]}${plan.reassessmentDate ? ` · reassessment ${fmtDate(plan.reassessmentDate)}` : ''}`}
             action={<Badge tone={plan.status === 'active' ? 'positive' : 'caution'}>{plan.status.replace('_', ' ')}</Badge>}
           />
-          <CardBody className="divide-y divide-line py-0">
+          <CardBody className="divide-y divide-hair py-0">
             {plan.budgets.map((b) => {
               const f = forecastFor(b, plan, today);
               return (
                 <div key={b.id} className="py-2">
                   <BudgetForecastRow budget={b} plan={plan} asOf={today} />
-                  <div className="grid gap-4 rounded-2xl bg-surface-2/60 p-4 text-[12.5px] sm:grid-cols-4">
+                  <div className="grid gap-4 rounded-2xl bg-white/[0.03] p-4 text-[12.5px] sm:grid-cols-4">
                     <Metric label="This practice" value={`${formatMoney(b.practiceSpentCents, { cents: false })} · ${b.practiceSessions} sessions`} />
                     <Metric label="Burn per week" value={formatMoney(f.burnPerWeekCents, { cents: false })} />
                     <Metric label="Remaining" value={formatMoney(Math.max(0, f.remainingCents), { cents: false })} />

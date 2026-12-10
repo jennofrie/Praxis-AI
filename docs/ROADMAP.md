@@ -15,7 +15,7 @@ Each phase ends on a **gate**: `npm run check` is green, the phase's E2E specs p
 | 4 | Deterministic intelligence: funding forecaster, Compliance Guard, attention engine, Today | ✅ Done |
 | 5 | AI layer: providers + consent gate + provenance, Note Structurer, Report Studio, Caseload Agent | ✅ Done |
 | 6 | Hardening and release: security review, full E2E, accessibility, docs, summary artifact, PR | ✅ Done |
-| 6.1 | Design: Motionsites system (QC-Voice-Agent) across landing, auth and every workspace tab; hero media sync; docs and screenshots | ✅ Done |
+| 6.1 | Design: Motionsites NEURAL across landing (built to spec), sign-in and every workspace tab; docs and screenshots | ✅ Done |
 
 ## Later (not scheduled)
 

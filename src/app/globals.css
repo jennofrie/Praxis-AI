@@ -1,103 +1,44 @@
 @import "tailwindcss";
 
 /*
- * Praxis design tokens: the Motionsites system (as used in QC-Voice-Agent).
- * White canvas, near-black display type set light and tight, a forest ink,
- * moss as the one accent, sage greys for secondary text, hairline mist borders,
- * pill controls and 16px cards. No drop shadows on content; depth comes from space.
- * Components use semantic tokens only (bg-surface, text-ink-2, border-line …), never raw hex.
+ * Praxis design tokens: the Motionsites "NEURAL" system, carried from the landing page
+ * into sign-in and every workspace page. Deep navy ground, white type in Sora variable at
+ * the spec's fractional weights, a cool sub-grey, hairlines in pale steel, and glass that is
+ * warm on its left edge and cool on its right, echoing the gold and blue light of the footage.
+ * Components use semantic tokens (bg-surface, text-ink-2, border-line …), never raw hex.
+ * The landing page's own layout lives in src/app/neural.css.
  */
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #fafbf9; /* paper */
-  --surface-3: #f1f3f1; /* mist */
-  --line: #eef1ee;
-  --line-strong: #e2e7e2;
-  --ink-display: #0a0a0a;
-  --ink: #1c2e1e;
-  --ink-2: #5a635a; /* sage-600 */
-  --ink-3: #6e7c6e; /* sage-500, darkened slightly for AA on white */
-  --accent: #4d6d47; /* moss */
-  --accent-hover: #3f5b3a;
-  --accent-soft: #eef2ed;
-  --accent-ink: #ffffff;
-  --selection: #eaece9;
-  --positive: #1a7f37;
-  --positive-soft: #eaf5ec;
-  --caution: #9a6700;
-  --caution-soft: #fbf3e0;
-  --danger: #b42318;
-  --danger-soft: #fdf1ef;
-  --info: #2f6fd0;
-  --info-soft: #eef4fc;
-  --focus: #4d6d47;
-  --shadow-color: 28 46 30;
-  color-scheme: light;
-}
-
-/* Night: the same system in forest tones. The landing and auth pages stay light (see .light-scope). */
-.dark {
-  --bg: #0d110e;
-  --surface: #111612;
-  --surface-2: #151b16;
-  --surface-3: #1b231c;
-  --line: #1f2820;
-  --line-strong: #2b372c;
-  --ink-display: #f4f6f3;
-  --ink: #e6ebe5;
-  --ink-2: #a7b2a6;
-  --ink-3: #849184;
-  --accent: #9dbb94;
-  --accent-hover: #b4cdac;
-  --accent-soft: #1b2a1b;
-  --accent-ink: #0d110e;
-  --selection: #26332a;
-  --positive: #7ec795;
-  --positive-soft: #142219;
-  --caution: #d9b25c;
-  --caution-soft: #2a2414;
-  --danger: #ec8a7f;
-  --danger-soft: #2c1714;
-  --info: #8cb4ec;
-  --info-soft: #152131;
-  --focus: #9dbb94;
-  --shadow-color: 0 0 0;
+  --bg: #03060c;
+  --surface: #080d16;
+  --surface-2: #0c121d;
+  --surface-3: #131a27;
+  --line: #182030;
+  --line-strong: #253046;
+  --ink-display: #ffffff;
+  --ink: #eef2f8;
+  --ink-2: #a2a9b8; /* NEURAL --sub */
+  --ink-3: #7f8899;
+  --feat: #e2ebf5;
+  --accent: #e9c891; /* the warm edge of the glass */
+  --accent-hover: #f3d9ae;
+  --accent-soft: #1c1912;
+  --accent-ink: #03060c;
+  --sky: #9fd2ff; /* the cool edge */
+  --positive: #74d3a2;
+  --positive-soft: #0d1f17;
+  --caution: #f0c46c;
+  --caution-soft: #221c0e;
+  --danger: #ff8f80;
+  --danger-soft: #261212;
+  --info: #8fc3ff;
+  --info-soft: #0e1a2b;
+  --focus: #9fe0ff; /* NEURAL focus ring */
+  --hair: rgba(196, 214, 232, 0.16); /* NEURAL --hair, softened for dense UI */
+  --hair-strong: rgba(196, 214, 232, 0.32);
+  --veil: 6, 10, 18;
   color-scheme: dark;
-}
-
-/* Marketing and sign-in pages are always the light Motionsites canvas. */
-.light-scope {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #fafbf9;
-  --surface-3: #f1f3f1;
-  --line: #eef1ee;
-  --line-strong: #e2e7e2;
-  --ink-display: #0a0a0a;
-  --ink: #1c2e1e;
-  --ink-2: #5a635a;
-  --ink-3: #6e7c6e;
-  --accent: #4d6d47;
-  --accent-hover: #3f5b3a;
-  --accent-soft: #eef2ed;
-  --accent-ink: #ffffff;
-  --selection: #eaece9;
-  --positive: #1a7f37;
-  --positive-soft: #eaf5ec;
-  --caution: #9a6700;
-  --caution-soft: #fbf3e0;
-  --danger: #b42318;
-  --danger-soft: #fdf1ef;
-  --info: #2f6fd0;
-  --info-soft: #eef4fc;
-  --focus: #4d6d47;
-  color-scheme: light;
-  background: var(--bg);
-  color: var(--ink);
 }
 
 @theme inline {
@@ -111,10 +52,12 @@
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
+  --color-feat: var(--feat);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
   --color-accent-ink: var(--accent-ink);
+  --color-sky: var(--sky);
   --color-positive: var(--positive);
   --color-positive-soft: var(--positive-soft);
   --color-caution: var(--caution);
@@ -123,42 +66,48 @@
   --color-danger-soft: var(--danger-soft);
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
+  --color-hair: var(--hair);
+  --color-hair-strong: var(--hair-strong);
 
-  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sora), "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-sora), "Sora", system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
 
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-xl: 22px;
 
-  --shadow-soft: 0 0 0 0 transparent;
-  --shadow-lift: 0 30px 80px -24px rgb(var(--shadow-color) / 0.18), 0 0 0 1px rgb(var(--shadow-color) / 0.05);
+  --shadow-lift: 0 14px 38px rgba(2, 6, 14, 0.55), 0 0 0 1px rgba(196, 214, 232, 0.08);
 
-  --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-rise: en-lift 0.7s cubic-bezier(0.25, 0.8, 0.35, 1) both;
   --animate-fade: fade 0.5s ease both;
 }
 
-@keyframes rise {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: none; }
+/* NEURAL entrance keyframes: only independent properties, never `transform`. */
+@keyframes en-wipe {
+  from { clip-path: inset(-0.78em 0 calc(100% + 0.78em) 0); translate: 0 9px; }
+  to { clip-path: inset(-0.78em 0 -0.78em 0); translate: 0 0; }
+}
+@keyframes en-lift {
+  from { opacity: 0; translate: 0 9px; }
+}
+@keyframes en-settle {
+  from { opacity: 0; translate: 0 6px; scale: 0.99; }
+}
+@keyframes en-draw {
+  from { scale: 1 0; }
 }
 @keyframes fade {
   from { opacity: 0; }
-  to { opacity: 1; }
 }
 @keyframes draw {
   to { stroke-dashoffset: 0; }
 }
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
 @keyframes pop {
-  0% { transform: scale(0); opacity: 0; }
-  70% { transform: scale(1.15); opacity: 1; }
-  100% { transform: scale(1); }
+  0% { scale: 0; opacity: 0; }
+  70% { scale: 1.15; opacity: 1; }
+  100% { scale: 1; }
 }
 @keyframes pulse-ring {
   0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 45%, transparent); }
@@ -170,25 +119,31 @@
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+    text-rendering: geometricPrecision;
+    background: var(--bg);
   }
   body {
-    background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-feature-settings: "cv11", "ss01", "ss03";
+    font-weight: 400;
+    background:
+      radial-gradient(1100px 640px at 8% -12%, rgba(255, 214, 160, 0.075), transparent 62%),
+      radial-gradient(1000px 700px at 104% 112%, rgba(120, 176, 246, 0.085), transparent 62%),
+      var(--bg);
+    background-attachment: fixed;
   }
   ::selection {
-    background: var(--selection);
-    color: var(--ink);
+    background: rgba(159, 224, 255, 0.24);
+    color: #ffffff;
   }
   :focus-visible {
     outline: 2px solid var(--focus);
-    outline-offset: 2px;
-    border-radius: 9999px;
+    outline-offset: 3px;
+    border-radius: 6px;
   }
   h1, h2, h3 {
     text-wrap: balance;
+    font-weight: 424;
   }
   p {
     text-wrap: pretty;
@@ -196,50 +151,164 @@
   * {
     border-color: var(--line);
   }
+  input[type="range"] {
+    accent-color: var(--accent);
+  }
 }
 
 @layer components {
-  /* Small, calm label. Sentence case; no shouty tracking. */
+  /* Full-bleed NEURAL footage and veil for the sign-in pages (the landing has its own in neural.css). */
+  .backdrop-art {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+    background: #03060c;
+  }
+  .backdrop-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(80% 70% at 50% 50%, rgba(var(--veil), 0.55) 0%, rgba(var(--veil), 0.3) 55%, rgba(var(--veil), 0.12) 100%),
+      linear-gradient(180deg, rgba(var(--veil), 0.3) 0%, rgba(var(--veil), 0) 22%, rgba(var(--veil), 0) 70%, rgba(var(--veil), 0.5) 100%);
+  }
+
+  /* Labels: Sora at the NEURAL feature weight, quiet sub-grey. */
   .eyebrow {
-    font-family: var(--font-sans);
     font-size: 0.8125rem;
-    font-weight: 450;
-    letter-spacing: 0;
+    font-weight: 534;
+    letter-spacing: 0.01em;
     color: var(--ink-3);
   }
-  /* Motionsites display type: light weight, tight tracking, near-black. */
+  /* Display type: Sora 424, white, near-neutral tracking (the h1 recipe). */
   .display {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.035em;
+    font-weight: 424;
+    letter-spacing: -0.006em;
     color: var(--ink-display);
-    font-feature-settings: "cv11", "ss01", "ss03", "tnum" 0;
   }
   .numeric {
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.01em;
   }
   .mono {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
+
+  /* The NEURAL brand word: wide tracking at weight 531. */
+  .brand-word {
+    font-weight: 531;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-display);
+  }
+
+  /* Glass panel: the burger-panel recipe at card scale. Used by Card, dialogs, the sidebar. */
+  .glass {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.02) 100%),
+      linear-gradient(90deg, rgba(255, 226, 178, 0.035) 0%, rgba(150, 196, 244, 0.035) 100%),
+      rgba(8, 13, 22, 0.78);
+    border: 1px solid rgba(196, 214, 232, 0.11);
+    box-shadow: inset 0 1px 0 rgba(255, 251, 242, 0.05), 0 18px 44px -28px rgba(2, 6, 14, 0.9);
+  }
+  .glass-blur {
+    -webkit-backdrop-filter: blur(26px) saturate(0.45);
+    backdrop-filter: blur(26px) saturate(0.45);
+  }
+  /* Overlay glass (palette, menus, landing panels): denser, blurred. */
+  .glass-overlay {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.045) 100%),
+      linear-gradient(90deg, rgba(255, 226, 178, 0.06) 0%, rgba(150, 196, 244, 0.06) 100%),
+      linear-gradient(180deg, rgba(6, 12, 22, 0.78) 0%, rgba(6, 12, 22, 0.86) 100%);
+    -webkit-backdrop-filter: blur(26px) saturate(0.45);
+    backdrop-filter: blur(26px) saturate(0.45);
+    border: 1px solid rgba(196, 214, 232, 0.2);
+    box-shadow: 0 14px 38px rgba(2, 6, 14, 0.55);
+  }
+
+  /* The CTA glass: three stacked gradients plus a masked gold-to-blue hairline. */
+  .glass-cta {
+    position: relative;
+    isolation: isolate;
+    color: #ffffff;
+    background:
+      linear-gradient(180deg, rgba(6, 12, 22, 0) 45%, rgba(6, 12, 22, 0.12) 78%, rgba(6, 12, 22, 0.28) 100%),
+      linear-gradient(90deg, rgba(255, 226, 178, 0.17) 0%, rgba(255, 236, 208, 0.07) 22%, rgba(176, 206, 238, 0.03) 55%, rgba(150, 196, 244, 0.09) 100%),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.17) 12%, rgba(255, 255, 255, 0.11) 26%, rgba(255, 255, 255, 0.07) 42%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.04) 80%, rgba(255, 255, 255, 0.04) 100%);
+    -webkit-backdrop-filter: blur(26px) saturate(0.45);
+    backdrop-filter: blur(26px) saturate(0.45);
+    box-shadow:
+      0 -2px 20px rgba(255, 224, 176, 0.14),
+      0 0 34px rgba(168, 204, 252, 0.1),
+      inset 0 1.5px 0 0 rgba(255, 251, 242, 0.45);
+    transition: box-shadow 0.2s ease, translate 0.2s ease, filter 0.2s ease;
+  }
+  .glass-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(255, 252, 246, 0.95) 0%, rgba(255, 252, 246, 0.2) 45%, rgba(255, 252, 246, 0) 78%),
+      linear-gradient(90deg, rgba(255, 228, 182, 0.95) 0%, rgba(250, 236, 210, 0.7) 12%, rgba(226, 230, 234, 0.03) 32%, rgba(214, 226, 240, 0.02) 62%, rgba(200, 228, 250, 0.7) 90%, rgba(186, 224, 247, 0.95) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  .glass-cta:hover:not(:disabled) {
+    translate: 0 -1px;
+    filter: brightness(1.08);
+    box-shadow:
+      0 -2px 24px rgba(255, 224, 176, 0.22),
+      0 0 40px rgba(168, 204, 252, 0.16),
+      inset 0 1.5px 0 0 rgba(255, 251, 242, 0.5);
+  }
+
+  /* Selected chip, tab or nav item: a quieter CTA glass with the same hairline. */
+  .glass-active {
+    position: relative;
+    isolation: isolate;
+    color: #ffffff;
+    background:
+      linear-gradient(90deg, rgba(255, 226, 178, 0.12) 0%, rgba(176, 206, 238, 0.03) 55%, rgba(150, 196, 244, 0.08) 100%),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 40%, rgba(255, 255, 255, 0.04) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 251, 242, 0.28);
+  }
+  .glass-active::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(255, 228, 182, 0.8) 0%, rgba(226, 230, 234, 0.05) 40%, rgba(214, 226, 240, 0.05) 60%, rgba(186, 224, 247, 0.8) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  /* The vertical gradient rule from the hero, reused as a divider accent. */
+  .neural-rule {
+    background: linear-gradient(180deg, rgba(186, 200, 214, 0.7) 0%, rgba(206, 220, 232, 0.92) 52%, rgba(182, 198, 212, 0.68) 100%);
+  }
+
   .draw-line {
     stroke-dasharray: var(--len, 1000);
     stroke-dashoffset: var(--len, 1000);
     animation: draw 1.6s cubic-bezier(0.4, 0.1, 0.2, 1) forwards;
-  }
-  .caret::after {
-    content: "";
-    display: inline-block;
-    width: 2px;
-    height: 1.05em;
-    margin-left: 2px;
-    vertical-align: -0.15em;
-    background: currentColor;
-    animation: blink 1s step-end infinite;
-  }
-  .animate-blink {
-    animation: blink 1s step-end infinite;
   }
   .pop {
     animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
@@ -252,18 +321,30 @@
     scrollbar-color: var(--line-strong) transparent;
   }
   select.appearance-none {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%235A635A' stroke-width='1.5'%3E%3Cpath d='M6 8l4 4 4-4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23a2a9b8' stroke-width='1.5'%3E%3Cpath d='M6 8l4 4 4-4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 1rem center;
     background-size: 1rem 1rem;
   }
+  select option {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+}
+
+/* The NEURAL entrance, reused on every workspace and sign-in page: the title opens downward,
+   supporting content lifts in behind it. Runs once per page mount. */
+@media (prefers-reduced-motion: no-preference) {
+  .en-wipe { animation: en-wipe 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--en-delay, 0.1s) backwards; }
+  .en-lift { animation: en-lift 0.7s cubic-bezier(0.25, 0.8, 0.35, 1) var(--en-delay, 0.3s) backwards; }
+  .en-settle { animation: en-settle 0.6s cubic-bezier(0.25, 0.8, 0.35, 1) var(--en-delay, 0.4s) backwards; }
+  .en-draw { animation: en-draw 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--en-delay, 0.5s) backwards; transform-origin: top; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    animation: none !important;
+    transition: none !important;
   }
   .draw-line {
     stroke-dashoffset: 0;

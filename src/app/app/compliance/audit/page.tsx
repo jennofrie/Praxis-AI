@@ -37,7 +37,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
       <PageHeader eyebrow="Compliance" title="Audit log" description="Append-only. Written by database triggers on every clinical change and by the app for reads, exports, sign-ins and AI runs. It records which fields changed, never their clinical content." />
       <nav className="mb-4 flex flex-wrap gap-1 text-[12.5px]">
         {['', ...ENTITIES].map((e) => (
-          <Link key={e || 'all'} href={e ? `?entity=${e}` : '/app/compliance/audit'} className={cn('rounded-full px-2.5 py-1', (entity ?? '') === e ? 'bg-ink text-bg' : 'text-ink-2 hover:bg-surface-2')}>
+          <Link key={e || 'all'} href={e ? `?entity=${e}` : '/app/compliance/audit'} className={cn('rounded-full px-2.5 py-1', (entity ?? '') === e ? 'glass-active text-white' : 'text-ink-2 hover:bg-white/[0.05]')}>
             {e ? e.replace(/_/g, ' ') : 'All'}
           </Link>
         ))}
@@ -45,7 +45,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
       <Card className="overflow-x-auto">
         <table className="w-full min-w-[760px] text-left text-[13px]">
           <thead>
-            <tr className="border-b border-line text-xs uppercase tracking-wide text-ink-3">
+            <tr className="border-b border-hair text-xs uppercase tracking-wide text-ink-3">
               <th className="px-5 py-3 font-medium">When</th>
               <th className="px-3 py-3 font-medium">Who</th>
               <th className="px-3 py-3 font-medium">Action</th>
@@ -55,7 +55,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.id} className="border-b border-line last:border-0">
+              <tr key={r.id} className="border-b border-hair last:border-0">
                 <td className="numeric whitespace-nowrap px-5 py-2.5 text-ink-3">{fmtDateTime(r.createdAt)}</td>
                 <td className="whitespace-nowrap px-3 py-2.5 text-ink-2">{r.actor ?? 'System'}</td>
                 <td className="px-3 py-2.5">

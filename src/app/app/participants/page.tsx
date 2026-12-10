@@ -52,7 +52,7 @@ export default async function ParticipantsPage({ searchParams }: { searchParams:
               key={f.key}
               href={{ query: { ...(q ? { q } : {}), view: f.key } }}
               aria-current={filter === f.key ? 'page' : undefined}
-              className={cn('rounded-full px-3 py-1.5 text-[13px] transition-colors', filter === f.key ? 'bg-ink text-bg' : 'text-ink-2 hover:bg-surface-2')}
+              className={cn('rounded-full px-3 py-1.5 text-[13px] transition-colors', filter === f.key ? 'glass-active text-white' : 'text-ink-2 hover:bg-white/[0.05]')}
             >
               {f.label}
             </Link>
@@ -83,7 +83,7 @@ export default async function ParticipantsPage({ searchParams }: { searchParams:
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-[13.5px]">
               <thead>
-                <tr className="border-b border-line text-xs uppercase tracking-wide text-ink-3">
+                <tr className="border-b border-hair text-xs uppercase tracking-wide text-ink-3">
                   <th className="px-5 py-3 font-medium">Participant</th>
                   <th className="px-3 py-3 font-medium">NDIS no.</th>
                   <th className="px-3 py-3 font-medium">Primary clinician</th>
@@ -97,10 +97,10 @@ export default async function ParticipantsPage({ searchParams }: { searchParams:
                   const name = `${p.preferredName ?? p.firstName} ${p.lastName}`;
                   const planSoon = p.planEnd && p.planEnd >= today && Date.parse(p.planEnd) - Date.parse(today) <= 60 * 86_400_000;
                   return (
-                    <tr key={p.id} className="group border-b border-line last:border-0 hover:bg-surface-2/50">
+                    <tr key={p.id} className="group border-b border-hair last:border-0 hover:bg-white/[0.05]">
                       <td className="px-5 py-3">
                         <Link href={`/app/participants/${p.id}`} className="flex items-center gap-3 rounded-full">
-                          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-surface-3 text-[11px] font-medium text-ink-2">{initials(name)}</span>
+                          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/[0.06] text-[11px] font-medium text-ink-2">{initials(name)}</span>
                           <span className="min-w-0">
                             <span className="block truncate font-medium text-ink group-hover:underline group-hover:decoration-line-strong group-hover:underline-offset-4">{name}</span>
                             <span className="block truncate text-[12px] text-ink-3">{p.primaryDisability ?? '—'}</span>

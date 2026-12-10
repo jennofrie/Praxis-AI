@@ -54,7 +54,7 @@ export default async function FundingPage({ searchParams }: { searchParams: Prom
           action={
             <nav className="flex flex-wrap gap-1 text-[12.5px]">
               {(['', 'exhausted', 'over-burn', 'under-utilised', 'on-track'] as const).map((s) => (
-                <Link key={s || 'all'} href={s ? `?status=${s}` : '/app/funding'} className={cn('rounded-full px-2.5 py-1', (status ?? '') === s ? 'bg-ink text-bg' : 'text-ink-2 hover:bg-surface-2')}>
+                <Link key={s || 'all'} href={s ? `?status=${s}` : '/app/funding'} className={cn('rounded-full px-2.5 py-1', (status ?? '') === s ? 'glass-active text-white' : 'text-ink-2 hover:bg-white/[0.05]')}>
                   {s ? BUDGET_STATUS_LABEL[s] : 'All'}
                 </Link>
               ))}
@@ -64,7 +64,7 @@ export default async function FundingPage({ searchParams }: { searchParams: Prom
         <div className="overflow-x-auto">
           <table className="w-full min-w-[880px] text-left text-[13.5px]">
             <thead>
-              <tr className="border-b border-line text-xs uppercase tracking-wide text-ink-3">
+              <tr className="border-b border-hair text-xs uppercase tracking-wide text-ink-3">
                 <th className="px-5 py-3 font-medium">Participant</th>
                 <th className="px-3 py-3 font-medium">Category</th>
                 <th className="px-3 py-3 font-medium">Used vs time</th>
@@ -75,7 +75,7 @@ export default async function FundingPage({ searchParams }: { searchParams: Prom
             </thead>
             <tbody>
               {shown.map((r) => (
-                <tr key={`${r.participantId}-${r.b.category}`} className="border-b border-line last:border-0 hover:bg-surface-2/50">
+                <tr key={`${r.participantId}-${r.b.category}`} className="border-b border-hair last:border-0 hover:bg-white/[0.05]">
                   <td className="px-5 py-3">
                     <Link href={`/app/participants/${r.participantId}/funding`} className="font-medium text-ink hover:underline">
                       {r.name}
@@ -84,9 +84,9 @@ export default async function FundingPage({ searchParams }: { searchParams: Prom
                   </td>
                   <td className="px-3 py-3 text-ink-2">{r.b.label}</td>
                   <td className="w-44 px-3 py-3">
-                    <div className="relative h-1.5 rounded-full bg-surface-3">
+                    <div className="relative h-1.5 rounded-full bg-white/[0.06]">
                       <div className={cn('h-full rounded-full', r.f.status === 'over-burn' || r.f.status === 'exhausted' ? 'bg-danger' : r.f.status === 'under-utilised' ? 'bg-caution' : 'bg-positive')} style={{ width: `${Math.min(100, r.f.utilisation * 100)}%` }} />
-                      <span className="absolute -top-1 h-3.5 w-0.5 bg-ink" style={{ left: `${r.f.elapsedFraction * 100}%` }} />
+                      <span className="absolute -top-1 h-3.5 w-0.5 bg-white" style={{ left: `${r.f.elapsedFraction * 100}%` }} />
                     </div>
                     <div className="mt-1 text-[11.5px] text-ink-3">
                       {Math.round(r.f.utilisation * 100)}% used · {Math.round(r.f.elapsedFraction * 100)}% time

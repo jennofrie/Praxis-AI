@@ -50,7 +50,7 @@ export function FundingSimulator() {
   const idealPerFortnight = (budget * 100) / (sessionCost * (total / 14));
 
   return (
-    <div className="grid gap-8 rounded-2xl border border-line bg-surface p-6 shadow-soft md:grid-cols-[1fr_1.15fr] md:p-8">
+    <div className="grid gap-8 rounded-2xl border border-hair bg-white/[0.03] p-6 md:grid-cols-[1fr_1.15fr] md:p-8">
       <div className="space-y-6">
         <Slider label="Therapy budget (CB Daily Activity)" value={money(budget * 100)} min={4000} max={40000} step={500} v={budget} onChange={setBudget} />
         <div>
@@ -67,7 +67,7 @@ export function FundingSimulator() {
                 aria-pressed={r.id === rateId}
                 className={cn(
                   'rounded-xl border px-3 py-2 text-left text-[12.5px] transition-colors',
-                  r.id === rateId ? 'border-ink bg-ink text-bg' : 'border-line-strong text-ink-2 hover:bg-surface-2',
+                  r.id === rateId ? 'glass-active border-transparent text-white' : 'border-hair-strong text-ink-2 hover:bg-white/[0.05]',
                 )}
               >
                 {r.label}
@@ -113,7 +113,7 @@ export function FundingSimulator() {
             <span>Plan year</span>
             <span className="numeric">{formatDisplayDate(PLAN_END, { month: 'short', year: 'numeric' })}</span>
           </div>
-          <div className="relative h-10 overflow-hidden rounded-full border border-line bg-surface-2">
+          <div className="relative h-10 overflow-hidden rounded-full border border-hair bg-white/[0.03]">
             <div
               className={cn('absolute inset-y-0 left-0 transition-[width] duration-500', tone === 'danger' ? 'bg-danger/18' : 'bg-positive/18')}
               style={{ width: `${coveredPct}%` }}
@@ -129,7 +129,7 @@ export function FundingSimulator() {
           </div>
         </div>
 
-        <dl className="mt-7 grid grid-cols-3 gap-4 border-t border-line pt-5">
+        <dl className="mt-7 grid grid-cols-3 gap-4 border-t border-hair pt-5">
           <Metric label="Projected spend" value={money(f.projectedSpendCents)} />
           <Metric label="Sessions funded" value={String(sessionsAffordable(budget * 100, sessionCost))} />
           <Metric label="Even pace" value={`${idealPerFortnight.toFixed(1)}/fn`} />

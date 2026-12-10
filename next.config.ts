@@ -2,12 +2,15 @@ import type { NextConfig } from 'next';
 
 const isDev = process.env.NODE_ENV !== 'production';
 
-// The browser talks only to this origin. AI providers are called server-side.
+// The browser talks only to this origin, plus the two Motionsites CDN hosts that serve the
+// NEURAL background video and its poster on the public pages. AI providers are called server-side.
+const MOTION_CDN = 'https://d8j0ntlcm91z4.cloudfront.net https://d2ol7oe51mr4n9.cloudfront.net';
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob: ${MOTION_CDN}`,
+  `media-src 'self' ${MOTION_CDN}`,
   "font-src 'self'",
   `connect-src 'self'${isDev ? ' ws:' : ''}`,
   "frame-ancestors 'none'",

@@ -68,13 +68,13 @@ export default async function GoalsPage({ params }: { params: Promise<{ id: stri
                   </p>
                 ) : null}
                 {scale ? (
-                  <ol className="overflow-hidden rounded-xl border border-line text-[12.5px]">
+                  <ol className="overflow-hidden rounded-xl border border-hair text-[12.5px]">
                     {[...GAS_LEVELS].reverse().map((l) => {
                       const text = scale[l.level === -2 ? 'levelM2' : l.level === -1 ? 'levelM1' : l.level === 0 ? 'level0' : l.level === 1 ? 'levelP1' : 'levelP2'];
                       const current = latest?.gasLevel === l.level;
                       return (
-                        <li key={l.level} className={cn('grid grid-cols-[40px_1fr] border-b border-line last:border-0', current && 'bg-accent-soft')}>
-                          <span className={cn('numeric grid place-items-center border-r border-line font-medium', current ? 'text-accent' : 'text-ink-3')}>
+                        <li key={l.level} className={cn('grid grid-cols-[40px_1fr] border-b border-hair last:border-0', current && 'bg-accent-soft')}>
+                          <span className={cn('numeric grid place-items-center border-r border-hair font-medium', current ? 'text-accent' : 'text-ink-3')}>
                             {l.level > 0 ? `+${l.level}` : l.level}
                           </span>
                           <span className={cn('px-3 py-1.5', current ? 'font-medium text-ink' : 'text-ink-2')}>{text}</span>
@@ -98,18 +98,18 @@ export default async function GoalsPage({ params }: { params: Promise<{ id: stri
                   </div>
                 ) : null}
                 {g.status === 'active' ? (
-                  <div className="border-t border-line pt-4">
+                  <div className="border-t border-hair pt-4">
                     <GoalReviewForm participantId={id} goalId={g.id} scale={scale} today={today} />
                   </div>
                 ) : null}
-                <form action={setGoalStatus} className="flex flex-wrap gap-1.5 border-t border-line pt-3">
+                <form action={setGoalStatus} className="flex flex-wrap gap-1.5 border-t border-hair pt-3">
                   <input type="hidden" name="participantId" value={id} />
                   <input type="hidden" name="goalId" value={g.id} />
                   <span className="mr-auto self-center text-[12px] text-ink-3">{g.targetDate ? `Review by ${fmtDate(g.targetDate)}` : 'No review date'}</span>
                   {(['active', 'paused', 'achieved', 'discontinued'] as const)
                     .filter((s) => s !== g.status)
                     .map((s) => (
-                      <button key={s} name="status" value={s} className="rounded-full px-2 py-1 text-[12px] text-ink-3 hover:bg-surface-2 hover:text-ink">
+                      <button key={s} name="status" value={s} className="rounded-full px-2 py-1 text-[12px] text-ink-3 hover:bg-white/[0.05] hover:text-ink">
                         Mark {s}
                       </button>
                     ))}

@@ -6,10 +6,10 @@ import { fmtDate } from '@/lib/format';
 
 export function ReportList({ reports, showParticipant = true }: { reports: ReportListItem[]; showParticipant?: boolean }) {
   return (
-    <ul className="divide-y divide-line">
+    <ul className="divide-y divide-hair">
       {reports.map((r) => (
         <li key={r.id}>
-          <Link href={`/app/reports/${r.id}`} className="flex flex-wrap items-center gap-4 px-5 py-4 hover:bg-surface-2/50">
+          <Link href={`/app/reports/${r.id}`} className="flex flex-wrap items-center gap-4 px-5 py-4 hover:bg-white/[0.05]">
             <div className="min-w-0 flex-1">
               <div className="text-[14px] font-medium text-ink">
                 {REPORT_TYPES[r.reportType].label}

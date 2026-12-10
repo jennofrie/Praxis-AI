@@ -58,14 +58,14 @@ export function EvidenceChainDemo() {
   return (
     <div className="relative" aria-label="Animated example: a session note becomes a cited report sentence" role="img">
       {/* Note card */}
-      <div className="relative rounded-2xl border border-line bg-surface p-5 shadow-lift">
+      <div className="relative rounded-2xl border border-hair bg-white/[0.03] p-5 shadow-lift">
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2 text-[12px] text-ink-3">
             <NotebookPen className="size-3.5" />
             <span className="font-medium text-ink-2">Session note</span>
             <span className="numeric">S14 · 12 Nov · OT · 60 min</span>
           </div>
-          <span className={cn('rounded-full px-2 py-0.5 text-[10.5px] font-medium transition-colors', s >= 1 ? 'bg-positive-soft text-positive' : 'bg-surface-2 text-ink-3')}>
+          <span className={cn('rounded-full px-2 py-0.5 text-[10.5px] font-medium transition-colors', s >= 1 ? 'bg-positive-soft text-positive' : 'bg-white/[0.03] text-ink-3')}>
             {s >= 1 ? 'Signed' : 'Draft'}
           </span>
         </div>
@@ -85,7 +85,7 @@ export function EvidenceChainDemo() {
       {/* Measure card */}
       <div
         className={cn(
-          'relative z-10 -mt-3 ml-8 mr-[-8px] rounded-2xl border border-line bg-surface p-4 shadow-lift transition-all duration-700 sm:ml-16',
+          'relative z-10 -mt-3 ml-8 mr-[-8px] rounded-2xl border border-hair bg-white/[0.03] p-4 shadow-lift transition-all duration-700 sm:ml-16',
           s >= 2 ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0',
         )}
       >
@@ -103,7 +103,7 @@ export function EvidenceChainDemo() {
       {/* Report card */}
       <div
         className={cn(
-          'relative z-20 -mt-3 mr-6 rounded-2xl border border-line bg-surface p-5 shadow-lift transition-all duration-700 sm:mr-14',
+          'relative z-20 -mt-3 mr-6 rounded-2xl border border-hair bg-white/[0.03] p-5 shadow-lift transition-all duration-700 sm:mr-14',
           s >= 3 ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0',
         )}
       >
@@ -115,7 +115,7 @@ export function EvidenceChainDemo() {
           Tom now prepares a simple meal with two verbal prompts <Cite k="S14" /> compared with five at baseline <Cite k="S3" />. Anxiety
           symptoms show reliable improvement on the GAD-7, from 15 to 9 <Cite k="M4" />.
         </p>
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line pt-3 text-[11.5px] text-ink-3">
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-hair pt-3 text-[11.5px] text-ink-3">
           <span className="inline-flex items-center gap-1.5 text-positive">
             <Check className="size-3.5" /> Verified
           </span>
@@ -155,7 +155,7 @@ function NoteText({ text, linked }: { text: string; linked: boolean }) {
 
 function Cite({ k }: { k: string }) {
   return (
-    <span className="numeric mx-0.5 inline-flex -translate-y-px items-center rounded border border-line-strong bg-surface-2 px-1 text-[10.5px] font-medium text-ink-2 align-middle">
+    <span className="numeric mx-0.5 inline-flex -translate-y-px items-center rounded border border-hair-strong bg-white/[0.03] px-1 text-[10.5px] font-medium text-ink-2 align-middle">
       {k}
     </span>
   );

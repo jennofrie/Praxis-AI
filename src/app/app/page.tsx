@@ -96,11 +96,11 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
             title={practiceScope ? 'Whole practice' : 'Your caseload'}
             description="Ranked by safety, then record-keeping and legal deadlines, then funding and outcomes. Every item explains itself."
             action={
-              <div className="flex rounded-full border border-line p-0.5 text-[12.5px]" role="tablist" aria-label="Scope">
-                <Link href="/app" role="tab" aria-selected={!practiceScope} className={cn('rounded-full px-3 py-1', !practiceScope ? 'bg-ink text-bg' : 'text-ink-2')}>
+              <div className="flex rounded-full border border-hair p-0.5 text-[12.5px]" role="tablist" aria-label="Scope">
+                <Link href="/app" role="tab" aria-selected={!practiceScope} className={cn('rounded-full px-3 py-1', !practiceScope ? 'glass-active text-white' : 'text-ink-2')}>
                   Mine
                 </Link>
-                <Link href="/app?scope=practice" role="tab" aria-selected={practiceScope} className={cn('rounded-full px-3 py-1', practiceScope ? 'bg-ink text-bg' : 'text-ink-2')}>
+                <Link href="/app?scope=practice" role="tab" aria-selected={practiceScope} className={cn('rounded-full px-3 py-1', practiceScope ? 'glass-active text-white' : 'text-ink-2')}>
                   Practice
                 </Link>
               </div>
@@ -113,10 +113,10 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
               <p className="mt-1 text-[13.5px] text-ink-3">No risks, overdue notes, consent gaps or funding alerts {practiceScope ? 'in the practice' : 'on your caseload'}.</p>
             </div>
           ) : (
-            <ol className="divide-y divide-line">
+            <ol className="divide-y divide-hair">
               {items.slice(0, 25).map((i) => (
                 <li key={i.id}>
-                  <Link href={i.href} className="group flex items-start gap-4 px-5 py-3.5 hover:bg-surface-2/50">
+                  <Link href={i.href} className="group flex items-start gap-4 px-5 py-3.5 hover:bg-white/[0.05]">
                     <span className={cn('mt-1.5 size-2 shrink-0 rounded-full', TONE_DOT[i.tone], i.priority >= 95 && 'pulse-danger')} aria-hidden />
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-baseline gap-x-2">
@@ -134,7 +134,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
               ))}
             </ol>
           )}
-          {items.length > 25 ? <p className="border-t border-line px-5 py-3 text-[12.5px] text-ink-3">{items.length - 25} more lower-priority items.</p> : null}
+          {items.length > 25 ? <p className="border-t border-hair px-5 py-3 text-[12.5px] text-ink-3">{items.length - 25} more lower-priority items.</p> : null}
         </Card>
 
         <aside className="space-y-6">
@@ -142,7 +142,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
             <CardHeader eyebrow="Last 7 days" title={`${week.length} session${week.length === 1 ? '' : 's'} · ${minutesLabel(weekMinutes)}`} description={`${formatMoney(weekBilled)} in billable supports`} />
             <CardBody className="space-y-2.5">
               {mySessions.slice(0, 6).map((s) => (
-                <Link key={s.id} href={`/app/sessions/${s.id}`} className="flex items-center justify-between gap-3 rounded-xl px-1 py-1 text-[13px] hover:bg-surface-2/60">
+                <Link key={s.id} href={`/app/sessions/${s.id}`} className="flex items-center justify-between gap-3 rounded-xl px-1 py-1 text-[13px] hover:bg-white/[0.05]">
                   <span className="min-w-0">
                     <span className="block truncate font-medium text-ink">{s.participantName}</span>
                     <span className="text-[12px] text-ink-3">
@@ -192,17 +192,17 @@ function Onboarding({ counts }: { counts: { participants: number; goals: number;
   return (
     <Card className="overflow-hidden">
       <div className="grid md:grid-cols-[1fr_1.3fr]">
-        <div className="dark bg-bg p-7 text-ink">
+        <div className="dark bg-white/[0.035] p-7 text-ink">
           <div className="eyebrow">Welcome to Praxis</div>
           <p className="display mt-3 text-[26px] leading-tight">Five steps and the record starts writing your reports.</p>
           <p className="mt-3 text-[13.5px] text-ink-2">
             {done} of {steps.length} done
           </p>
         </div>
-        <ol className="divide-y divide-line">
+        <ol className="divide-y divide-hair">
           {steps.map((s) => (
             <li key={s.label}>
-              <Link href={s.href} className="flex items-center gap-3 px-6 py-3.5 text-[14px] hover:bg-surface-2/50">
+              <Link href={s.href} className="flex items-center gap-3 px-6 py-3.5 text-[14px] hover:bg-white/[0.05]">
                 {s.done ? <CheckCircle2 className="size-5 text-positive" /> : <CircleDashed className="size-5 text-ink-3" />}
                 <span className={s.done ? 'text-ink-3 line-through' : 'text-ink'}>{s.label}</span>
               </Link>

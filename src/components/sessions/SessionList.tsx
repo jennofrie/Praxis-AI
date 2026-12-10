@@ -9,12 +9,12 @@ import { fmtDate, minutesLabel } from '@/lib/format';
 
 export function SessionList({ sessions, showParticipant = true, now }: { sessions: SessionListItem[]; showParticipant?: boolean; now: Date }) {
   return (
-    <ul className="divide-y divide-line">
+    <ul className="divide-y divide-hair">
       {sessions.map((s) => {
         const t = noteTimeliness({ sessionDate: s.sessionDate, signedAt: s.signedAt, createdAt: s.createdAt }, now);
         return (
           <li key={s.id}>
-            <Link href={`/app/sessions/${s.id}`} className="flex gap-4 px-5 py-4 hover:bg-surface-2/50">
+            <Link href={`/app/sessions/${s.id}`} className="flex gap-4 px-5 py-4 hover:bg-white/[0.05]">
               <div className="w-16 shrink-0 text-center">
                 <div className="display text-[22px] leading-none">{s.sessionDate.slice(8, 10)}</div>
                 <div className="mt-1 text-[11px] uppercase tracking-wide text-ink-3">{fmtDate(s.sessionDate, 'day').split(' ').slice(0, 1).join('')} {fmtDate(s.sessionDate).split(' ')[1]}</div>

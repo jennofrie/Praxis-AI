@@ -61,7 +61,7 @@ export function TrendChart({ instrument, points, height = 240 }: { instrument: I
         const h = Math.abs(y(b.z) - y(b.a));
         return (
           <g key={b.label}>
-            <rect x={pad.l} y={top} width={iw} height={h} fill={BAND_FILL[b.level]} opacity={0.05 + b.level * 0.025} />
+            <rect x={pad.l} y={top} width={iw} height={h} fill={BAND_FILL[b.level]} opacity={0.08 + b.level * 0.035} />
             {h > 11 ? (
               <text x={W - pad.r + 8} y={top + h / 2 + 3.5} fontSize="10" className="fill-ink-3" fontFamily="var(--font-sans)">
                 {b.label.length > 26 ? `${b.label.slice(0, 25)}…` : b.label}

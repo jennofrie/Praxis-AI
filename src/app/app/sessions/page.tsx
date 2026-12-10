@@ -36,7 +36,7 @@ export default async function SessionsPage({ searchParams }: { searchParams: Pro
       />
       <nav className="mb-4 flex gap-1" aria-label="Filter">
         {VIEWS.map((x) => (
-          <Link key={x.key} href={`?view=${x.key}`} aria-current={v === x.key ? 'page' : undefined} className={cn('rounded-full px-3 py-1.5 text-[13px]', v === x.key ? 'bg-ink text-bg' : 'text-ink-2 hover:bg-surface-2')}>
+          <Link key={x.key} href={`?view=${x.key}`} aria-current={v === x.key ? 'page' : undefined} className={cn('rounded-full px-3 py-1.5 text-[13px]', v === x.key ? 'glass-active text-white' : 'text-ink-2 hover:bg-white/[0.05]')}>
             {x.label}
           </Link>
         ))}

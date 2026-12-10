@@ -37,7 +37,7 @@ export default async function SettingsPage() {
           <CardHeader eyebrow="You" title="Profile" />
           <CardBody className="space-y-8">
             <ProfileForm fullName={user.fullName} discipline={user.discipline} ahpra={d.me.ahpraNumber} />
-            <div className="border-t border-line pt-6">
+            <div className="border-t border-hair pt-6">
               <PasswordForm />
             </div>
           </CardBody>
@@ -65,7 +65,7 @@ export default async function SettingsPage() {
         <Card>
           <CardHeader eyebrow="People" title="Team" description={`${d.team.filter((t) => t.isActive).length} active`} />
           <CardBody className="space-y-6">
-            <ul className="divide-y divide-line">
+            <ul className="divide-y divide-hair">
               {d.team.map((t) => (
                 <li key={t.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                   <div>
@@ -83,7 +83,7 @@ export default async function SettingsPage() {
                       <form action={setUserActive}>
                         <input type="hidden" name="userId" value={t.id} />
                         <input type="hidden" name="active" value={t.isActive ? 'false' : 'true'} />
-                        <button className="rounded-full px-2 py-1 text-[12px] text-ink-3 hover:bg-surface-2 hover:text-ink">{t.isActive ? 'Deactivate' : 'Reactivate'}</button>
+                        <button className="rounded-full px-2 py-1 text-[12px] text-ink-3 hover:bg-white/[0.05] hover:text-ink">{t.isActive ? 'Deactivate' : 'Reactivate'}</button>
                       </form>
                     ) : null}
                   </div>
@@ -91,7 +91,7 @@ export default async function SettingsPage() {
               ))}
             </ul>
             {isAdmin ? (
-              <div className="border-t border-line pt-6">
+              <div className="border-t border-hair pt-6">
                 <div className="mb-3 text-[13px] font-medium text-ink-2">Add a colleague</div>
                 <ColleagueForm />
               </div>

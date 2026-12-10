@@ -37,7 +37,7 @@ export default async function SafetyTab({ params }: { params: Promise<{ id: stri
             {d.risks.map((r) => {
               const overdue = r.reportable && r.notifyBy && r.status !== 'resolved' && r.notifyBy.getTime() < nowMs;
               return (
-                <div key={r.id} className={cn('rounded-2xl border p-4', r.status === 'resolved' ? 'border-line opacity-70' : r.severity === 'critical' || r.severity === 'high' ? 'border-danger/30 bg-danger-soft/40' : 'border-caution/30')}>
+                <div key={r.id} className={cn('rounded-2xl border p-4', r.status === 'resolved' ? 'border-hair opacity-70' : r.severity === 'critical' || r.severity === 'high' ? 'border-danger/30 bg-danger-soft/40' : 'border-caution/30')}>
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge tone={r.severity === 'critical' || r.severity === 'high' ? 'danger' : r.severity === 'medium' ? 'caution' : 'neutral'}>{r.severity}</Badge>
                     <Badge>{RISK_KINDS[r.kind]}</Badge>
@@ -89,7 +89,7 @@ export default async function SafetyTab({ params }: { params: Promise<{ id: stri
             {d.consents.map((c) => {
               const st = consentState(c, today);
               return (
-                <div key={c.id} className="flex items-start justify-between gap-3 border-b border-line pb-3 last:border-0">
+                <div key={c.id} className="flex items-start justify-between gap-3 border-b border-hair pb-3 last:border-0">
                   <div className="text-[13px]">
                     <div className="font-medium text-ink">{CONSENT_KINDS[c.kind]}</div>
                     <div className="text-[12px] text-ink-3">

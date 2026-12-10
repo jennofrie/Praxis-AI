@@ -1,11 +1,13 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
+
+const delay = (s: string) => ({ '--en-delay': s }) as CSSProperties;
 
 export function Kbd({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <kbd
       className={cn(
-        'inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-line-strong bg-surface px-1.5 font-sans text-[10.5px] text-ink-3',
+        'inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-hair bg-white/[0.04] px-1.5 font-sans text-[10.5px] text-ink-3',
         className,
       )}
     >
@@ -17,15 +19,15 @@ export function Kbd({ children, className }: { children: ReactNode; className?: 
 export function EmptyState({ title, body, action, icon }: { title: string; body?: ReactNode; action?: ReactNode; icon?: ReactNode }) {
   return (
     <div className="flex flex-col items-center px-6 py-16 text-center">
-      {icon ? <div className="mb-5 grid size-12 place-items-center rounded-full border border-line-strong bg-surface-2 text-ink-2 [&_svg]:size-5">{icon}</div> : null}
-      <h3 className="display text-[26px] leading-tight">{title}</h3>
-      {body ? <p className="mt-2 max-w-sm text-[15px] text-ink-2">{body}</p> : null}
+      {icon ? <div className="glass-active mb-5 grid size-12 place-items-center rounded-full text-feat [&_svg]:size-5">{icon}</div> : null}
+      <h3 className="display text-[24px] leading-tight">{title}</h3>
+      {body ? <p className="mt-2 max-w-sm text-[15px] leading-relaxed text-ink-2">{body}</p> : null}
       {action ? <div className="mt-6">{action}</div> : null}
     </div>
   );
 }
 
-/** Motionsites stat: quiet label, large light tabular figure. */
+/** NEURAL figure: feature-weight label, large Sora figure, quiet sub-line. */
 export function Stat({
   label,
   value,
@@ -41,12 +43,12 @@ export function Stat({
 }) {
   return (
     <div className={cn('min-w-0', className)}>
-      <div className="text-sm text-ink-3">{label}</div>
-      <div className="numeric mt-2 text-[40px] font-light leading-none tracking-tight text-ink-display">{value}</div>
+      <div className="eyebrow">{label}</div>
+      <div className="numeric mt-3 text-[38px] font-[380] leading-none tracking-[-0.01em] text-ink-display">{value}</div>
       {sub ? (
         <div
           className={cn(
-            'mt-3 text-[13px] text-ink-3',
+            'mt-3 text-[13px] text-ink-2',
             tone === 'positive' && 'text-positive',
             tone === 'caution' && 'text-caution',
             tone === 'danger' && 'text-danger',
@@ -59,7 +61,11 @@ export function Stat({
   );
 }
 
-/** Page title in the Motionsites voice: large, light, tight, near-black. */
+/**
+ * Page title with the NEURAL entrance: the eyebrow lifts in, the title opens downward (en-wipe),
+ * the description and actions follow. Every workspace page uses it, so every tab arrives the
+ * same way the landing page does.
+ */
 export function PageHeader({
   eyebrow,
   title,
@@ -72,13 +78,25 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <header className="mb-8 flex flex-wrap items-end justify-between gap-5 md:mb-10">
+    <header className="mb-9 flex flex-wrap items-end justify-between gap-5 md:mb-11">
       <div className="min-w-0">
-        {eyebrow ? <div className="mb-3 text-sm text-ink-3 [&_a:hover]:text-ink">{eyebrow}</div> : null}
-        <h1 className="display text-4xl leading-[1.05] md:text-5xl">{title}</h1>
-        {description ? <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-ink-2">{description}</p> : null}
+        {eyebrow ? (
+          <div className="en-lift eyebrow mb-3 [&_a:hover]:text-ink" style={delay('0s')}>
+            {eyebrow}
+          </div>
+        ) : null}
+        <h1 className="en-wipe display text-[34px] leading-[1.12] md:text-[44px]">{title}</h1>
+        {description ? (
+          <p className="en-lift mt-3 max-w-2xl text-[15.5px] leading-relaxed text-ink-2" style={delay('0.35s')}>
+            {description}
+          </p>
+        ) : null}
       </div>
-      {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions ? (
+        <div className="en-settle flex shrink-0 flex-wrap items-center gap-2" style={delay('0.45s')}>
+          {actions}
+        </div>
+      ) : null}
     </header>
   );
 }
@@ -90,12 +108,12 @@ export function Notice({ tone = 'info', title, children }: { tone?: 'info' | 'ca
       role={tone === 'danger' ? 'alert' : 'status'}
       className={cn(
         'flex gap-3 rounded-2xl border px-4 py-3.5 text-sm',
-        tone === 'danger' ? 'border-danger/25 bg-danger-soft' : 'border-line bg-surface-2',
+        tone === 'danger' ? 'border-danger/35 bg-danger-soft' : 'border-hair bg-white/[0.035]',
       )}
     >
       <span className={cn('mt-1.5 size-2 shrink-0 rounded-full', dot[tone])} aria-hidden />
       <div className="min-w-0">
-        {title ? <div className={cn('font-medium', tone === 'danger' ? 'text-danger' : 'text-ink')}>{title}</div> : null}
+        {title ? <div className={cn('font-[506]', tone === 'danger' ? 'text-danger' : 'text-ink')}>{title}</div> : null}
         {children ? <div className={cn(title && 'mt-0.5', 'text-ink-2')}>{children}</div> : null}
       </div>
     </div>

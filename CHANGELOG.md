@@ -6,13 +6,22 @@ All notable changes to Praxis. Dates are in Australian format (day month year).
 
 A ground-up rebuild into an evidence-grounded clinical workbench for NDIS allied health. Rationale: [ADR 0001](docs/adr/0001-postgres-and-app-managed-auth.md) and [ADR 0002](docs/adr/0002-retire-support-coordination-toolkit.md).
 
-### Design: Motionsites
-- Replaced the "Clinical Editorial" theme with the Motionsites system from the QC-Voice-Agent console. It has a white canvas, Inter set light and tight, forest ink with a moss accent, sage greys, mist hairlines, pill controls and 16px cards. See [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md).
-- **Landing:** a spade hero with a typewriter headline, a cursor-scrubbed chrome-figure video, a comma-separated text nav, and a "What do you need today?" pill selector that opens the chosen area (signing in first if needed). It is followed by an editorial statement, four feature sections around the live demos, and a disciplines and safety section.
-- **Sign-in and sign-up:** a two-column auth shell with a typed "welcome back." / "set up your practice." and the video panel.
-- **Workspace:** a 248px sidebar with pill navigation and a moss "Sign out", pill tabs on the participant record, pill buttons and inputs, dotted status pills, and light 40px figures. Night mode is retuned to forest tones.
-- Hero media is licensed and not committed. `npm run media:sync` copies it in, and a gradient stands in without it.
-- E2E: the landing spec covers the typed headline's accessible name, the new anchors, and the pill selector's sign-in redirect.
+### Design: Motionsites NEURAL
+- The landing page is the Motionsites **NEURAL** specification, built exactly:
+  - one viewport that never scrolls, with the autoplaying, looping light-painting video under its veil;
+  - the locked 1536×1024 composition, with flow canvases for tablet and phone;
+  - the CSS-only burger;
+  - Sora variable at the spec's fractional weights, the gold-to-blue CTA glass, and the staged entrance timeline;
+  - reduced motion pausing the video.
+  The nav opens glass panels holding the live demos (reliable change, funding forecast, cited evidence, language guard). See [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md).
+- **Sign-in and sign-up** share the footage and bar, with the form on panel glass and the title wiping open.
+- **Workspace:**
+  - one navy theme with the footage's still behind it, heavily veiled and without motion;
+  - a glass sidebar with an active item in CTA glass, glass cards, the CTA glass as every primary button, and glass-active selected states;
+  - `PageHeader` runs the NEURAL entrance on every tab.
+  The light/dark toggle is removed.
+- This replaces the short-lived QC-Voice-Agent design (Inter, white canvas, mouse-scrubbed hero), which the owner did not like. Its media sync script is gone.
+- E2E covers the video attributes, the no-scroll rule, and the panels opening and closing from the nav (desktop and phone).
 
 ### Phase 6: hardening and release
 - An independent security review led to ten fixes, each with a regression test (see SECURITY.md). The main ones: no consent leak through agent history, per-account login caps, author-only report edits, same-organisation reference triggers, admin-only role and pricing changes, session revocation on password change, and the database bound to localhost.
@@ -64,7 +73,7 @@ A ground-up rebuild into an evidence-grounded clinical workbench for NDIS allied
 - Forced row-level security on every tenant table. The app connects as a least-privilege `praxis_app` role through `withTenant()`.
 - Integrity triggers: signed notes and reports are immutable, measures can only be voided (once, with a reason), and an append-only audit log records the actor for every clinical write.
 - App-managed authentication: scrypt hashing, SHA-256-hashed opaque session tokens, sliding 12-hour sessions, and a five-failure lockout per email and IP.
-- The first design system, "Clinical Editorial" (Fraunces, Geist, Geist Mono; paper/ink/clay tokens), app shell and ⌘K palette. It has since been replaced by Motionsites (see Design, above).
+- The first design system, "Clinical Editorial" (Fraunces, Geist, Geist Mono; paper/ink/clay tokens), app shell and ⌘K palette. It has since been replaced by Motionsites NEURAL (see Design, above).
 - Security headers: CSP, frame denial, nosniff, referrer and permissions policies.
 
 ### Removed

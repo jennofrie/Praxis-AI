@@ -93,7 +93,7 @@ export function ReportStudio({ id, signed, sections: initial, pack, check: initi
                       setDirty(true);
                     }}
                     rows={Math.max(5, Math.ceil(s.body.length / 90))}
-                    className="w-full rounded-xl border border-line-strong bg-bg p-3 text-[14px] leading-relaxed text-ink outline-none focus:border-transparent focus:ring-2 focus:ring-ink/80"
+                    className="w-full rounded-xl border border-hair-strong bg-white/[0.035] p-3 text-[14px] leading-relaxed text-ink outline-none focus:border-sky/60 focus:ring-2 focus:ring-sky/25"
                   />
                   <p className="text-[12px] text-ink-3">Cite evidence with its key in square brackets, for example [S3]. Replace every “[Clinician to complete …]”.</p>
                 </div>
@@ -170,7 +170,7 @@ export function ReportStudio({ id, signed, sections: initial, pack, check: initi
                   </div>
                 ) : null}
                 {check.lint.findings.filter((f) => f.severity !== 'info').length ? (
-                  <ul className="space-y-1 border-t border-line pt-3 text-[12.5px]">
+                  <ul className="space-y-1 border-t border-hair pt-3 text-[12.5px]">
                     {check.lint.findings
                       .filter((f) => f.severity !== 'info')
                       .slice(0, 6)
@@ -182,7 +182,7 @@ export function ReportStudio({ id, signed, sections: initial, pack, check: initi
                   </ul>
                 ) : null}
                 {check.s34 ? (
-                  <div className="border-t border-line pt-3">
+                  <div className="border-t border-hair pt-3">
                     <div className="mb-1.5 text-[13px] font-medium text-ink-3">§34(1) coverage</div>
                     <ul className="space-y-1">
                       {check.s34.map((c) => (
@@ -201,7 +201,7 @@ export function ReportStudio({ id, signed, sections: initial, pack, check: initi
               <p className="text-ink-3">Not yet checked.</p>
             )}
             {!readOnly ? (
-              <div className="space-y-2 border-t border-line pt-4">
+              <div className="space-y-2 border-t border-hair pt-4">
                 {saveError ? <p className="text-danger">{saveError}</p> : null}
                 <Button variant="secondary" className="w-full" onClick={save} disabled={!dirty || saving}>
                   {saving ? <Loader2 className="animate-spin" /> : <Save />} {dirty ? 'Save and re-verify' : 'Saved'}
@@ -262,7 +262,7 @@ export function ReportStudio({ id, signed, sections: initial, pack, check: initi
                         id={`ev-${p.key}`}
                         className={cn(
                           'rounded-xl border p-2 text-[12.5px] transition-colors',
-                          focusKey === p.key ? 'border-accent bg-accent-soft' : check?.verify.usedKeys.includes(p.key) ? 'border-line bg-surface' : 'border-dashed border-line opacity-70',
+                          focusKey === p.key ? 'border-accent bg-accent-soft' : check?.verify.usedKeys.includes(p.key) ? 'border-hair bg-white/[0.03]' : 'border-dashed border-hair opacity-70',
                         )}
                       >
                         <div className="flex items-baseline gap-2">
@@ -285,7 +285,7 @@ export function ReportStudio({ id, signed, sections: initial, pack, check: initi
 
 function Metric({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="rounded-xl bg-surface-2/60 p-2.5">
+    <div className="rounded-xl bg-white/[0.03] p-2.5">
       <dt className="text-[11.5px] text-ink-3">{label}</dt>
       <dd className="numeric text-[18px] text-ink">{value}</dd>
       <dd className="text-[11px] text-ink-3">{sub}</dd>
@@ -330,7 +330,7 @@ function Sentence({
           title={item ? `${item.title}: ${item.text}` : 'This key is not in the evidence pack'}
           className={cn(
             'numeric mx-0.5 inline-flex -translate-y-px items-center rounded border px-1 align-middle text-[10.5px] font-medium',
-            bad ? 'border-danger bg-danger-soft text-danger' : 'border-line-strong bg-surface-2 text-ink-2 hover:border-accent hover:text-accent',
+            bad ? 'border-danger bg-danger-soft text-danger' : 'border-hair-strong bg-white/[0.03] text-ink-2 hover:border-accent hover:text-accent',
           )}
         >
           {key}

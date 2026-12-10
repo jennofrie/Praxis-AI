@@ -1,58 +1,80 @@
-# Design system: Motionsites
+# Design system: NEURAL (Motionsites)
 
-Praxis uses the Motionsites system from the QC-Voice-Agent console ("spade-hero"). It is a white canvas with large near-black type set light and tight, one forest ink, moss as the only accent, sage greys for secondary text, hairline mist borders, pill controls and 16px cards. Depth comes from space, not shadows. The landing, sign-in and console pages use the same tokens and primitives, so the product reads as one surface.
+The landing page is the Motionsites **NEURAL** specification, built exactly. Its source is `~/Desktop/VS-Studio/SpecFin/docs/landing-spec-motionsites.md`, supplied by the owner, and the port starts from SpecFin's transcription. Everything else (sign-in, sign-up, the workspace shell and every tab) carries the same package: the footage, Sora variable at the spec's weights, navy ground, steel hairlines, the gold-to-blue glass and the entrance timeline. The workspace never plays video.
+
+## Landing (`src/app/page.tsx`, `src/app/neural.css`)
+
+- **Layout:**
+  - One viewport that never scrolls.
+  - At ≥1200px (and tall enough), the locked 1536×1024 composition. Every element keeps its measured coordinate and the page only scales, never reflows.
+  - Below that, flow canvases for tablet (860×1120, 1040×780 in landscape), phone (360×770) and landscape phone (760×430), with the CSS-only checkbox burger.
+- **Footage:** the light-painting video (gold and blue strands converging on one point), autoplaying, muted, looping and `playsinline`, under a veil. The veil is re-aimed on phones. It loads from the Motionsites CDN at the spec's exact URLs (`src/components/neural/media.ts`). The CSP allows those two hosts in `img-src` and `media-src`.
+- **Entrance:** one CSS timeline of about 2.1s.
+  - Nav items lift in, the pill settles, the two headline lines wipe open, the sub lines and CTA lift, the four features stagger and the rule draws.
+  - Only independent properties are animated (`translate`, `scale`, `opacity`, `clip-path`), never `transform`.
+  - `NeuralMotion` retires the timeline once it ends, and pauses the video under reduced motion.
+- **Praxis additions** (each one noted at the top of `neural.css`):
+  - Every selector is scoped under `.neural`, because Praxis has one root layout.
+  - The nav links (Reports, Measures, Funding) open glass panels that hold the live demos, using CSS `:target`. `#compliance` sits inside the Reports panel and opens it through `:has(:target)`.
+  - Keyboard focus rings are drawn on the nav glyph spans.
+- **Copy:**
+  - Brand word `PRAXIS`. Headline "Evidence-Locked NDIS Reports / Cited, Checked, Signed by You."
+  - Sub-line "Built from the clinical record, / signed only when it holds."
+  - CTA "Open workspace". Features: Cited evidence · Reliable change · Funding forecasts · Signed records.
 
 ## Tokens (`src/app/globals.css`)
 
-| Token | Light | Night | Use |
-|---|---|---|---|
-| `bg` / `surface` | `#ffffff` | `#0d110e` / `#111612` | Page, cards |
-| `surface-2` (paper) / `surface-3` (mist) | `#fafbf9` / `#f1f3f1` | `#151b16` / `#1b231c` | Wells, hover fills, tracks |
-| `line` / `line-strong` | `#eef1ee` / `#e2e7e2` | `#1f2820` / `#2b372c` | Hairlines, control borders |
-| `ink-display` | `#0a0a0a` | `#f4f6f3` | Display headings and large figures |
-| `ink` / `ink-2` (sage-600) / `ink-3` (sage-500) | `#1c2e1e` / `#5a635a` / `#6e7c6e` | `#e6ebe5` / … | Text hierarchy; `ink` is also the primary control fill |
-| `accent` (moss) | `#4d6d47` | `#9dbb94` | Focus rings, underlined text actions ("Sign out", "Let's Go"), slider thumbs |
-| `positive` / `caution` / `danger` / `info` | `#1a7f37` / `#9a6700` / `#b42318` / `#2f6fd0` | lifted for night | Status only, usually as a small dot |
+There is one theme, dark.
 
-Use semantic classes (`bg-surface`, `text-ink-2`, `border-line`), never raw hex. Night mode is the `.dark` class on `<html>`, set before first paint, and applies only inside the workspace. The landing and auth pages wrap themselves in `.light-scope` and are always the white Motionsites canvas.
+| Token | Value | Use |
+|---|---|---|
+| `bg` | `#03060c` | Page; the workspace adds faint gold (top-left) and blue (bottom-right) light |
+| `surface` / `surface-2` / `surface-3` | `#080d16` / `#0c121d` / `#131a27` | Solid fallbacks; most surfaces are glass (below) |
+| `hair` / `hair-strong` | steel `rgba(196,214,232,.16 / .32)` | Borders of inputs, pills and dividers (NEURAL `--hair`) |
+| `ink-display` / `ink` | `#ffffff` / `#eef2f8` | Headings and figures / body text |
+| `ink-2` / `ink-3` / `feat` | `#a2a9b8` (NEURAL `--sub`) / `#7f8899` / `#e2ebf5` | Supporting text / labels / feature text |
+| `accent` / `sky` | `#e9c891` / `#9fd2ff` | The warm and cool edges of the glass; `sky` also matches the focus ring (`#9fe0ff`) |
+| `positive` / `caution` / `danger` / `info` | lifted for navy | Status only, usually as a dot |
+
+## Glass recipes
+
+- **`.glass-cta`** is the spec's CTA: three stacked gradients, warm on the left and cool on the right, a masked gold-to-blue hairline, a 26px blur and a soft glow. It is the primary `Button` everywhere: "Sign in", "New note", "Sign and lock", "Download signed PDF".
+- **`.glass-active`** is a quieter CTA. It marks the selected nav item, tab, filter, duration chip or answer, and the user's agent messages.
+- **`.glass`** is for cards (`Card`) and the sidebar. **`.glass-overlay`** is the burger-panel recipe, used for the command palette, the sign-in panel and the landing demo panels.
+- The secondary `Button` is the spec's hairline pill.
 
 ## Typography
 
-- **Inter** (variable, `next/font`) for everything. Display type (`.display`, `TypedHeadline`, `PageHeader`) is weight 400 with about −0.035em to −0.04em tracking, in `ink-display`. Hero headlines are lowercase sentences that end with a full stop ("your notes,\nbecome the report.", "welcome back.").
-- Large figures (`Stat`): 40px, weight 300, tabular.
-- Labels are quiet sentence-case text in `ink-3` (`.eyebrow`). Uppercase appears only on table headers and the "Let's Go" action.
-- **Geist Mono** (`.mono`) is kept for citation keys and identifiers only.
+- **Sora**, variable, via `next/font`, using the spec's fractional weights:
+  - 424 for headings (`.display`, `h1`–`h3`);
+  - 446 to 400 for body text;
+  - 506 for navigation and buttons;
+  - 534 for labels (`.eyebrow`);
+  - 531 with wide tracking for the brand word (`.brand-word`).
+- Figures (`Stat`) are 38px at weight 380, with tabular numerals.
+- Geist Mono is kept for citation keys only.
 
-## Components
+## Sign-in and sign-up (`src/app/(auth)/layout.tsx`)
 
-- `src/components/ui`: `Button` (always a pill: primary ink, accent moss, secondary hairline, ghost, danger outline), `Field` + `Input`/`Select` (pill, 48px) and `Textarea` (16px radius), `form-kit`, `ActionForm`, `Card` (16px radius, hairline, no shadow), `Badge` (paper pill with a status dot), `Stat`, `PageHeader`, `Notice`, `EmptyState`, `Kbd`, `Wordmark` ("Praxis®" plus the ✱ mark).
-- `src/components/marketing`: `SiteHeader` (transparent, comma-separated text nav, underlined CTA, frosted after scroll, full-screen mobile menu), `TypedHeadline` (types itself out with a blinking caret; the full sentence is the accessible name), `HeroVideo` (the chrome-figure video), `IntentPills` (the "What do you need today?" selector).
-- `src/components/shell`: a 248px sidebar with pill links (active is solid ink), a search pill (⌘K), and a name/discipline/Sign-out block at the foot. Below `lg`, a wordmark bar with a three-line menu.
-- Tabs and filters are pill groups. The active pill is solid ink and inactive ones are plain text with a mist hover.
+- **Backdrop:** the same footage, full-bleed, under a stronger centred veil.
+- **Bar:** the brand mark and word, and a hairline "Back to home" pill.
+- **Panel:** a 480px glass-overlay panel. The page title wipes open, and the copy and form lift in behind it, all on the NEURAL curves.
 
-## Hero media
+## Workspace (`src/components/shell`, `src/components/ui`)
 
-`HeroVideo` plays `public/media/hero.mp4` with `hero-poster.jpg`. This media is licensed to the QC-Voice-Agent project and is **not committed** (`/public/media/` is gitignored). Run `npm run media:sync` to copy it from `~/Desktop/Github/QC-Voice-Agent/apps/console/media`, or set `PRAXIS_HERO_SOURCE` to another folder. Without it, a soft radial gradient stands in and the layout is unchanged. The README screenshots are taken without the media for this reason.
+- **Backdrop:** the footage's poster still, at 16% under a navy veil. There is no motion.
+- **Sidebar:** glass, with the brand mark and nav items at weight 506. The active item uses `.glass-active` with a gold icon. A hairline search pill opens ⌘K, and "Sign out →" sits at the foot.
+- **Page titles:** every page title goes through `PageHeader`, which runs the same entrance as the landing page. The eyebrow lifts in, the title wipes open (`.en-wipe`), then the description and actions follow. Each tab therefore arrives the way the landing page does.
+- **Controls:** dark glass pill inputs (48px, steel hairline, sky focus ring). Badges are hairline pills with a status dot.
 
-Behaviour (`useScrubVideo`):
-- At 1024px and wider, horizontal mouse movement scrubs the video. Only one seek is in flight at a time.
-- Below 1024px, it plays as a muted loop.
-- Under reduced motion, it stays paused on the poster.
+## Footage and the public repository
 
-## Motion
+The video and poster are licensed Motionsites assets. They are referenced by URL, never committed, and the README screenshots are taken with the CDN blocked. Without the CDN, the pages fall back to the navy ground and the layout is unchanged.
 
-- Fade-up on entry (`animate-rise`, 0.6s, y 20 → 0), staggered with `animation-delay`.
-- The typewriter types at 38ms per character after a 600ms delay.
-- A check mark pops into selected pills, and `.draw-line` animates charts.
-- `.pulse-danger` is used only for priority ≥ 95.
-- `prefers-reduced-motion` disables all of it: headlines render whole and the video does not move.
+## Motion and accessibility
 
-## Accessibility
-
-- Visible moss focus rings and a skip link.
-- Labelled controls with `aria-invalid` and `role="alert"` errors.
-- `aria-pressed` on pill selectors and `aria-current` on navigation.
-- `aria-live` for live results (lint, simulators, the selection banner, the agent).
-- A keyboard-operable palette (⌘K, arrows, Enter, Esc) and an Escape-closable mobile menu.
-- AA contrast in both themes (`ink-3` is slightly darker than QC's sage-500 for this reason).
-- Charts use `role="img"` with text equivalents.
+- `prefers-reduced-motion` removes every entrance, panel and hover transition, and pauses the video on its first frame.
+- **Focus:** a 2px `#9fe0ff` ring, also drawn on the landing nav glyphs.
+- **Tap targets:** at least 44px on phones, including the burger.
+- **Contrast:** text tokens meet AA on navy and glass. Tables use `ink` and `ink-2`, because legibility comes before mood.
+- Other accessibility features from earlier phases stay in place: `aria-live` results, `aria-current` and `aria-pressed`, and the keyboard palette.

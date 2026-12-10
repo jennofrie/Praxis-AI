@@ -45,12 +45,12 @@ export function BudgetForecastRow({ budget, plan, asOf, compact }: { budget: Pla
           {displayStatus(budget.category, f.status).label}
         </Badge>
       </div>
-      <div className="relative mt-2.5 h-2 rounded-full bg-surface-3" role="img" aria-label={`${Math.round(usedPct)}% used, ${Math.round(elapsedPct)}% of plan elapsed`}>
+      <div className="relative mt-2.5 h-2 rounded-full bg-white/[0.06]" role="img" aria-label={`${Math.round(usedPct)}% used, ${Math.round(elapsedPct)}% of plan elapsed`}>
         <div
           className={cn('h-full rounded-full', f.status === 'over-burn' || f.status === 'exhausted' ? 'bg-danger' : f.status === 'under-utilised' ? 'bg-caution' : 'bg-positive')}
           style={{ width: `${usedPct}%` }}
         />
-        <span className="absolute -top-1 h-4 w-0.5 rounded bg-ink" style={{ left: `${elapsedPct}%` }} title="Today in the plan year" />
+        <span className="absolute -top-1 h-4 w-0.5 rounded bg-white" style={{ left: `${elapsedPct}%` }} title="Today in the plan year" />
       </div>
       {!compact ? (
         <div className="mt-2 flex flex-wrap justify-between gap-x-4 text-[12px] text-ink-3">

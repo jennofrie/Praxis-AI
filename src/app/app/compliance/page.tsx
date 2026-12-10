@@ -65,7 +65,7 @@ export default async function CompliancePage() {
           {lint.map((d) => {
             const s = lintSummary(d.findings);
             return (
-              <Link key={d.id} href={`/app/sessions/${d.id}`} className="flex items-start justify-between gap-3 border-b border-line py-3 last:border-0 hover:bg-surface-2/40">
+              <Link key={d.id} href={`/app/sessions/${d.id}`} className="flex items-start justify-between gap-3 border-b border-hair py-3 last:border-0 hover:bg-white/[0.05]">
                 <div className="min-w-0 text-[13px]">
                   <div className="font-medium text-ink">
                     {d.participantName} · {fmtDate(d.sessionDate)}
@@ -112,7 +112,7 @@ function Section({ title, eyebrow, empty, children }: { title: string; eyebrow: 
 
 function Row({ href, title, detail, tone }: { href: string; title: string; detail: string; tone: 'danger' | 'caution' | 'info' }) {
   return (
-    <Link href={href} className="group flex items-start gap-3 border-b border-line py-3 last:border-0">
+    <Link href={href} className="group flex items-start gap-3 border-b border-hair py-3 last:border-0">
       <span className={`mt-1.5 size-2 shrink-0 rounded-full ${tone === 'danger' ? 'bg-danger' : tone === 'caution' ? 'bg-caution' : 'bg-info'}`} />
       <span className="min-w-0 flex-1 text-[13px]">
         <span className="block font-medium text-ink group-hover:underline">{title}</span>

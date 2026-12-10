@@ -27,12 +27,12 @@ export function ParticipantTabs({ id, counts }: { id: string; counts: Partial<Re
             aria-current={active ? 'page' : undefined}
             className={cn(
               'flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14.5px] transition-colors',
-              active ? 'bg-ink text-bg' : 'text-ink hover:bg-surface-3/60',
+              active ? 'glass-active text-white' : 'text-ink hover:bg-white/[0.05]',
             )}
           >
             {t.label}
             {t.count ? (
-              <span className={cn('numeric rounded-full px-1.5 text-[11px]', t.alert ? 'bg-danger-soft text-danger' : active ? 'bg-bg/15 text-bg' : 'bg-surface-3 text-ink-3')}>{t.count}</span>
+              <span className={cn('numeric rounded-full px-1.5 text-[11px]', t.alert ? 'bg-danger-soft text-danger' : active ? 'bg-white/15 text-white' : 'bg-white/[0.06] text-ink-3')}>{t.count}</span>
             ) : null}
           </Link>
         );

@@ -12,14 +12,14 @@ const dotTone: Record<Tone, string> = {
   info: 'bg-info',
 };
 
-/** Motionsites status pill: paper fill, hairline border, ink text, colour carried by a small dot. */
+/** NEURAL status pill: hairline, faint glass fill, feature-weight text, colour carried by a small dot. */
 export function Badge({ tone = 'neutral', children, dot, className }: { tone?: Tone; children: ReactNode; dot?: boolean; className?: string }) {
   const showDot = dot ?? tone !== 'neutral';
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line-strong bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink [&_svg]:size-3',
-        tone === 'danger' && 'border-danger/25 bg-danger-soft text-danger',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-hair bg-white/[0.04] px-2.5 py-1 text-xs font-[534] text-feat [&_svg]:size-3',
+        tone === 'danger' && 'border-danger/35 bg-danger-soft text-danger',
         className,
       )}
     >

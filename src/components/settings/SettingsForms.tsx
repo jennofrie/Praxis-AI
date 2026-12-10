@@ -88,7 +88,7 @@ export function PracticeForm({ v, disabled }: { v: PracticeValues; disabled: boo
 
 export function SupportItemRow({ id, code, name, national, remote, veryRemote, active, disabled }: { id: string; code: string; name: string; national: number; remote: number; veryRemote: number; active: boolean; disabled: boolean }) {
   return (
-    <ActionForm action={updateSupportItem} resetOnSuccess={false} className="border-b border-line py-3 last:border-0">
+    <ActionForm action={updateSupportItem} resetOnSuccess={false} className="border-b border-hair py-3 last:border-0">
       <input type="hidden" name="id" value={id} />
       <fieldset disabled={disabled} className="grid items-end gap-3 md:grid-cols-[1.6fr_1fr_1fr_1fr_auto_auto]">
         <div className="min-w-0">

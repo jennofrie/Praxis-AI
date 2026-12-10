@@ -61,15 +61,15 @@ export function CommandPalette({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-bg/60 px-4 pt-[12vh] backdrop-blur-sm animate-fade" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-[#02060e]/65 px-4 pt-[12vh] backdrop-blur-sm animate-fade" onMouseDown={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
-        className="w-full max-w-xl overflow-hidden rounded-3xl border border-line-strong bg-surface shadow-lift animate-rise"
+        className="w-full glass-overlay max-w-xl overflow-hidden rounded-[26px] animate-rise"
         onMouseDown={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-line px-5">
+        <div className="flex items-center gap-3 border-b border-hair px-5">
           <Search className="size-4 text-ink-3" />
           <input
             ref={inputRef}
@@ -110,9 +110,9 @@ export function CommandPalette({
               aria-selected={i === index}
               onMouseEnter={() => setIndex(i)}
               onClick={() => go(item)}
-              className={cn('flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5', i === index ? 'bg-surface-3/70' : '')}
+              className={cn('flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5', i === index ? 'glass-active' : '')}
             >
-              <span className="grid size-8 place-items-center rounded-full border border-line-strong bg-bg text-ink-3">
+              <span className="grid size-8 place-items-center rounded-full border border-hair bg-white/[0.04] text-ink-3">
                 {item.kind === 'participant' ? <User className="size-3.5" /> : <CornerDownLeft className="size-3.5" />}
               </span>
               <span className="min-w-0 flex-1">

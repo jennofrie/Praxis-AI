@@ -88,7 +88,7 @@ export default async function MeasurePage({ params, searchParams }: { params: Pr
             <Card>
               <CardHeader eyebrow="Responses" title="Item by item" />
               <CardBody className="p-0">
-                <ol className="divide-y divide-line text-[13px]">
+                <ol className="divide-y divide-hair text-[13px]">
                   {inst.items.map((it, i) => {
                     const v = m.responses[i];
                     const opt = it.options.find((o) => o.value === v);
@@ -120,7 +120,7 @@ export default async function MeasurePage({ params, searchParams }: { params: Pr
                 <Badge tone={m.bandLevel >= 3 ? 'danger' : m.bandLevel >= 1 ? 'caution' : 'positive'}>{m.band}</Badge>
               </div>
               {m.subscales ? (
-                <dl className="mt-5 space-y-2 border-t border-line pt-4 text-[13px]">
+                <dl className="mt-5 space-y-2 border-t border-hair pt-4 text-[13px]">
                   {Object.entries(m.subscales).map(([k, v]) => {
                     const prevSub = previous?.subscales?.[k]?.score;
                     const sc = prevSub !== undefined ? assessSubscaleChange(inst, k, prevSub, v.score) : null;
@@ -161,7 +161,7 @@ export default async function MeasurePage({ params, searchParams }: { params: Pr
                 </div>
               ) : null}
               {!sincePrevious && !sinceBaseline ? <p className="text-ink-3">{m.voidedAt ? 'Voided results are not compared.' : 'This is the baseline. Change is measured from here.'}</p> : null}
-              <p className="border-t border-line pt-3 text-[11.5px] text-ink-3">Reliable change threshold: {inst.reliableChange.value}{inst.unit ?? ''}. {inst.reliableChange.source}</p>
+              <p className="border-t border-hair pt-3 text-[11.5px] text-ink-3">Reliable change threshold: {inst.reliableChange.value}{inst.unit ?? ''}. {inst.reliableChange.source}</p>
             </CardBody>
           </Card>
           {m.notes ? (

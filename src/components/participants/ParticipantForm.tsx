@@ -88,7 +88,7 @@ export function ParticipantForm({
           </div>
         </Section>
 
-        <div className="flex items-center justify-end gap-2 border-t border-line pt-6">
+        <div className="flex items-center justify-end gap-2 border-t border-hair pt-6">
           <ButtonLink href={cancelHref} variant="ghost">
             Cancel
           </ButtonLink>
