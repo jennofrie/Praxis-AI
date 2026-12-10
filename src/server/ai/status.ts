@@ -6,15 +6,16 @@ export type ProviderId = 'anthropic' | 'gemini' | 'offline';
 export function configuredProvider(): ProviderId {
   const forced = process.env.PRAXIS_AI_PROVIDER;
   if (forced === 'offline') return 'offline';
-  if (forced === 'anthropic' && process.env.ANTHROPIC_API_KEY) return 'anthropic';
+  // Forcing anthropic also works with an `ant auth login` profile, which the SDK discovers on its own.
+  if (forced === 'anthropic') return 'anthropic';
   if (forced === 'gemini' && process.env.GEMINI_API_KEY) return 'gemini';
-  if (process.env.ANTHROPIC_API_KEY) return 'anthropic';
+  if (process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) return 'anthropic';
   if (process.env.GEMINI_API_KEY) return 'gemini';
   return 'offline';
 }
 
 export function modelFor(provider: ProviderId): string {
-  if (provider === 'anthropic') return process.env.PRAXIS_ANTHROPIC_MODEL || 'claude-sonnet-5-5';
+  if (provider === 'anthropic') return process.env.PRAXIS_ANTHROPIC_MODEL || 'claude-opus-5-5';
   if (provider === 'gemini') return process.env.PRAXIS_GEMINI_MODEL || 'gemini-2.5-flash';
   return 'praxis-offline-1';
 }

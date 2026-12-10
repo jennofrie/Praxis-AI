@@ -1,8 +1,11 @@
 'use client';
 
-import { useActionState, useMemo, useState } from 'react';
+import { useActionState, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Lock, ShieldCheck } from 'lucide-react';
+import Link from 'next/link';
+import { AlertTriangle, Loader2, Lock, ShieldCheck, Wand2 } from 'lucide-react';
+import { structureNote, type StructureResult } from '@/server/ai/features/structure-note';
+import { getInstrument } from '@/domain/measures/registry';
 import { FormMessage, FormStateProvider, SelectField, SubmitButton, TextField } from '@/components/ui/form-kit';
 import { Field, Select, Textarea } from '@/components/ui/field';
 import { Card, CardBody, CardHeader } from '@/components/ui/card';
@@ -34,13 +37,11 @@ interface Props {
   discipline: string;
   today: string;
   session?: SessionDetail;
-  /** Slot for the AI Note Structurer (Phase 5). It receives the raw note and returns SOAP. */
-  structurer?: React.ReactNode;
 }
 
 const DURATIONS = [30, 45, 60, 90];
 
-export function SessionComposer({ participants, participantId, goals, supportItems, discipline, today, session, structurer }: Props) {
+export function SessionComposer({ participants, participantId, goals, supportItems, discipline, today, session }: Props) {
   const router = useRouter();
   const [state, formAction] = useActionState(saveSession, {});
   const values = state.values;
@@ -58,6 +59,26 @@ export function SessionComposer({ participants, participantId, goals, supportIte
   const [itemCode, setItemCode] = useState(values?.supportItemCode ?? defaultItem);
   const [rate, setRate] = useState(values?.rate ?? (session?.rateCents ? (session.rateCents / 100).toFixed(2) : ''));
   const [attested, setAttested] = useState(false);
+  const [selectedGoals, setSelectedGoals] = useState<string[]>(() =>
+    values ? (values.goalIds ?? '').split(',').filter(Boolean) : (session?.goalIds ?? []),
+  );
+  const [aiStructured, setAiStructured] = useState(Boolean(session?.aiStructured));
+  const [structure, setStructure] = useState<StructureResult | null>(null);
+  const [structuring, startStructuring] = useTransition();
+
+  const runStructurer = () => {
+    if (!participantId) return;
+    startStructuring(async () => {
+      const res = await structureNote({ participantId, note });
+      setStructure(res);
+      if (res.ok && res.data) {
+        setSoap(res.data.soap);
+        setSoapOpen(true);
+        setAiStructured(true);
+        setSelectedGoals((g) => [...new Set([...g, ...res.data!.goalLinks.map((l) => l.goalId)])]);
+      }
+    });
+  };
 
   const participant = participants.find((p) => p.id === participantId);
   const item = supportItems.find((i) => i.code === itemCode);
@@ -89,7 +110,7 @@ export function SessionComposer({ participants, participantId, goals, supportIte
         <div className="space-y-6">
           <FormMessage state={state} />
           {session ? <input type="hidden" name="id" value={session.id} /> : null}
-          <input type="hidden" name="aiStructured" value={session?.aiStructured ? '1' : ''} />
+          <input type="hidden" name="aiStructured" value={aiStructured ? '1' : ''} />
 
           <Card>
             <CardHeader eyebrow="Session" title="Who, when and how" />
@@ -152,7 +173,17 @@ export function SessionComposer({ participants, participantId, goals, supportIte
               eyebrow="Clinical note"
               title="What happened"
               description="Write naturally. Praxis checks language as you type; a signed note is locked."
-              action={structurer}
+              action={
+                <button
+                  type="button"
+                  onClick={runStructurer}
+                  disabled={!participantId || structuring || note.trim().length < 20}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line-strong px-3 text-[12.5px] font-medium text-ink-2 transition-colors hover:bg-surface-2 disabled:opacity-50"
+                >
+                  {structuring ? <Loader2 className="size-3.5 animate-spin" /> : <Wand2 className="size-3.5" />}
+                  Structure note
+                </button>
+              }
             />
             <CardBody className="space-y-4">
               <Field id="f-note" label="Session note" error={noteError}>
@@ -166,6 +197,7 @@ export function SessionComposer({ participants, participantId, goals, supportIte
                   aria-invalid={Boolean(noteError)}
                 />
               </Field>
+              {structure ? <StructurerPanel result={structure} participantId={participantId} /> : null}
               <button type="button" onClick={() => setSoapOpen((o) => !o)} className="text-[13px] font-medium text-ink-2 hover:text-ink">
                 {soapOpen ? '− Hide SOAP structure' : '+ Structure as SOAP'}
               </button>
@@ -195,10 +227,17 @@ export function SessionComposer({ participants, participantId, goals, supportIte
               <CardHeader eyebrow="Goals" title="Goals addressed" description="Linked goals become evidence for progress reports." />
               <CardBody className="flex flex-wrap gap-2">
                 {goals.map((g) => {
-                  const checked = values ? (values.goalIds ?? '').includes(g.id) : (session?.goalIds.includes(g.id) ?? false);
+                  const checked = selectedGoals.includes(g.id);
                   return (
                     <label key={g.id} className="group cursor-pointer">
-                      <input type="checkbox" name="goalIds" value={g.id} defaultChecked={checked} className="peer sr-only" />
+                      <input
+                        type="checkbox"
+                        name="goalIds"
+                        value={g.id}
+                        checked={checked}
+                        onChange={(e) => setSelectedGoals((cur) => (e.target.checked ? [...cur, g.id] : cur.filter((x) => x !== g.id)))}
+                        className="peer sr-only"
+                      />
                       <span className="inline-flex items-center gap-2 rounded-md border border-line-strong px-3 py-2 text-[13px] text-ink-2 transition-colors peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-accent">
                         <span className="numeric text-[11px] text-ink-3">{g.label}</span>
                         {g.title}
@@ -300,5 +339,53 @@ export function SessionComposer({ participants, participantId, goals, supportIte
         </aside>
       </FormStateProvider>
     </form>
+  );
+}
+
+function StructurerPanel({ result, participantId }: { result: StructureResult; participantId: string | null }) {
+  if (!result.ok) return <p className="rounded-md bg-danger-soft px-3 py-2 text-[12.5px] text-danger">{result.error}</p>;
+  const d = result.data!;
+  return (
+    <div className="space-y-2 rounded-lg border border-line bg-surface-2/60 p-3 text-[12.5px]">
+      <div className="flex flex-wrap items-center gap-2 text-ink-2">
+        <Wand2 className="size-3.5" />
+        <span className="font-medium text-ink">Structured {result.provider === 'offline' ? 'offline' : `with ${result.model}`}</span>
+        <span className="text-ink-3">· {result.routing}</span>
+      </div>
+      <p className="text-ink-3">Review the SOAP sections below before signing. Nothing has been saved yet.</p>
+      {result.injectionFlags?.length ? (
+        <p className="flex items-center gap-1.5 text-caution">
+          <AlertTriangle className="size-3.5" /> The note contains text that looks like instructions to an AI. It was treated as data and ignored.
+        </p>
+      ) : null}
+      {d.suggestedMeasures.length ? (
+        <p className="text-ink-2">
+          Suggested measures:{' '}
+          {d.suggestedMeasures.map((m, i) => (
+            <span key={m}>
+              {i ? ', ' : ''}
+              <Link className="font-medium underline" href={`/app/measures/new?participant=${participantId}&instrument=${m}`} target="_blank">
+                {getInstrument(m).shortName}
+              </Link>
+            </span>
+          ))}
+        </p>
+      ) : null}
+      {d.riskCues.length ? (
+        <div className="rounded-md border border-danger/30 bg-danger-soft p-2.5">
+          <div className="font-medium text-danger">Possible risk in this note</div>
+          <ul className="mt-1 list-disc space-y-0.5 pl-4 text-ink-2">
+            {d.riskCues.map((r) => (
+              <li key={r.text}>
+                <span className="font-medium">{r.severity}:</span> “{r.text}”
+              </li>
+            ))}
+          </ul>
+          <Link className="mt-1.5 inline-block font-medium text-danger underline" href={`/app/participants/${participantId}/safety`} target="_blank">
+            Review in the risk register
+          </Link>
+        </div>
+      ) : null}
+    </div>
   );
 }

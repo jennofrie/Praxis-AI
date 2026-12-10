@@ -13,8 +13,8 @@ Each phase ends on a **gate**: `npm run check` is green, the phase's E2E specs p
 | 2 | Clinical record: participants, plans and budgets, goals + GAS, care team, consent, session notes (sign/amend), billing, timeline, seed | ✅ Done |
 | 3 | Outcome Measures Lab: PHQ-9, GAD-7, K10, DASS-21, Barthel, TUG; reliable change; critical-item safety flags | ✅ Done |
 | 4 | Deterministic intelligence: funding forecaster, Compliance Guard, attention engine, Today | ✅ Done |
-| 5 | AI layer: providers + consent gate + provenance, Note Structurer, Report Studio, Caseload Agent | ⏳ In progress |
-| 6 | Hardening and release: security review, full E2E, accessibility, docs, summary artifact, PR | ☐ |
+| 5 | AI layer: providers + consent gate + provenance, Note Structurer, Report Studio, Caseload Agent | ✅ Done |
+| 6 | Hardening and release: security review, full E2E, accessibility, docs, summary artifact, PR | ⏳ In progress |
 
 ## Later (not scheduled)
 
