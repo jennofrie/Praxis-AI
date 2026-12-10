@@ -76,7 +76,7 @@ test.describe('AI layer (offline engine)', () => {
     await signIn(page);
     await page.goto('/app/agent');
     await page.getByRole('button', { name: /Who is on track to run out of funding/ }).click();
-    await expect(page.getByText(/Budgets over burn/)).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText(/On track to run out before plan end/)).toBeVisible({ timeout: 20_000 });
     await expect(page.getByText(/tool call/)).toBeVisible();
     await expect(page.getByRole('link', { name: /↗ Tom Nguyen/ })).toBeVisible();
     await page.getByLabel('Message').fill('Show Maya’s Barthel trend');

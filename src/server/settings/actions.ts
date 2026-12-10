@@ -6,6 +6,8 @@ import { requireAdmin, requireSession, tenantOf } from '@/server/auth/session';
 import { withTenant } from '@/server/db/tenant';
 import { db } from '@/server/db/client';
 import { hashPassword, verifyPassword } from '@/server/auth/password';
+import { cookies } from 'next/headers';
+import { hashToken, SESSION_COOKIE } from '@/server/auth/session';
 import { formObject, friendlyDbError, invalid, uuid, type FormState } from '@/server/forms';
 import { parseMoneyToCents } from '@/domain/pricing';
 
@@ -49,11 +51,21 @@ export async function changePassword(_prev: FormState, form: FormData): Promise<
   const user = await requireSession();
   const parsed = passwordSchema.safeParse(formObject(form));
   if (!parsed.success) return { ...invalid(parsed.error, form), values: {} };
+  // Throttled like sign-in, so a borrowed session cannot brute-force the current password.
+  const [{ failures } = { failures: 0 }] = await db()<{ failures: number }[]>`select auth_recent_failures(${user.email}, 'password-change', '15 minutes'::interval) as failures`;
+  if (failures >= 5) return { ok: false, error: 'Too many incorrect attempts. Try again in 15 minutes.' };
   const [row] = await db()<{ passwordHash: string }[]>`select password_hash from auth_user_for_login(${user.email})`;
-  if (!row || !(await verifyPassword(parsed.data.current, row.passwordHash))) return { ok: false, fieldErrors: { current: 'That is not your current password.' } };
+  const ok = Boolean(row && (await verifyPassword(parsed.data.current, row.passwordHash)));
+  await db()`select auth_record_attempt(${user.email}, 'password-change', ${ok})`;
+  if (!ok) return { ok: false, fieldErrors: { current: 'That is not your current password.' } };
   const hash = await hashPassword(parsed.data.next);
-  await withTenant(tenantOf(user), (tx) => tx`update app_users set password_hash = ${hash} where id = ${user.userId}`);
-  return { ok: true, message: 'Password changed.' };
+  const keep = hashToken((await cookies()).get(SESSION_COOKIE)?.value ?? '');
+  const revoked = await withTenant(tenantOf(user), async (tx) => {
+    await tx`update app_users set password_hash = ${hash} where id = ${user.userId}`;
+    const [r] = await tx<{ n: number }[]>`select auth_revoke_other_sessions(${user.userId}, ${keep}) as n`;
+    return r?.n ?? 0;
+  });
+  return { ok: true, message: revoked ? `Password changed. ${revoked} other session${revoked > 1 ? 's were' : ' was'} signed out.` : 'Password changed.' };
 }
 
 const practiceSchema = z.object({

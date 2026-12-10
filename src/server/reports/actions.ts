@@ -138,6 +138,7 @@ export async function saveReport(input: { id: string; sections: ReportSection[] 
       const [r] = await tx<StoredReport[]>`select id, report_type, status, sections, evidence_pack, author_id, participant_id, verification from reports where id = ${id.data}`;
       if (!r) return { ok: false, error: 'Report not found.' };
       if (r.status === 'signed') return { ok: false, error: 'This report is signed and locked.' };
+      if (r.authorId !== user.userId) return { ok: false, error: 'Only the author can edit this draft.' };
       // Headings and ids come from the stored report. The client can change only section text.
       const merged = r.sections.map((s) => ({ ...s, body: sections.data.find((x) => x.id === s.id)?.body ?? s.body }));
       const check = checkReport(r.reportType, merged, r.evidencePack);

@@ -11,7 +11,8 @@ Before changing behaviour, read `docs/ROADMAP.md` (phase status) and the doc for
 - **Clinical records are append-only once signed.** Signed notes and reports, voided measures and the audit log are locked by triggers (`db/migrations/0005_*`). Corrections are amendments or new versions.
 - **Clinical logic is pure.** Scoring, reliable change, GAS, funding forecasts, attention rules, linting and citation verification live in `src/domain/` with no I/O, and each has a Vitest file in `tests/unit/`.
 - **AI is advisory and provenance-logged.** Every model call goes through `src/server/ai/` (consent gate, then provider selection, then an `ai_runs` row). Evidence is passed to models as delimited, untrusted data. Without a current `ai_processing` consent, only the offline engine may see a participant's data.
-- **Migrations are forward-only.** Add `db/migrations/NNNN_name.sql`; the runner refuses an edited applied file. Every new tenant table needs `org_id`, RLS enable + force, the `tenant_isolation` policy and explicit grants (see `0004_rls_grants.sql`).
+- **Migrations are forward-only.** Add `db/migrations/NNNN_name.sql`; the runner refuses an edited applied file. Every new tenant table needs `org_id`, RLS enable + force, the `tenant_isolation` policy, explicit grants (see `0004_rls_grants.sql`), and a same-organisation trigger for each foreign key to tenant data (see `0007_security_hardening.sql`).
+- **Authorisation goes beyond tenancy.** Drafts are edited and signed by their author only; role, pricing and user administration are admin-only; the security model is in `SECURITY.md`.
 - **Types are explicit.** No `any`; narrow `unknown` instead. Money is integer cents. Calendar dates are `'YYYY-MM-DD'` strings.
 - **Copy uses NDIS person-first language** ("participant", never "patient"). Seed data is synthetic; the repository is public.
 

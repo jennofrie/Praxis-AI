@@ -62,7 +62,7 @@ export async function structureNote(input: { participantId: string; note: string
     system: SYSTEM,
     user: [
       `Allowed instrument ids: ${INSTRUMENT_IDS.join(', ')}.`,
-      `Goal list (id: title):\n${ctxData.goals.map((g) => `${g.id}: ${g.title}`).join('\n') || '(no goals)'}`,
+      `Goal list (id: title):\n${wrapRecord('goals', ctxData.goals.map((g) => `${g.id}: ${g.title}`).join('\n') || '(no goals)')}`,
       `Session note:\n${wrapRecord('session_note', parsed.data.note)}`,
     ].join('\n\n'),
     schema: OutputSchema,

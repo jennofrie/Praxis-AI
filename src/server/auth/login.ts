@@ -5,6 +5,8 @@ import { createSessionForUser } from './session';
 import type { Discipline } from './types';
 
 export const LOCKOUT_FAILURES = 5;
+/** Per-account cap across all IPs, so rotating addresses cannot buy unlimited guesses. */
+export const ACCOUNT_LOCKOUT_FAILURES = 20;
 export const LOCKOUT_WINDOW = '15 minutes';
 
 export type LoginResult =
@@ -28,7 +30,9 @@ export async function attemptLogin(email: string, password: string, meta: { ip: 
   const normalised = email.trim().toLowerCase();
   const [{ failures } = { failures: 0 }] = await sql<{ failures: number }[]>`
     select auth_recent_failures(${normalised}, ${meta.ip}, ${LOCKOUT_WINDOW}::interval) as failures`;
-  if (failures >= LOCKOUT_FAILURES) return { ok: false, reason: 'locked' };
+  const [{ accountFailures } = { accountFailures: 0 }] = await sql<{ accountFailures: number }[]>`
+    select auth_recent_account_failures(${normalised}, ${LOCKOUT_WINDOW}::interval) as account_failures`;
+  if (failures >= LOCKOUT_FAILURES || accountFailures >= ACCOUNT_LOCKOUT_FAILURES) return { ok: false, reason: 'locked' };
 
   const [user] = await sql<LoginUserRow[]>`select * from auth_user_for_login(${normalised})`;
   const valid = await verifyPassword(password, user?.passwordHash ?? (await getDummyHash()));

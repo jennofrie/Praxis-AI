@@ -15,7 +15,8 @@ export interface AuthFormState {
 
 async function requestMeta(): Promise<{ ip: string; userAgent: string }> {
   const h = await headers();
-  const ip = (h.get('x-forwarded-for')?.split(',')[0] ?? h.get('x-real-ip') ?? '').trim();
+  // X-Forwarded-For is client-controlled unless a trusted proxy sets it. Only use it when PRAXIS_TRUST_PROXY=1.
+  const ip = process.env.PRAXIS_TRUST_PROXY === '1' ? (h.get('x-forwarded-for')?.split(',').at(-1) ?? h.get('x-real-ip') ?? '').trim() : '';
   return { ip, userAgent: h.get('user-agent') ?? '' };
 }
 

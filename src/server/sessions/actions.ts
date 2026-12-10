@@ -93,6 +93,10 @@ export async function saveSession(_prev: FormState, form: FormData): Promise<For
     const result = await withTenant(ctx, async (tx) => {
       const [participant] = await tx`select id from participants where id = ${d.participantId}`;
       if (!participant) return { fieldErrors: { participantId: 'Choose a participant.' } };
+      if (d.id) {
+        const [stored] = await tx<{ participantId: string }[]>`select participant_id from sessions where id = ${d.id}`;
+        if (stored && stored.participantId !== d.participantId) return { error: 'A note cannot be moved to a different participant.' };
+      }
       const billingResult = await resolveBilling(tx, ctx, d);
       if ('fieldErrors' in billingResult) return billingResult;
       const b = billingResult.billing;
@@ -112,8 +116,9 @@ export async function saveSession(_prev: FormState, form: FormData): Promise<For
       };
       let sessionId: string;
       if (d.id) {
-        const [existing] = await tx<{ clinicianId: string; status: string }[]>`select clinician_id, status from sessions where id = ${d.id}`;
+        const [existing] = await tx<{ clinicianId: string; status: string; participantId: string }[]>`select clinician_id, status, participant_id from sessions where id = ${d.id}`;
         if (!existing) return { error: 'This note no longer exists.' };
+        if (existing.participantId !== d.participantId) return { error: 'A note cannot be moved to a different participant.' };
         if (existing.status === 'signed') return { error: 'This note is signed and locked. Add an amendment instead.' };
         if (existing.clinicianId !== user.userId) return { error: 'Only the treating clinician who wrote this draft can edit it.' };
         await tx`update sessions set ${tx({ ...cols, soap: cols.soap ? tx.json(cols.soap) : null } as never)} where id = ${d.id}`;

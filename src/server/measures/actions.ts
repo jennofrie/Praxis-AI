@@ -109,13 +109,15 @@ export async function voidMeasure(_prev: FormState, form: FormData): Promise<For
     participantId = await withTenant(ctx, async (tx) => {
       const [row] = await tx<{ participantId: string }[]>`
         update measure_administrations set voided_at = now(), voided_reason = ${parsed.data.reason}
-        where id = ${parsed.data.id} and org_id = ${ctx.orgId} returning participant_id`;
+        where id = ${parsed.data.id} and org_id = ${ctx.orgId}
+          and (administered_by = ${user.userId} or ${user.role === 'admin'})
+        returning participant_id`;
       return row?.participantId;
     });
   } catch (err) {
     return { ok: false, error: friendlyDbError(err) };
   }
-  if (!participantId) return { ok: false, error: 'Measure not found.' };
+  if (!participantId) return { ok: false, error: 'Only the clinician who administered this measure, or a practice admin, can void it.' };
   revalidatePath(`/app/measures/${parsed.data.id}`);
   revalidatePath(`/app/participants/${participantId}`, 'layout');
   return { ok: true, message: 'Voided. It no longer counts in trends or reports, and the record remains for audit.' };

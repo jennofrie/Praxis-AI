@@ -13,7 +13,7 @@ services:
       PRAXIS_APP_PASSWORD: praxis_local_app
       TZ: Australia/Sydney
     ports:
-      - "54329:5432"
+      - "127.0.0.1:54329:5432"
     volumes:
       - praxis-db-data:/var/lib/postgresql/data
       - ./db/init:/docker-entrypoint-initdb.d:ro

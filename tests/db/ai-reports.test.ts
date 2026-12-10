@@ -5,7 +5,7 @@ import { admin, createOrg, resetData } from './helpers';
 installActionMocks();
 
 // A controllable fake for the Anthropic adapter (no network).
-const fake = vi.hoisted(() => ({ mode: 'ok' as 'ok' | 'refuse' | 'malformed-then-ok' | 'malformed', calls: 0, lastUser: '' }));
+const fake = vi.hoisted(() => ({ mode: 'ok' as 'ok' | 'refuse' | 'malformed-then-ok' | 'malformed', calls: 0, lastUser: '', lastHistory: [] as { role: string; content: unknown }[] }));
 vi.mock('@/server/ai/providers/anthropic', async () => {
   const { AIProviderError } = await import('@/server/ai/types');
   return {
@@ -16,7 +16,10 @@ vi.mock('@/server/ai/providers/anthropic', async () => {
       if (fake.mode === 'malformed' || (fake.mode === 'malformed-then-ok' && fake.calls === 1)) throw new AIProviderError('Response did not match', 'format');
       return { data: { sections: [{ id: 'summary', body: 'Cloud summary of supports [P1].' }] }, model: 'claude-test', tokensIn: 10, tokensOut: 5, outputChars: 30 };
     },
-    anthropicAgent: async () => ({ answer: 'cloud answer', calls: [], model: 'claude-test', tokensIn: 1, tokensOut: 1 }),
+    anthropicAgent: async (opts: { history: { role: string; content: unknown }[] }) => {
+      fake.lastHistory = opts.history;
+      return { answer: 'cloud answer', calls: [], model: 'claude-test', tokensIn: 1, tokensOut: 1 };
+    },
   };
 });
 
@@ -213,5 +216,17 @@ describe('Report Studio and AI layer', () => {
     const offline = { ctx, allowed: null, read: new Map() };
     expect(JSON.parse((await executeTool(offline, { tool: 'search_participants', input: { query: 'Robin', status: 'all' } })).content).participants).toHaveLength(1);
     await expect(executeTool(offline, { tool: 'drop_tables', input: {} })).rejects.toThrow(/Unknown tool/);
+  });
+
+  it('never sends offline answers (which may name non-consented participants) to a cloud model in thread history', async () => {
+    await setup(false); // Robin has no AI consent
+    const first = await askAgent({ message: 'Whose plans end in the next 60 days?' });
+    expect(first.answer).toContain('Robin Avery'); // offline answer names Robin
+    process.env.PRAXIS_AI_PROVIDER = 'anthropic';
+    process.env.ANTHROPIC_API_KEY = 'test-key';
+    await askAgent({ threadId: first.threadId, message: 'And any risks?' });
+    const sent = JSON.stringify(fake.lastHistory);
+    expect(sent).toContain('Whose plans end');
+    expect(sent).not.toContain('Robin Avery');
   });
 });

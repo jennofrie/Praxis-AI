@@ -92,6 +92,11 @@ export async function updateRisk(_prev: FormState, form: FormData): Promise<Form
     return { ok: false, fieldErrors: { resolutionNote: 'Record how the risk was resolved.' } };
   }
   try {
+    const [flag] = await withTenant(ctx, (tx) => tx<{ reportable: boolean }[]>`select reportable from risk_flags where id = ${d.riskId}`);
+    if (!flag) return { ok: false, error: 'Risk not found.' };
+    if (flag.reportable && d.status === 'resolved' && user.role !== 'admin') {
+      return { ok: false, error: 'Only a practice admin can resolve a reportable incident (confirm the Commission notification first).' };
+    }
     await withTenant(ctx, (tx) => tx`
       update risk_flags set status = ${d.status},
         resolved_at = ${d.status === 'resolved' ? new Date() : null},

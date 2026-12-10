@@ -6,6 +6,11 @@ All notable changes to Praxis. Dates are in Australian format (day month year).
 
 A ground-up rebuild into an evidence-grounded clinical workbench for NDIS allied health. Rationale: [ADR 0001](docs/adr/0001-postgres-and-app-managed-auth.md) and [ADR 0002](docs/adr/0002-retire-support-coordination-toolkit.md).
 
+### Phase 6: hardening and release
+- An independent security review led to ten fixes, each with a regression test (see SECURITY.md). The main ones: no consent leak through agent history, per-account login caps, author-only report edits, same-organisation reference triggers, admin-only role and pricing changes, session revocation on password change, and the database bound to localhost.
+- New and rewritten docs: README (with screenshots), ARCHITECTURE, DATA_MODEL, AI_AGENTS, CLINICAL_SAFETY, DESIGN_SYSTEM, DEVELOPMENT, TESTING, SUPABASE_MIGRATION, SECURITY and CONTRIBUTING.
+- The offline agent words its funding answers more naturally.
+
 ### Phase 5: AI layer and agents
 - **Provider layer** (`src/server/ai/`): Claude via the official `@anthropic-ai/sdk` (default `claude-opus-5-5`, structured outputs, explicit effort, server-side refusal fallbacks), Gemini via `@google/genai`, and a deterministic **offline engine**. The provider is chosen from server configuration only.
 - **Consent gate**: participant data reaches a cloud model only with a current AI-processing consent; otherwise the offline engine drafts, and the UI says why. **Provenance**: every run writes `ai_runs` (provider, model, input hash, latency, tokens, outcome) and an `ai_run` audit event. **Resilience**: one repair retry for malformed output; refusals, timeouts and API errors fall back to the offline engine, with both runs logged. **Containment**: record text is passed in `<record>` delimiters with neutralised tags, and injection-like text is flagged. A per-clinician hourly AI budget applies.

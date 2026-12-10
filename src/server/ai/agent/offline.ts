@@ -81,7 +81,8 @@ export async function offlineAgent(question: string, exec: Exec): Promise<{ answ
     const lines = r.forecasts.map(
       (f) => `- **${f.participant}** · ${f.category}: ${money(f.spent)} of ${money(f.allocated)} (${f.utilisationPct}% used at ${f.elapsedPct}% of the plan)${f.projectedExhaustion ? `, projected to run out ${d(f.projectedExhaustion)}` : ''}.`,
     );
-    return { answer: `${status === 'any' ? 'Budget position' : `Budgets ${status.replace('-', ' ')}`}:\n${lines.join('\n')}${withheld(r)}`, calls };
+    const heading = { any: 'Budget position', 'over-burn': 'On track to run out before plan end', exhausted: 'Budget already exhausted', 'under-utilised': 'Under-used budgets' }[status];
+    return { answer: `${heading}:\n${lines.join('\n')}${withheld(r)}`, calls };
   }
 
   const kind = /risk|safety|self[- ]harm|incident/.test(q) ? 'safety' : /overdue|unsigned|\bsign|notes?\b/.test(q) ? 'notes' : /consent/.test(q) ? 'consent' : /measure|outcome/.test(q) && !named ? 'measures' : null;
