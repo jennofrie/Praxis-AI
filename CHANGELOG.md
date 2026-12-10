@@ -6,6 +6,13 @@ All notable changes to Praxis. Dates are in Australian format (day month year).
 
 A ground-up rebuild into an evidence-grounded clinical workbench for NDIS allied health. Rationale: [ADR 0001](docs/adr/0001-postgres-and-app-managed-auth.md) and [ADR 0002](docs/adr/0002-retire-support-coordination-toolkit.md).
 
+### Phase 3: Outcome Measures Lab
+- Administer PHQ-9, GAD-7, K10, DASS-21, Barthel and TUG. Item-by-item forms show live progress and a score preview; scoring is repeated on the server, so a tampered form cannot change a score.
+- A PHQ-9 item 9 endorsement shows a safety prompt immediately, before saving. On save, critical items raise a risk flag in the same transaction. A repeat finding escalates the existing live flag instead of duplicating it; a resolved flag never hides a new finding.
+- Result pages show total, band, subscales (DASS-21), item responses, and change since the previous result and since baseline with reliable-change and cutoff verdicts.
+- `TrendChart`, a server-rendered SVG: severity bands, the baseline ± reliable-change envelope and the clinical cutoff, with improvement always plotted upward.
+- Void with reason (once, never rescored). Voided results are excluded from trends and listed separately.
+
 ### Phase 2: clinical record core
 - Participants: list (filters, search), create/edit, a 360° workspace with tabs (Overview, Goals, Session notes, Measures, Funding, Reports, Safety & consent) and a unified timeline.
 - NDIS plans and budget categories. Spend is derived from billable sessions priced against the practice's support catalogue, plus spend recorded for other providers. Per-category forecasts.
