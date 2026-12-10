@@ -9,6 +9,12 @@ export function statusTone(status: Forecast['status']): Tone {
   return status === 'over-burn' || status === 'exhausted' ? 'danger' : status === 'under-utilised' ? 'caution' : status === 'on-track' ? 'positive' : 'neutral';
 }
 
+/** Capital categories are spent in lumps, so burn-rate statuses do not apply to them. */
+export function displayStatus(category: string, status: Forecast['status']): { label: string; tone: Tone } {
+  if (category.startsWith('CAPITAL') && status !== 'exhausted') return { label: 'Capital · lump sum', tone: 'neutral' };
+  return { label: BUDGET_STATUS_LABEL[status], tone: statusTone(status) };
+}
+
 export function forecastFor(b: PlanBudget, plan: { startDate: string; endDate: string }, asOf: string): Forecast {
   return forecastBudget({
     budgetCents: b.allocatedCents,
@@ -35,8 +41,8 @@ export function BudgetForecastRow({ budget, plan, asOf, compact }: { budget: Pla
             {budget.externalSpentCents > 0 ? <> · includes {formatMoney(budget.externalSpentCents, { cents: false })} other providers</> : null}
           </div>
         </div>
-        <Badge tone={statusTone(f.status)} dot>
-          {BUDGET_STATUS_LABEL[f.status]}
+        <Badge tone={displayStatus(budget.category, f.status).tone} dot>
+          {displayStatus(budget.category, f.status).label}
         </Badge>
       </div>
       <div className="relative mt-2.5 h-2 rounded-full bg-surface-3" role="img" aria-label={`${Math.round(usedPct)}% used, ${Math.round(elapsedPct)}% of plan elapsed`}>

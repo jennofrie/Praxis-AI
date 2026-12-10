@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useRef, type ReactNode } from 'react';
 import { useFormStatus } from 'react-dom';
 import { Loader2 } from 'lucide-react';
 import type { FormState } from '@/server/forms';
@@ -62,7 +62,7 @@ export function TextField({
   ...input
 }: BaseFieldProps & Omit<React.InputHTMLAttributes<HTMLInputElement>, 'name' | 'defaultValue'>) {
   const { error, value } = useFieldState(name);
-  const id = `f-${name}`;
+  const id = `f-${name}-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   return (
     <Field id={id} label={label} hint={hint} error={error} className={className}>
       <Input
@@ -88,7 +88,7 @@ export function TextAreaField({
   ...input
 }: BaseFieldProps & Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'name' | 'defaultValue'>) {
   const { error, value } = useFieldState(name);
-  const id = `f-${name}`;
+  const id = `f-${name}-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   return (
     <Field id={id} label={label} hint={hint} error={error} className={className}>
       <Textarea
@@ -116,7 +116,7 @@ export function SelectField({
   ...input
 }: BaseFieldProps & { options: { value: string; label: string }[]; placeholder?: string } & Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'name' | 'defaultValue'>) {
   const { error, value } = useFieldState(name);
-  const id = `f-${name}`;
+  const id = `f-${name}-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   return (
     <Field id={id} label={label} hint={hint} error={error} className={className}>
       <Select

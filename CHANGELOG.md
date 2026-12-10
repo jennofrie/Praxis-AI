@@ -6,6 +6,15 @@ All notable changes to Praxis. Dates are in Australian format (day month year).
 
 A ground-up rebuild into an evidence-grounded clinical workbench for NDIS allied health. Rationale: [ADR 0001](docs/adr/0001-postgres-and-app-managed-auth.md) and [ADR 0002](docs/adr/0002-retire-support-coordination-toolkit.md).
 
+### Phase 4: deterministic intelligence
+- **Attention engine** (`src/domain/attention.ts`): an explainable, prioritised queue built from 13 rules. They cover reportable-incident deadlines, open risks, note timeliness, consent gaps and expiries, plans ending, budget over-burn, exhaustion and late under-use (capital budgets excepted), measurement cadence, and stale report drafts. An overdue Commission notification (100) ranks above a critical risk (97).
+- **Today**: greeting, caseload KPIs, the attention queue (mine or practice-wide), the last 7 days, the practice pulse, and an onboarding checklist for new practices.
+- **Funding**: caseload-wide forecasts per plan category with status filters and projected exhaustion dates.
+- **Compliance Guard**: on-time note-signing rate (90 days), unsigned notes, consent register gaps, language findings in drafts, and measurement cadence. §34(1)(a)–(f) coverage engine for reports (`src/domain/compliance/section34.ts`).
+- **Audit log** viewer with an entity filter. Reads of notes and measures are logged.
+- **Settings**: profile (with AHPRA number), password change, practice details and governance rules (drive the queue), team management (add or deactivate colleagues), and an editable support-item catalogue. Shows AI provider status.
+- Fix: form field IDs are unique per instance (`useId`), so two forms on one page never share label targets.
+
 ### Phase 3: Outcome Measures Lab
 - Administer PHQ-9, GAD-7, K10, DASS-21, Barthel and TUG. Item-by-item forms show live progress and a score preview; scoring is repeated on the server, so a tampered form cannot change a score.
 - A PHQ-9 item 9 endorsement shows a safety prompt immediately, before saving. On save, critical items raise a risk flag in the same transaction. A repeat finding escalates the existing live flag instead of duplicating it; a resolved flag never hides a new finding.
