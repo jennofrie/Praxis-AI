@@ -93,12 +93,12 @@ export function ReportStudio({ id, signed, sections: initial, pack, check: initi
                       setDirty(true);
                     }}
                     rows={Math.max(5, Math.ceil(s.body.length / 90))}
-                    className="w-full rounded-md border border-line-strong bg-bg p-3 text-[14px] leading-relaxed text-ink outline-none focus:border-ink/40 focus:ring-4 focus:ring-accent/12"
+                    className="w-full rounded-xl border border-line-strong bg-bg p-3 text-[14px] leading-relaxed text-ink outline-none focus:border-transparent focus:ring-2 focus:ring-ink/80"
                   />
                   <p className="text-[12px] text-ink-3">Cite evidence with its key in square brackets, for example [S3]. Replace every “[Clinician to complete …]”.</p>
                 </div>
               ) : (
-                <p className="display text-[16px] leading-[1.75] text-ink">
+                <p className="display text-[16px] leading-[1.75]">
                   {s.body.trim() ? (
                     sentences(s.body).map((sentence, i) => {
                       const nums = badNumbers.get(sentence);
@@ -141,7 +141,7 @@ export function ReportStudio({ id, signed, sections: initial, pack, check: initi
                 </dl>
                 {check.blockers.length ? (
                   <div>
-                    <div className="mb-1.5 text-[12px] font-semibold uppercase tracking-wide text-danger">Blocking sign-off</div>
+                    <div className="mb-1.5 text-[13px] font-medium text-danger">Blocking sign-off</div>
                     <ul className="space-y-1">
                       {check.blockers.map((b) => (
                         <li key={b} className="flex gap-2 text-ink-2">
@@ -158,7 +158,7 @@ export function ReportStudio({ id, signed, sections: initial, pack, check: initi
                 )}
                 {check.warnings.length ? (
                   <div>
-                    <div className="mb-1.5 text-[12px] font-semibold uppercase tracking-wide text-caution">Review</div>
+                    <div className="mb-1.5 text-[13px] font-medium text-caution">Review</div>
                     <ul className="space-y-1">
                       {check.warnings.map((w) => (
                         <li key={w} className="flex gap-2 text-ink-2">
@@ -176,14 +176,14 @@ export function ReportStudio({ id, signed, sections: initial, pack, check: initi
                       .slice(0, 6)
                       .map((f) => (
                         <li key={`${f.section}-${f.start}`} className="text-ink-2">
-                          <span className={f.severity === 'block' ? 'font-semibold text-danger' : 'font-semibold text-caution'}>“{f.match}”</span> {f.message}
+                          <span className={f.severity === 'block' ? 'font-medium text-danger' : 'font-medium text-caution'}>“{f.match}”</span> {f.message}
                         </li>
                       ))}
                   </ul>
                 ) : null}
                 {check.s34 ? (
                   <div className="border-t border-line pt-3">
-                    <div className="mb-1.5 text-[12px] font-semibold uppercase tracking-wide text-ink-3">§34(1) coverage</div>
+                    <div className="mb-1.5 text-[13px] font-medium text-ink-3">§34(1) coverage</div>
                     <ul className="space-y-1">
                       {check.s34.map((c) => (
                         <li key={c.criterion} className="flex items-center justify-between gap-2 text-[12.5px]">
@@ -235,7 +235,7 @@ export function ReportStudio({ id, signed, sections: initial, pack, check: initi
 
         <Card>
           <CardBody className="space-y-2">
-            {signState.ok ? <p className="rounded-md bg-positive-soft px-3 py-2 text-[12.5px] text-positive">{signState.message}</p> : null}
+            {signState.ok ? <p className="rounded-xl bg-positive-soft px-3 py-2 text-[12.5px] text-positive">{signState.message}</p> : null}
             <ButtonLink href={`/app/reports/${id}/pdf`} variant={isSigned ? 'primary' : 'secondary'} className="w-full" target="_blank">
               <Download /> {isSigned ? 'Download signed PDF' : 'Preview draft PDF'}
             </ButtonLink>
@@ -261,7 +261,7 @@ export function ReportStudio({ id, signed, sections: initial, pack, check: initi
                         key={p.key}
                         id={`ev-${p.key}`}
                         className={cn(
-                          'rounded-md border p-2 text-[12.5px] transition-colors',
+                          'rounded-xl border p-2 text-[12.5px] transition-colors',
                           focusKey === p.key ? 'border-accent bg-accent-soft' : check?.verify.usedKeys.includes(p.key) ? 'border-line bg-surface' : 'border-dashed border-line opacity-70',
                         )}
                       >
@@ -285,7 +285,7 @@ export function ReportStudio({ id, signed, sections: initial, pack, check: initi
 
 function Metric({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="rounded-md bg-surface-2/60 p-2.5">
+    <div className="rounded-xl bg-surface-2/60 p-2.5">
       <dt className="text-[11.5px] text-ink-3">{label}</dt>
       <dd className="numeric text-[18px] text-ink">{value}</dd>
       <dd className="text-[11px] text-ink-3">{sub}</dd>

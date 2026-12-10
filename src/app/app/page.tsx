@@ -61,7 +61,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="eyebrow">{new Intl.DateTimeFormat('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Australia/Sydney' }).format(now)}</div>
-          <h1 className="display mt-2 text-[38px] leading-tight text-ink md:text-[46px]">
+          <h1 className="display mt-2 text-[38px] leading-tight md:text-[46px]">
             {greeting(now)}, {user.fullName.replace(/^Dr\s+/, '').split(' ')[0]}.
           </h1>
           <p className="mt-2 text-[15px] text-ink-2">
@@ -109,7 +109,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
           {items.length === 0 ? (
             <div className="flex flex-col items-center px-6 py-14 text-center">
               <CheckCircle2 className="size-8 text-positive" />
-              <p className="display mt-3 text-[22px] text-ink">All clear</p>
+              <p className="display mt-3 text-[22px]">All clear</p>
               <p className="mt-1 text-[13.5px] text-ink-3">No risks, overdue notes, consent gaps or funding alerts {practiceScope ? 'in the practice' : 'on your caseload'}.</p>
             </div>
           ) : (
@@ -142,7 +142,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
             <CardHeader eyebrow="Last 7 days" title={`${week.length} session${week.length === 1 ? '' : 's'} · ${minutesLabel(weekMinutes)}`} description={`${formatMoney(weekBilled)} in billable supports`} />
             <CardBody className="space-y-2.5">
               {mySessions.slice(0, 6).map((s) => (
-                <Link key={s.id} href={`/app/sessions/${s.id}`} className="flex items-center justify-between gap-3 rounded-md px-1 py-1 text-[13px] hover:bg-surface-2/60">
+                <Link key={s.id} href={`/app/sessions/${s.id}`} className="flex items-center justify-between gap-3 rounded-xl px-1 py-1 text-[13px] hover:bg-surface-2/60">
                   <span className="min-w-0">
                     <span className="block truncate font-medium text-ink">{s.participantName}</span>
                     <span className="text-[12px] text-ink-3">
@@ -194,7 +194,7 @@ function Onboarding({ counts }: { counts: { participants: number; goals: number;
       <div className="grid md:grid-cols-[1fr_1.3fr]">
         <div className="dark bg-bg p-7 text-ink">
           <div className="eyebrow">Welcome to Praxis</div>
-          <p className="display mt-3 text-[26px] leading-tight text-ink">Five steps and the record starts writing your reports.</p>
+          <p className="display mt-3 text-[26px] leading-tight">Five steps and the record starts writing your reports.</p>
           <p className="mt-3 text-[13.5px] text-ink-2">
             {done} of {steps.length} done
           </p>

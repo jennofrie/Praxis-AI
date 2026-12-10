@@ -34,9 +34,9 @@ export function LanguageLintDemo() {
           value={text}
           onChange={(e) => setText(e.target.value.slice(0, 1200))}
           rows={5}
-          className="mt-3 w-full resize-none rounded-lg border border-line-strong bg-bg p-4 text-[14px] leading-relaxed text-ink outline-none focus:border-ink/40 focus:ring-4 focus:ring-accent/12"
+          className="mt-3 w-full resize-none rounded-2xl border border-line-strong bg-bg p-4 text-[14px] leading-relaxed text-ink outline-none focus:border-transparent focus:ring-2 focus:ring-ink/80"
         />
-        <div className="mt-4 rounded-lg border border-line bg-bg p-4 text-[14px] leading-[1.75] text-ink" aria-label="Annotated preview">
+        <div className="mt-4 rounded-2xl border border-line bg-bg p-4 text-[14px] leading-[1.75] text-ink" aria-label="Annotated preview">
           <Annotated text={text} findings={findings} />
         </div>
         <div className="mt-3 flex gap-4 text-[12px] text-ink-3">
@@ -50,16 +50,16 @@ export function LanguageLintDemo() {
       </div>
       <ul className="scrollbar-thin max-h-[440px] space-y-2.5 overflow-y-auto pr-1" aria-live="polite">
         {findings.length === 0 ? (
-          <li className="rounded-lg border border-positive/30 bg-positive-soft p-4 text-[13.5px] text-positive">
+          <li className="rounded-2xl border border-positive/30 bg-positive-soft p-4 text-[13.5px] text-positive">
             Clean. Person-first, quantified and defensible.
           </li>
         ) : null}
         {findings.map((f) => {
           const fixable = Boolean(f.suggestion) && !/[…/(]/.test(f.suggestion ?? '');
           return (
-            <li key={`${f.ruleId}-${f.start}`} className="rounded-lg border border-line p-3.5">
+            <li key={`${f.ruleId}-${f.start}`} className="rounded-2xl border border-line p-3.5">
               <div className="flex items-center justify-between gap-3">
-                <span className={cn('text-[11px] font-semibold uppercase tracking-[0.08em]', SEV[f.severity].text)}>{SEV[f.severity].label}</span>
+                <span className={cn('text-[11px] font-medium uppercase tracking-[0.08em]', SEV[f.severity].text)}>{SEV[f.severity].label}</span>
                 <span className="numeric text-[11px] text-ink-3">{f.ruleId}</span>
               </div>
               <p className="mt-1.5 text-[13px] text-ink">
@@ -71,7 +71,7 @@ export function LanguageLintDemo() {
                     Try: <span className="text-ink-2">{f.suggestion}</span>
                   </span>
                   {fixable ? (
-                    <button onClick={() => applyFix(f)} className="shrink-0 rounded-md border border-line-strong px-2 py-1 text-[11.5px] font-medium text-ink-2 hover:bg-surface-2">
+                    <button onClick={() => applyFix(f)} className="shrink-0 rounded-full border border-line-strong px-2 py-1 text-[11.5px] font-medium text-ink-2 hover:bg-surface-2">
                       Apply
                     </button>
                   ) : null}

@@ -42,7 +42,7 @@ export function NewReportForm({
           <legend className="text-[13px] font-medium text-ink-2">Report type</legend>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             {(Object.keys(REPORT_TYPES) as ReportType[]).map((t) => (
-              <label key={t} className={cn('cursor-pointer rounded-lg border p-3.5 transition-colors', type === t ? 'border-ink bg-surface shadow-soft' : 'border-line hover:border-line-strong')}>
+              <label key={t} className={cn('cursor-pointer rounded-2xl border p-3.5 transition-colors', type === t ? 'border-ink bg-surface shadow-soft' : 'border-line hover:border-line-strong')}>
                 <input type="radio" name="reportType" value={t} checked={type === t} onChange={() => setType(t)} className="sr-only" />
                 <span className="block text-[14px] font-medium text-ink">{REPORT_TYPES[t].label}</span>
                 <span className="mt-0.5 block text-[12.5px] text-ink-3">{REPORT_TYPES[t].description}</span>
@@ -54,7 +54,7 @@ export function NewReportForm({
           <TextField name="periodStart" label="Period from" type="date" defaultValue={defaultStart} />
           <TextField name="periodEnd" label="Period to" type="date" defaultValue={defaultEnd} />
         </div>
-        <div className="rounded-lg border border-line bg-surface-2/60 p-4 text-[13px] text-ink-2">
+        <div className="rounded-2xl border border-line bg-surface-2/60 p-4 text-[13px] text-ink-2">
           <div className="font-medium text-ink">How this draft is made</div>
           <p className="mt-1">
             Praxis builds a numbered evidence pack from signed notes, goals, measures, funding and risks in the period. The drafter must cite those keys; software then

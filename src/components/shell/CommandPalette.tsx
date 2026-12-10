@@ -61,15 +61,15 @@ export function CommandPalette({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-ink/25 px-4 pt-[12vh] backdrop-blur-[2px] animate-fade" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-bg/60 px-4 pt-[12vh] backdrop-blur-sm animate-fade" onMouseDown={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
-        className="w-full max-w-xl overflow-hidden rounded-xl border border-line bg-surface shadow-lift animate-rise"
+        className="w-full max-w-xl overflow-hidden rounded-3xl border border-line-strong bg-surface shadow-lift animate-rise"
         onMouseDown={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-line px-4">
+        <div className="flex items-center gap-3 border-b border-line px-5">
           <Search className="size-4 text-ink-3" />
           <input
             ref={inputRef}
@@ -110,13 +110,13 @@ export function CommandPalette({
               aria-selected={i === index}
               onMouseEnter={() => setIndex(i)}
               onClick={() => go(item)}
-              className={cn('flex cursor-pointer items-center gap-3 rounded-md px-3 py-2.5', i === index ? 'bg-surface-2' : '')}
+              className={cn('flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5', i === index ? 'bg-surface-3/70' : '')}
             >
-              <span className="grid size-7 place-items-center rounded-md border border-line bg-bg text-ink-3">
+              <span className="grid size-8 place-items-center rounded-full border border-line-strong bg-bg text-ink-3">
                 {item.kind === 'participant' ? <User className="size-3.5" /> : <CornerDownLeft className="size-3.5" />}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13.5px] font-medium text-ink">{item.title}</span>
+                <span className="block truncate text-[14.5px] text-ink">{item.title}</span>
                 <span className="block truncate text-[12px] text-ink-3">{item.subtitle}</span>
               </span>
               {item.kind === 'participant' ? <span className="eyebrow">Participant</span> : null}

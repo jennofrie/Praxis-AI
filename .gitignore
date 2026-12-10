@@ -52,3 +52,6 @@ supabase/.temp/
 /playwright-report/
 /blob-report/
 .artifacts/
+
+# licensed Motionsites hero media (run `npm run media:sync`)
+/public/media/

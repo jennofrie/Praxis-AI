@@ -51,7 +51,7 @@ export function InstrumentForm({ participantId, instrumentId, today }: { partici
                       value={seconds}
                       onChange={(e) => setSeconds(e.target.value)}
                       placeholder="e.g. 12.4"
-                      className="numeric mt-1.5 h-14 w-full rounded-md border border-line-strong bg-surface px-4 text-[24px] text-ink outline-none focus:border-ink/40 focus:ring-4 focus:ring-accent/12"
+                      className="numeric mt-1.5 h-14 w-full rounded-xl border border-line-strong bg-surface px-4 text-[24px] text-ink outline-none focus:border-transparent focus:ring-2 focus:ring-ink/80"
                     />
                   </div>
                   <ul className="space-y-1.5 self-center text-[12.5px] text-ink-3">
@@ -79,7 +79,7 @@ export function InstrumentForm({ participantId, instrumentId, today }: { partici
                             <label
                               key={o.value}
                               className={cn(
-                                'flex min-h-10 cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-[12.5px] leading-snug transition-colors',
+                                'flex min-h-10 cursor-pointer items-center gap-2 rounded-full border px-3 py-2 text-[12.5px] leading-snug transition-colors',
                                 answers[i] === o.value ? 'border-ink bg-ink text-bg' : 'border-line-strong text-ink-2 hover:bg-surface-2',
                               )}
                             >
@@ -108,8 +108,8 @@ export function InstrumentForm({ participantId, instrumentId, today }: { partici
 
         <aside className="space-y-6 xl:sticky xl:top-20 xl:self-start">
           {earlyCritical ? (
-            <div role="alert" className="rounded-lg border border-danger/40 bg-danger-soft p-4">
-              <div className="flex items-center gap-2 text-[13.5px] font-semibold text-danger">
+            <div role="alert" className="rounded-2xl border border-danger/40 bg-danger-soft p-4">
+              <div className="flex items-center gap-2 text-[13.5px] font-medium text-danger">
                 <AlertTriangle className="size-4" /> Item 9 endorsed
               </div>
               <p className="mt-1.5 text-[13px] text-ink-2">
@@ -138,7 +138,7 @@ export function InstrumentForm({ participantId, instrumentId, today }: { partici
                 </dl>
               ) : null}
               {preview?.critical.map((c) => (
-                <p key={c.message} className="rounded-md bg-caution-soft p-2.5 text-[12.5px] text-caution">
+                <p key={c.message} className="rounded-xl bg-caution-soft p-2.5 text-[12.5px] text-caution">
                   {c.message}
                 </p>
               ))}

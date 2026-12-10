@@ -71,7 +71,7 @@ export function ChangeExplorer() {
         </div>
         {/* reliable change envelope around baseline */}
         <div
-          className="absolute top-2 h-8 rounded-md border border-dashed border-ink-3/70 transition-all duration-300"
+          className="absolute top-2 h-8 rounded-full border border-dashed border-ink-3/70 transition-all duration-300"
           style={{ left: `${pos(Math.max(min, base - rc))}%`, width: `${pos(Math.min(max, base + rc)) - pos(Math.max(min, base - rc))}%` }}
           aria-hidden
         />
@@ -87,7 +87,7 @@ export function ChangeExplorer() {
       <div
         aria-live="polite"
         className={cn(
-          'mt-6 rounded-lg border px-4 py-3.5',
+          'mt-6 rounded-2xl border px-4 py-3.5',
           change.direction === 'improved' && 'border-positive/30 bg-positive-soft',
           change.direction === 'deteriorated' && 'border-danger/30 bg-danger-soft',
           change.direction === 'no-reliable-change' && 'border-line bg-surface-2',
@@ -95,7 +95,7 @@ export function ChangeExplorer() {
       >
         <div
           className={cn(
-            'text-[14px] font-semibold',
+            'text-[14px] font-medium',
             change.direction === 'improved' && 'text-positive',
             change.direction === 'deteriorated' && 'text-danger',
             change.direction === 'no-reliable-change' && 'text-ink',

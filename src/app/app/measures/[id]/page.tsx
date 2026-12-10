@@ -59,10 +59,10 @@ export default async function MeasurePage({ params, searchParams }: { params: Pr
           </Notice>
         ) : null}
         {m.critical.length && !m.voidedAt ? (
-          <div role="alert" className="flex gap-3 rounded-lg border border-danger/40 bg-danger-soft p-4">
+          <div role="alert" className="flex gap-3 rounded-2xl border border-danger/40 bg-danger-soft p-4">
             <AlertTriangle className="mt-0.5 size-5 shrink-0 text-danger" />
             <div>
-              <div className="text-[14px] font-semibold text-danger">Safety flag raised</div>
+              <div className="text-[14px] font-medium text-danger">Safety flag raised</div>
               {m.critical.map((c) => (
                 <p key={c.message} className="mt-1 text-[13.5px] text-ink">
                   {c.message}
@@ -112,7 +112,7 @@ export default async function MeasurePage({ params, searchParams }: { params: Pr
           <Card>
             <CardBody className="p-6">
               <div className="eyebrow">Total</div>
-              <div className="display mt-2 text-[64px] leading-none text-ink">
+              <div className="display mt-2 text-[64px] leading-none">
                 {m.total}
                 <span className="text-[24px] text-ink-3">{inst.unit ?? `/${inst.max}`}</span>
               </div>

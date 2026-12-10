@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/landing.jpg" alt="Praxis landing page: the record writes the report" width="100%" />
+<img src="docs/assets/landing.jpg" alt="Praxis landing page: your notes, become the report" width="100%" />
 
 # Praxis
 
@@ -118,6 +118,7 @@ cp .env.example .env.local          # local database URLs are pre-filled
 npm run db:up                       # PostgreSQL 17 on localhost:54329
 npm run db:migrate                  # forward-only, checksummed migrations
 npm run db:seed                     # synthetic demo practice
+npm run media:sync                  # optional: licensed hero video (gradient fallback without it)
 npm run dev                         # http://localhost:3000
 ```
 
@@ -145,7 +146,8 @@ PRAXIS_ANTHROPIC_MODEL=claude-opus-5-5
 | `npm run check` | Typecheck, lint, unit, database tests and production build (the phase gate) |
 | `npm run test:unit` | Domain engines (114 tests) |
 | `npm run test:db` | Real-Postgres tests: RLS isolation, triggers, auth, server actions, AI layer with a mocked provider (55 tests) |
-| `npm run test:e2e` | Playwright on desktop and mobile (34 tests). Run `npm run db:seed` first |
+| `npm run test:e2e` | Playwright on desktop and mobile (36 tests). Run `npm run db:seed` first |
+| `npm run media:sync` | Copy the licensed Motionsites hero media into `public/media/` (not committed) |
 | `npm run db:reset` | Drop, migrate and seed the local database (localhost only) |
 
 ---
@@ -160,7 +162,7 @@ scripts/db/        migrate.mjs (checksums) · reset.mjs · seed.ts (synthetic pr
 src/
   domain/          Pure engines: measures/, compliance/, funding, gas, attention, evidence, report-drafting, report-check
   server/          auth/, db/, participants/, plans/, goals/, sessions/, measures/, safety/, reports/, settings/, ai/, pdf/
-  components/      ui/ (design system), shell/, landing/, participants/, sessions/, measures/, reports/, agent/, …
+  components/      ui/ (design system), shell/, marketing/, landing/, participants/, sessions/, measures/, reports/, agent/, …
   app/             / (landing) · (auth)/login|signup · app/** (workspace)
 tests/             unit/ · db/ · e2e/
 docs/              Architecture, data model, AI, safety, design system, testing, roadmap, ADRs

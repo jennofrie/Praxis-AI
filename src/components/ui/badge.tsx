@@ -3,25 +3,27 @@ import { cn } from '@/lib/cn';
 
 export type Tone = 'neutral' | 'accent' | 'positive' | 'caution' | 'danger' | 'info';
 
-const tones: Record<Tone, string> = {
-  neutral: 'bg-surface-2 text-ink-2 ring-line',
-  accent: 'bg-accent-soft text-accent ring-accent/20',
-  positive: 'bg-positive-soft text-positive ring-positive/20',
-  caution: 'bg-caution-soft text-caution ring-caution/25',
-  danger: 'bg-danger-soft text-danger ring-danger/20',
-  info: 'bg-info-soft text-info ring-info/20',
+const dotTone: Record<Tone, string> = {
+  neutral: 'bg-ink-3',
+  accent: 'bg-accent',
+  positive: 'bg-positive',
+  caution: 'bg-caution',
+  danger: 'bg-danger',
+  info: 'bg-info',
 };
 
+/** Motionsites status pill: paper fill, hairline border, ink text, colour carried by a small dot. */
 export function Badge({ tone = 'neutral', children, dot, className }: { tone?: Tone; children: ReactNode; dot?: boolean; className?: string }) {
+  const showDot = dot ?? tone !== 'neutral';
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11.5px] font-medium ring-1 ring-inset whitespace-nowrap',
-        tones[tone],
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line-strong bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink [&_svg]:size-3',
+        tone === 'danger' && 'border-danger/25 bg-danger-soft text-danger',
         className,
       )}
     >
-      {dot ? <span className="size-1.5 rounded-full bg-current" aria-hidden /> : null}
+      {showDot ? <span className={cn('size-1.5 shrink-0 rounded-full', dotTone[tone])} aria-hidden /> : null}
       {children}
     </span>
   );

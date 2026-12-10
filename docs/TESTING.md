@@ -4,7 +4,7 @@
 |---|---|---|
 | Unit (114) | `npm run test:unit` | Pure engines: dates, funding, all six instruments (scoring, bands, boundaries, validation), reliable change, GAS, pricing, language linter, timeliness, attention rules, §34, evidence pack, `verifyDraft`, offline drafting (every report type verifies against its own pack), report sign-off checks, note structuring, prompt safety, consent gate, password hashing. |
 | Database (55) | `npm run test:db` | Real PostgreSQL (`praxis_test`) as the app role. Covers RLS isolation (guessed IDs, cross-tenant writes, auth-table access, audit tampering), integrity triggers, authentication (lockout, per-IP throttling, deactivation, token hashing and expiry), clinical-record actions, measure actions, and the AI layer with a mocked provider, and the security-review regressions. |
-| E2E (34) | `npm run test:e2e` | Playwright, desktop and Pixel 7. Covers auth flows and lockout, an open-redirect guard, landing interactions and overflow, the full record flow, cross-organisation 404, the measures safety flow, Today, Funding, Compliance and audit, settings, Report Studio through signed PDF, the Note Structurer, and the Caseload Agent. |
+| E2E (36) | `npm run test:e2e` | Playwright, desktop and Pixel 7. Covers auth flows and lockout, an open-redirect guard, landing interactions (typed headline, service pills, demos) and overflow, the full record flow, cross-organisation 404, the measures safety flow, Today, Funding, Compliance and audit, settings, Report Studio through signed PDF, the Note Structurer, and the Caseload Agent. |
 
 `npm run check` = typecheck, lint, unit, db and build. It is the gate for every phase and every PR.
 

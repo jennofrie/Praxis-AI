@@ -47,7 +47,7 @@ export default async function FundingTab({ params }: { params: Promise<{ id: str
               return (
                 <div key={b.id} className="py-2">
                   <BudgetForecastRow budget={b} plan={plan} asOf={today} />
-                  <div className="grid gap-4 rounded-lg bg-surface-2/60 p-4 text-[12.5px] sm:grid-cols-4">
+                  <div className="grid gap-4 rounded-2xl bg-surface-2/60 p-4 text-[12.5px] sm:grid-cols-4">
                     <Metric label="This practice" value={`${formatMoney(b.practiceSpentCents, { cents: false })} · ${b.practiceSessions} sessions`} />
                     <Metric label="Burn per week" value={formatMoney(f.burnPerWeekCents, { cents: false })} />
                     <Metric label="Remaining" value={formatMoney(Math.max(0, f.remainingCents), { cents: false })} />

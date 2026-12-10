@@ -1,18 +1,19 @@
 import { forwardRef, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { cn } from '@/lib/cn';
 
+// Motionsites inputs: pill fields with a hairline border and an ink focus ring.
 const control =
-  'w-full rounded-md border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-ink-3 transition-[border,box-shadow] outline-none focus:border-ink/40 focus:ring-4 focus:ring-accent/12 disabled:opacity-60 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger/10';
+  'w-full border border-line-strong bg-surface text-[15px] text-ink placeholder:text-ink-3 transition-[border,box-shadow] outline-none focus:border-transparent focus:ring-2 focus:ring-ink/80 disabled:bg-surface-2 disabled:opacity-70 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger/40';
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...props }, ref) {
-  return <input ref={ref} className={cn(control, 'h-10', className)} {...props} />;
+  return <input ref={ref} className={cn(control, 'h-12 rounded-full px-5', className)} {...props} />;
 });
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea(
   { className, ...props },
   ref,
 ) {
-  return <textarea ref={ref} className={cn(control, 'min-h-28 py-2.5 leading-relaxed', className)} {...props} />;
+  return <textarea ref={ref} className={cn(control, 'min-h-28 rounded-2xl px-5 py-3 leading-relaxed', className)} {...props} />;
 });
 
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(function Select(
@@ -24,8 +25,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
       ref={ref}
       className={cn(
         control,
-        'h-10 appearance-none bg-[length:12px] bg-[right_12px_center] bg-no-repeat pr-9',
-        "bg-[url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%237a7f8c' stroke-width='1.5'/%3E%3C/svg%3E\")]",
+        'h-12 appearance-none rounded-full px-5 pr-10',
         className,
       )}
       {...props}
@@ -37,7 +37,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
 
 export function Label({ htmlFor, children, className }: { htmlFor?: string; children: ReactNode; className?: string }) {
   return (
-    <label htmlFor={htmlFor} className={cn('block text-[13px] font-medium text-ink-2', className)}>
+    <label htmlFor={htmlFor} className={cn('block text-sm font-medium text-ink', className)}>
       {children}
     </label>
   );
@@ -60,15 +60,15 @@ export function Field({
   className?: string;
 }) {
   return (
-    <div className={cn('space-y-1.5', className)}>
+    <div className={cn('space-y-2', className)}>
       <Label htmlFor={id}>{label}</Label>
       {children}
       {error ? (
-        <p id={`${id}-error`} role="alert" className="text-[12.5px] text-danger">
+        <p id={`${id}-error`} role="alert" className="pl-1 text-xs text-danger">
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="text-[12.5px] text-ink-3">
+        <p id={`${id}-hint`} className="pl-1 text-xs text-ink-3">
           {hint}
         </p>
       ) : null}

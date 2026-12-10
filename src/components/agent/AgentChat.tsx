@@ -27,7 +27,7 @@ const SUGGESTIONS = [
 /** Minimal, safe rendering: **bold** and "- " bullets only. No HTML is ever injected. */
 function Rich({ text }: { text: string }) {
   const lines = text.split('\n');
-  const bold = (s: string) => s.split(/(\*\*[^*]+\*\*)/g).map((part, i) => (part.startsWith('**') && part.endsWith('**') ? <strong key={i} className="font-semibold text-ink">{part.slice(2, -2)}</strong> : <span key={i}>{part}</span>));
+  const bold = (s: string) => s.split(/(\*\*[^*]+\*\*)/g).map((part, i) => (part.startsWith('**') && part.endsWith('**') ? <strong key={i} className="font-medium text-ink">{part.slice(2, -2)}</strong> : <span key={i}>{part}</span>));
   const out: React.ReactNode[] = [];
   let bullets: string[] = [];
   const flush = () => {
@@ -76,18 +76,18 @@ export function AgentChat({ threadId: initialThread, initial, providerLabel }: {
   };
 
   return (
-    <div className="flex min-h-[calc(100dvh-14rem)] flex-col rounded-xl border border-line bg-surface shadow-soft">
+    <div className="flex min-h-[calc(100dvh-14rem)] flex-col rounded-2xl border border-line bg-surface shadow-soft">
       <div className="flex-1 space-y-6 p-5 md:p-7" aria-live="polite">
         {messages.length === 0 ? (
           <div className="mx-auto max-w-xl py-10 text-center">
             <div className="mx-auto grid size-12 place-items-center rounded-full bg-ink text-bg">
               <Bot className="size-5" />
             </div>
-            <h2 className="display mt-4 text-[26px] text-ink">Ask about your caseload</h2>
+            <h2 className="display mt-4 text-[26px]">Ask about your caseload</h2>
             <p className="mt-2 text-[13.5px] text-ink-2">Answers come from read-only tools over your practice’s records. Every answer shows which tools ran and which records were read.</p>
             <div className="mt-6 flex flex-col gap-2">
               {SUGGESTIONS.map((s) => (
-                <button key={s} onClick={() => send(s)} className="rounded-lg border border-line bg-bg px-4 py-2.5 text-left text-[13.5px] text-ink-2 transition-colors hover:border-line-strong hover:text-ink">
+                <button key={s} onClick={() => send(s)} className="rounded-2xl border border-line bg-bg px-4 py-2.5 text-left text-[13.5px] text-ink-2 transition-colors hover:border-line-strong hover:text-ink">
                   {s}
                 </button>
               ))}
@@ -96,7 +96,7 @@ export function AgentChat({ threadId: initialThread, initial, providerLabel }: {
         ) : null}
         {messages.map((m, i) =>
           m.role === 'user' ? (
-            <div key={i} className="ml-auto max-w-[80%] rounded-xl rounded-br-sm bg-ink px-4 py-3 text-[14px] text-bg">
+            <div key={i} className="ml-auto max-w-[80%] rounded-2xl rounded-br-sm bg-ink px-4 py-3 text-[14px] text-bg">
               {m.content}
             </div>
           ) : (
@@ -116,7 +116,7 @@ export function AgentChat({ threadId: initialThread, initial, providerLabel }: {
                   </ul>
                 </details>
               ) : null}
-              <div className="rounded-xl rounded-bl-sm border border-line bg-surface-2/50 px-4 py-3 text-[14px] leading-relaxed text-ink-2">
+              <div className="rounded-2xl rounded-bl-sm border border-line bg-surface-2/50 px-4 py-3 text-[14px] leading-relaxed text-ink-2">
                 <Rich text={m.content} />
                 {m.records?.length ? (
                   <div className="mt-3 flex flex-wrap gap-1.5 border-t border-line pt-3">
@@ -147,7 +147,7 @@ export function AgentChat({ threadId: initialThread, initial, providerLabel }: {
         }}
         className="sticky bottom-0 border-t border-line bg-surface/95 p-3 backdrop-blur"
       >
-        <div className="flex items-end gap-2 rounded-lg border border-line-strong bg-bg p-2 focus-within:border-ink/40 focus-within:ring-4 focus-within:ring-accent/12">
+        <div className="flex items-end gap-2 rounded-2xl border border-line-strong bg-bg p-2 focus-within:border-ink/40 focus-within:ring-4 focus-within:ring-accent/12">
           <textarea
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
@@ -162,7 +162,7 @@ export function AgentChat({ threadId: initialThread, initial, providerLabel }: {
             aria-label="Message"
             className="max-h-40 min-h-9 flex-1 resize-none bg-transparent px-2 py-1.5 text-[14px] text-ink outline-none placeholder:text-ink-3"
           />
-          <button type="submit" disabled={!draft.trim() || pending} aria-label="Send" className={cn('grid size-9 place-items-center rounded-md bg-ink text-bg transition-opacity disabled:opacity-40')}>
+          <button type="submit" disabled={!draft.trim() || pending} aria-label="Send" className={cn('grid size-9 place-items-center rounded-full bg-ink text-bg transition-opacity disabled:opacity-40')}>
             <ArrowUp className="size-4" />
           </button>
         </div>

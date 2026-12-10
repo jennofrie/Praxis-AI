@@ -43,7 +43,7 @@ export default async function ReportPage({ params, searchParams }: { params: Pro
             {!signed && r.authorId === user.userId ? (
               <form action={deleteDraftReport}>
                 <input type="hidden" name="id" value={r.id} />
-                <button className="inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] text-ink-3 hover:bg-danger-soft hover:text-danger">
+                <button className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] text-ink-3 hover:bg-danger-soft hover:text-danger">
                   <Trash2 className="size-4" /> Delete draft
                 </button>
               </form>

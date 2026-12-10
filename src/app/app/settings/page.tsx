@@ -83,7 +83,7 @@ export default async function SettingsPage() {
                       <form action={setUserActive}>
                         <input type="hidden" name="userId" value={t.id} />
                         <input type="hidden" name="active" value={t.isActive ? 'false' : 'true'} />
-                        <button className="rounded-md px-2 py-1 text-[12px] text-ink-3 hover:bg-surface-2 hover:text-ink">{t.isActive ? 'Deactivate' : 'Reactivate'}</button>
+                        <button className="rounded-full px-2 py-1 text-[12px] text-ink-3 hover:bg-surface-2 hover:text-ink">{t.isActive ? 'Deactivate' : 'Reactivate'}</button>
                       </form>
                     ) : null}
                   </div>

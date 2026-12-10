@@ -17,7 +17,7 @@ export function ParticipantTabs({ id, counts }: { id: string; counts: Partial<Re
     { href: `${base}/safety`, label: 'Safety & consent', count: counts.risks, alert: (counts.risks ?? 0) > 0 },
   ];
   return (
-    <nav className="scrollbar-thin -mx-1 flex gap-1 overflow-x-auto border-b border-line px-1" aria-label="Participant sections">
+    <nav className="scrollbar-thin -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1" aria-label="Participant sections">
       {tabs.map((t) => {
         const active = t.href === base ? pathname === base : pathname.startsWith(t.href);
         return (
@@ -26,15 +26,14 @@ export function ParticipantTabs({ id, counts }: { id: string; counts: Partial<Re
             href={t.href}
             aria-current={active ? 'page' : undefined}
             className={cn(
-              'relative flex h-11 shrink-0 items-center gap-2 px-3 text-[13.5px] transition-colors',
-              active ? 'font-medium text-ink' : 'text-ink-3 hover:text-ink-2',
+              'flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14.5px] transition-colors',
+              active ? 'bg-ink text-bg' : 'text-ink hover:bg-surface-3/60',
             )}
           >
             {t.label}
             {t.count ? (
-              <span className={cn('numeric rounded-full px-1.5 text-[11px]', t.alert ? 'bg-danger-soft text-danger' : 'bg-surface-2 text-ink-3')}>{t.count}</span>
+              <span className={cn('numeric rounded-full px-1.5 text-[11px]', t.alert ? 'bg-danger-soft text-danger' : active ? 'bg-bg/15 text-bg' : 'bg-surface-3 text-ink-3')}>{t.count}</span>
             ) : null}
-            {active ? <span className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-ink" /> : null}
           </Link>
         );
       })}

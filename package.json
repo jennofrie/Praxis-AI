@@ -21,7 +21,8 @@
     "test:unit": "vitest run --project unit",
     "test:db": "vitest run --project db",
     "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm run lint && npm run test && npm run build"
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "media:sync": "node scripts/media/sync-hero.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.19.0",

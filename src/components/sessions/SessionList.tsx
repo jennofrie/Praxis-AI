@@ -16,7 +16,7 @@ export function SessionList({ sessions, showParticipant = true, now }: { session
           <li key={s.id}>
             <Link href={`/app/sessions/${s.id}`} className="flex gap-4 px-5 py-4 hover:bg-surface-2/50">
               <div className="w-16 shrink-0 text-center">
-                <div className="display text-[22px] leading-none text-ink">{s.sessionDate.slice(8, 10)}</div>
+                <div className="display text-[22px] leading-none">{s.sessionDate.slice(8, 10)}</div>
                 <div className="mt-1 text-[11px] uppercase tracking-wide text-ink-3">{fmtDate(s.sessionDate, 'day').split(' ').slice(0, 1).join('')} {fmtDate(s.sessionDate).split(' ')[1]}</div>
               </div>
               <div className="min-w-0 flex-1">

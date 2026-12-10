@@ -83,7 +83,7 @@ export default async function ParticipantsPage({ searchParams }: { searchParams:
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-[13.5px]">
               <thead>
-                <tr className="border-b border-line text-[11.5px] uppercase tracking-[0.08em] text-ink-3">
+                <tr className="border-b border-line text-xs uppercase tracking-wide text-ink-3">
                   <th className="px-5 py-3 font-medium">Participant</th>
                   <th className="px-3 py-3 font-medium">NDIS no.</th>
                   <th className="px-3 py-3 font-medium">Primary clinician</th>
@@ -99,8 +99,8 @@ export default async function ParticipantsPage({ searchParams }: { searchParams:
                   return (
                     <tr key={p.id} className="group border-b border-line last:border-0 hover:bg-surface-2/50">
                       <td className="px-5 py-3">
-                        <Link href={`/app/participants/${p.id}`} className="flex items-center gap-3 rounded-sm">
-                          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-surface-3 text-[11px] font-semibold text-ink-2">{initials(name)}</span>
+                        <Link href={`/app/participants/${p.id}`} className="flex items-center gap-3 rounded-full">
+                          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-surface-3 text-[11px] font-medium text-ink-2">{initials(name)}</span>
                           <span className="min-w-0">
                             <span className="block truncate font-medium text-ink group-hover:underline group-hover:decoration-line-strong group-hover:underline-offset-4">{name}</span>
                             <span className="block truncate text-[12px] text-ink-3">{p.primaryDisability ?? '—'}</span>

@@ -62,7 +62,7 @@ export default async function ParticipantMeasures({ params }: { params: Promise<
               <ul className="space-y-1.5 text-[13px]">
                 {[...series].reverse().map((r) => (
                   <li key={r.id}>
-                    <Link href={`/app/measures/${r.id}`} className="grid grid-cols-[1fr_auto] items-baseline gap-x-3 rounded-md px-2 py-1.5 hover:bg-surface-2">
+                    <Link href={`/app/measures/${r.id}`} className="grid grid-cols-[1fr_auto] items-baseline gap-x-3 rounded-full px-2 py-1.5 hover:bg-surface-2">
                       <span className="numeric whitespace-nowrap text-ink-3">{fmtDate(r.administeredOn)}</span>
                       <span className="numeric text-right text-ink">{r.total}</span>
                       <span className={`col-span-2 truncate text-[11.5px] ${r.bandLevel >= 3 ? 'text-danger' : r.bandLevel >= 1 ? 'text-caution' : 'text-positive'}`}>{r.band}</span>

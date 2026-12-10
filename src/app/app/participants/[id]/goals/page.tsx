@@ -34,7 +34,7 @@ export default async function GoalsPage({ params }: { params: Promise<{ id: stri
         <Card className="flex flex-col justify-between p-5">
           <div>
             <div className="eyebrow">Aggregate GAS T-score</div>
-            <div className="display mt-3 text-[56px] leading-none text-ink">{t !== null ? t.toFixed(1) : '—'}</div>
+            <div className="display mt-3 text-[56px] leading-none">{t !== null ? t.toFixed(1) : '—'}</div>
             <p className="mt-2 text-[13px] text-ink-2">{t !== null ? gasInterpretation(t) : 'Rate at least one goal to calculate.'}</p>
           </div>
           <p className="mt-6 text-[12px] leading-relaxed text-ink-3">
@@ -68,7 +68,7 @@ export default async function GoalsPage({ params }: { params: Promise<{ id: stri
                   </p>
                 ) : null}
                 {scale ? (
-                  <ol className="overflow-hidden rounded-md border border-line text-[12.5px]">
+                  <ol className="overflow-hidden rounded-xl border border-line text-[12.5px]">
                     {[...GAS_LEVELS].reverse().map((l) => {
                       const text = scale[l.level === -2 ? 'levelM2' : l.level === -1 ? 'levelM1' : l.level === 0 ? 'level0' : l.level === 1 ? 'levelP1' : 'levelP2'];
                       const current = latest?.gasLevel === l.level;
@@ -109,7 +109,7 @@ export default async function GoalsPage({ params }: { params: Promise<{ id: stri
                   {(['active', 'paused', 'achieved', 'discontinued'] as const)
                     .filter((s) => s !== g.status)
                     .map((s) => (
-                      <button key={s} name="status" value={s} className="rounded-md px-2 py-1 text-[12px] text-ink-3 hover:bg-surface-2 hover:text-ink">
+                      <button key={s} name="status" value={s} className="rounded-full px-2 py-1 text-[12px] text-ink-3 hover:bg-surface-2 hover:text-ink">
                         Mark {s}
                       </button>
                     ))}

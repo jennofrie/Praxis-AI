@@ -45,7 +45,7 @@ export default async function SessionPage({ params, searchParams }: { params: Pr
           actions={
             <form action={deleteDraftSession}>
               <input type="hidden" name="id" value={s.id} />
-              <button className="inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] text-ink-3 hover:bg-danger-soft hover:text-danger">
+              <button className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] text-ink-3 hover:bg-danger-soft hover:text-danger">
                 <Trash2 className="size-4" /> Delete draft
               </button>
             </form>
@@ -104,7 +104,7 @@ export default async function SessionPage({ params, searchParams }: { params: Pr
                     ] as const
                   ).map(([k, label]) =>
                     s.soap?.[k] ? (
-                      <div key={k} className="rounded-lg bg-surface-2/60 p-4">
+                      <div key={k} className="rounded-2xl bg-surface-2/60 p-4">
                         <dt className="eyebrow">{label}</dt>
                         <dd className="mt-1.5 whitespace-pre-line text-[13.5px] leading-relaxed text-ink">{s.soap[k]}</dd>
                       </div>

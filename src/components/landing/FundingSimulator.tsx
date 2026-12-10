@@ -44,7 +44,8 @@ export function FundingSimulator() {
   // A what-if from day one: the engine needs time elapsed to call under-use, so the projection judges it here.
   const uiStatus = f.status === 'on-track' && usedPct < 80 ? 'under-utilised' : f.status;
   const tone = uiStatus === 'over-burn' || uiStatus === 'exhausted' ? 'danger' : uiStatus === 'on-track' ? 'positive' : 'caution';
-  const toneText = { danger: 'text-danger', positive: 'text-positive', caution: 'text-caution' }[tone];
+  // Motionsites restraint: results read in ink; only a shortfall turns red.
+  const toneText = { danger: 'text-danger', positive: 'text-ink-display', caution: 'text-ink-display' }[tone];
   // Budget used evenly across the year: the ideal schedule.
   const idealPerFortnight = (budget * 100) / (sessionCost * (total / 14));
 
@@ -65,7 +66,7 @@ export function FundingSimulator() {
                 onClick={() => setRateId(r.id)}
                 aria-pressed={r.id === rateId}
                 className={cn(
-                  'rounded-md border px-3 py-2 text-left text-[12.5px] transition-colors',
+                  'rounded-xl border px-3 py-2 text-left text-[12.5px] transition-colors',
                   r.id === rateId ? 'border-ink bg-ink text-bg' : 'border-line-strong text-ink-2 hover:bg-surface-2',
                 )}
               >
@@ -85,7 +86,7 @@ export function FundingSimulator() {
         <div className="flex items-start justify-between gap-4">
           <div>
             <div className="eyebrow">Projected outcome</div>
-            <div className={cn('display mt-2 text-[34px] leading-[1.05]', toneText)} aria-live="polite">
+            <div className={cn('display mt-2 text-[40px] font-light leading-[1.05]', toneText)} aria-live="polite">
               {f.projectedExhaustion ? `Runs out ${formatDisplayDate(f.projectedExhaustion, { day: 'numeric', month: 'long' })}` : 'Lasts the plan year'}
             </div>
             <p className="mt-2 text-[13.5px] text-ink-2">
@@ -112,7 +113,7 @@ export function FundingSimulator() {
             <span>Plan year</span>
             <span className="numeric">{formatDisplayDate(PLAN_END, { month: 'short', year: 'numeric' })}</span>
           </div>
-          <div className="relative h-10 overflow-hidden rounded-md border border-line bg-surface-2">
+          <div className="relative h-10 overflow-hidden rounded-full border border-line bg-surface-2">
             <div
               className={cn('absolute inset-y-0 left-0 transition-[width] duration-500', tone === 'danger' ? 'bg-danger/18' : 'bg-positive/18')}
               style={{ width: `${coveredPct}%` }}

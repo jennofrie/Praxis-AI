@@ -29,7 +29,7 @@ export default async function NewMeasurePage({ searchParams }: { searchParams: P
             <Link
               key={p.id}
               href={{ query: { participant: p.id, ...(inst ? { instrument: inst } : {}) } }}
-              className={cn('block rounded-md px-3 py-2 text-[13.5px]', p.id === participant ? 'bg-ink text-bg' : 'text-ink-2 hover:bg-surface-2')}
+              className={cn('block rounded-xl px-3 py-2 text-[13.5px]', p.id === participant ? 'bg-ink text-bg' : 'text-ink-2 hover:bg-surface-2')}
             >
               {p.preferredName ?? p.firstName} {p.lastName}
             </Link>
@@ -43,12 +43,12 @@ export default async function NewMeasurePage({ searchParams }: { searchParams: P
                 key={i.id}
                 href={{ query: { ...(participant ? { participant } : {}), instrument: i.id } }}
                 className={cn(
-                  'rounded-lg border p-4 transition-colors',
+                  'rounded-2xl border p-4 transition-colors',
                   inst === i.id ? 'border-ink bg-surface shadow-soft' : 'border-line bg-surface/60 hover:border-line-strong hover:bg-surface',
                 )}
               >
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="display text-[20px] text-ink">{i.shortName}</span>
+                  <span className="display text-[20px]">{i.shortName}</span>
                   <span className="text-[11px] text-ink-3">{i.kind === 'timed' ? 'Timed' : `${i.items.length} items`}</span>
                 </div>
                 <p className="mt-1.5 text-[12.5px] leading-snug text-ink-2">{i.description}</p>

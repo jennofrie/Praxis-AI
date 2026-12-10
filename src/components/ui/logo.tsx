@@ -1,20 +1,24 @@
 import { cn } from '@/lib/cn';
 
-export function LogoMark({ className }: { className?: string }) {
+/** The Motionsites wordmark: name, registered mark and an asterisk glyph. */
+export function Wordmark({ size = 'lg', className }: { size?: 'lg' | 'sm'; className?: string }) {
+  const text = size === 'lg' ? 'text-[21px] sm:text-[26px]' : 'text-[19px]';
+  const mark = size === 'lg' ? 'text-[25px] sm:text-[30px]' : 'text-[22px]';
   return (
-    <svg viewBox="0 0 64 64" aria-hidden className={cn('size-7', className)}>
-      <rect width="64" height="64" rx="14" className="fill-ink" />
-      <path d="M22 46V18h11.5a9.5 9.5 0 0 1 0 19H22" fill="none" className="stroke-bg" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="43" cy="46" r="4" className="fill-accent" />
-    </svg>
+    <span className={cn('inline-flex flex-row items-center gap-3 text-ink-display', className)}>
+      <span className={cn(text, 'select-none font-medium tracking-tight')}>Praxis&reg;</span>
+      <span aria-hidden="true" className={cn(mark, 'mb-1 select-none font-medium leading-none tracking-[-0.02em]')}>
+        &#10033;
+      </span>
+    </span>
   );
 }
 
-export function Wordmark({ className }: { className?: string }) {
+/** Compact mark for tight spaces. */
+export function LogoMark({ className }: { className?: string }) {
   return (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <LogoMark />
-      <span className="display text-[21px] leading-none tracking-[-0.03em] text-ink">Praxis</span>
+    <span aria-hidden className={cn('text-[22px] font-medium leading-none text-ink-display', className)}>
+      &#10033;
     </span>
   );
 }

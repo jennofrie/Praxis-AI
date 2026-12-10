@@ -58,7 +58,7 @@ export function EvidenceChainDemo() {
   return (
     <div className="relative" aria-label="Animated example: a session note becomes a cited report sentence" role="img">
       {/* Note card */}
-      <div className="relative rounded-xl border border-line bg-surface p-5 shadow-lift">
+      <div className="relative rounded-2xl border border-line bg-surface p-5 shadow-lift">
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2 text-[12px] text-ink-3">
             <NotebookPen className="size-3.5" />
@@ -73,10 +73,10 @@ export function EvidenceChainDemo() {
           <NoteText text={NOTE.slice(0, shown)} linked={linked} />
         </p>
         <div className={cn('mt-3 flex flex-wrap gap-2 transition-all duration-500', linked ? 'opacity-100' : 'translate-y-1 opacity-0')}>
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-accent/25 bg-accent-soft px-2 py-1 text-[11.5px] text-accent">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent-soft px-2 py-1 text-[11.5px] text-accent">
             <Target className="size-3" /> G2 · Prepares a simple meal independently
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-info/25 bg-info-soft px-2 py-1 text-[11.5px] text-info">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-info/25 bg-info-soft px-2 py-1 text-[11.5px] text-info">
             <span className="numeric">M4</span> GAD-7 linked
           </span>
         </div>
@@ -85,7 +85,7 @@ export function EvidenceChainDemo() {
       {/* Measure card */}
       <div
         className={cn(
-          'relative z-10 -mt-3 ml-8 mr-[-8px] rounded-xl border border-line bg-surface p-4 shadow-lift transition-all duration-700 sm:ml-16',
+          'relative z-10 -mt-3 ml-8 mr-[-8px] rounded-2xl border border-line bg-surface p-4 shadow-lift transition-all duration-700 sm:ml-16',
           s >= 2 ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0',
         )}
       >
@@ -103,7 +103,7 @@ export function EvidenceChainDemo() {
       {/* Report card */}
       <div
         className={cn(
-          'relative z-20 -mt-3 mr-6 rounded-xl border border-line bg-surface p-5 shadow-lift transition-all duration-700 sm:mr-14',
+          'relative z-20 -mt-3 mr-6 rounded-2xl border border-line bg-surface p-5 shadow-lift transition-all duration-700 sm:mr-14',
           s >= 3 ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0',
         )}
       >
@@ -111,7 +111,7 @@ export function EvidenceChainDemo() {
           <FileText className="size-3.5" />
           <span className="font-medium text-ink-2">Progress report · draft</span>
         </div>
-        <p className="display text-[16.5px] leading-[1.55] text-ink">
+        <p className="display text-[16.5px] leading-[1.55]">
           Tom now prepares a simple meal with two verbal prompts <Cite k="S14" /> compared with five at baseline <Cite k="S3" />. Anxiety
           symptoms show reliable improvement on the GAD-7, from 15 to 9 <Cite k="M4" />.
         </p>

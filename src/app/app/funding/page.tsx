@@ -64,7 +64,7 @@ export default async function FundingPage({ searchParams }: { searchParams: Prom
         <div className="overflow-x-auto">
           <table className="w-full min-w-[880px] text-left text-[13.5px]">
             <thead>
-              <tr className="border-b border-line text-[11.5px] uppercase tracking-[0.08em] text-ink-3">
+              <tr className="border-b border-line text-xs uppercase tracking-wide text-ink-3">
                 <th className="px-5 py-3 font-medium">Participant</th>
                 <th className="px-3 py-3 font-medium">Category</th>
                 <th className="px-3 py-3 font-medium">Used vs time</th>

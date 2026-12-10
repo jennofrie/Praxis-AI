@@ -47,7 +47,7 @@ export function Timeline({ events }: { events: TimelineEvent[] }) {
               <Icon className="size-3.5" />
             </span>
             {e.href ? (
-              <Link href={e.href} className="-m-1 min-w-0 flex-1 rounded-md p-1 hover:bg-surface-2/60">
+              <Link href={e.href} className="-m-1 min-w-0 flex-1 rounded-xl p-1 hover:bg-surface-2/60">
                 {body}
               </Link>
             ) : (

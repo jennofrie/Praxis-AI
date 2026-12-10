@@ -39,7 +39,7 @@ export default async function ParticipantLayout({ children, params }: { children
       </div>
       <header className="flex flex-wrap items-end justify-between gap-5 pb-6">
         <div className="min-w-0">
-          <h1 className="display text-[36px] leading-tight text-ink md:text-[42px]">
+          <h1 className="display text-[36px] leading-tight md:text-[42px]">
             {displayName(p)}
             {p.pronouns ? <span className="ml-3 align-middle text-[14px] font-normal text-ink-3">({p.pronouns})</span> : null}
           </h1>

@@ -1,65 +1,103 @@
 @import "tailwindcss";
 
 /*
- * Praxis design tokens: "Clinical Editorial".
- * Paper and ink, one clay accent, muted signal colours, and a serif for display.
- * Components use semantic tokens only (bg-surface, text-ink-2, border-line …), never raw hex values.
+ * Praxis design tokens: the Motionsites system (as used in QC-Voice-Agent).
+ * White canvas, near-black display type set light and tight, a forest ink,
+ * moss as the one accent, sage greys for secondary text, hairline mist borders,
+ * pill controls and 16px cards. No drop shadows on content; depth comes from space.
+ * Components use semantic tokens only (bg-surface, text-ink-2, border-line …), never raw hex.
  */
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f5f3ee;
-  --surface: #fbfaf7;
-  --surface-2: #efece5;
-  --surface-3: #e7e3da;
-  --line: #e3dfd5;
-  --line-strong: #cec8ba;
-  --ink: #121826;
-  --ink-2: #474d5c;
-  --ink-3: #7a7f8c;
-  --accent: #c4572f;
-  --accent-hover: #ad4925;
-  --accent-soft: #f6e4db;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #fafbf9; /* paper */
+  --surface-3: #f1f3f1; /* mist */
+  --line: #eef1ee;
+  --line-strong: #e2e7e2;
+  --ink-display: #0a0a0a;
+  --ink: #1c2e1e;
+  --ink-2: #5a635a; /* sage-600 */
+  --ink-3: #6e7c6e; /* sage-500, darkened slightly for AA on white */
+  --accent: #4d6d47; /* moss */
+  --accent-hover: #3f5b3a;
+  --accent-soft: #eef2ed;
   --accent-ink: #ffffff;
-  --positive: #4b7a5c;
-  --positive-soft: #e2ece4;
-  --caution: #9c7118;
-  --caution-soft: #f3ead3;
-  --danger: #b0433a;
-  --danger-soft: #f5e1dd;
-  --info: #46668a;
-  --info-soft: #e1e8f0;
-  --focus: #c4572f;
-  --shadow-color: 32 28 20;
+  --selection: #eaece9;
+  --positive: #1a7f37;
+  --positive-soft: #eaf5ec;
+  --caution: #9a6700;
+  --caution-soft: #fbf3e0;
+  --danger: #b42318;
+  --danger-soft: #fdf1ef;
+  --info: #2f6fd0;
+  --info-soft: #eef4fc;
+  --focus: #4d6d47;
+  --shadow-color: 28 46 30;
   color-scheme: light;
 }
 
+/* Night: the same system in forest tones. The landing and auth pages stay light (see .light-scope). */
 .dark {
-  --bg: #0c0f16;
-  --surface: #11151e;
-  --surface-2: #171c27;
-  --surface-3: #1e2431;
-  --line: #222836;
-  --line-strong: #323a4b;
-  --ink: #ece8e0;
-  --ink-2: #aeb2bc;
-  --ink-3: #7a808d;
-  --accent: #e2805a;
-  --accent-hover: #ec9472;
-  --accent-soft: #33211a;
-  --accent-ink: #160c08;
-  --positive: #7fb08f;
-  --positive-soft: #18261d;
-  --caution: #d6ad5a;
+  --bg: #0d110e;
+  --surface: #111612;
+  --surface-2: #151b16;
+  --surface-3: #1b231c;
+  --line: #1f2820;
+  --line-strong: #2b372c;
+  --ink-display: #f4f6f3;
+  --ink: #e6ebe5;
+  --ink-2: #a7b2a6;
+  --ink-3: #849184;
+  --accent: #9dbb94;
+  --accent-hover: #b4cdac;
+  --accent-soft: #1b2a1b;
+  --accent-ink: #0d110e;
+  --selection: #26332a;
+  --positive: #7ec795;
+  --positive-soft: #142219;
+  --caution: #d9b25c;
   --caution-soft: #2a2414;
-  --danger: #e07a70;
-  --danger-soft: #2e1916;
-  --info: #86a6c9;
-  --info-soft: #172231;
-  --focus: #e2805a;
+  --danger: #ec8a7f;
+  --danger-soft: #2c1714;
+  --info: #8cb4ec;
+  --info-soft: #152131;
+  --focus: #9dbb94;
   --shadow-color: 0 0 0;
   color-scheme: dark;
+}
+
+/* Marketing and sign-in pages are always the light Motionsites canvas. */
+.light-scope {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #fafbf9;
+  --surface-3: #f1f3f1;
+  --line: #eef1ee;
+  --line-strong: #e2e7e2;
+  --ink-display: #0a0a0a;
+  --ink: #1c2e1e;
+  --ink-2: #5a635a;
+  --ink-3: #6e7c6e;
+  --accent: #4d6d47;
+  --accent-hover: #3f5b3a;
+  --accent-soft: #eef2ed;
+  --accent-ink: #ffffff;
+  --selection: #eaece9;
+  --positive: #1a7f37;
+  --positive-soft: #eaf5ec;
+  --caution: #9a6700;
+  --caution-soft: #fbf3e0;
+  --danger: #b42318;
+  --danger-soft: #fdf1ef;
+  --info: #2f6fd0;
+  --info-soft: #eef4fc;
+  --focus: #4d6d47;
+  color-scheme: light;
+  background: var(--bg);
+  color: var(--ink);
 }
 
 @theme inline {
@@ -69,6 +107,7 @@
   --color-surface-3: var(--surface-3);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-ink-display: var(--ink-display);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
@@ -85,24 +124,24 @@
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
 
-  --radius-sm: 6px;
-  --radius-md: 9px;
-  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-xl: 20px;
 
-  --shadow-soft: 0 1px 2px rgb(var(--shadow-color) / 0.05), 0 4px 16px -6px rgb(var(--shadow-color) / 0.08);
-  --shadow-lift: 0 2px 4px rgb(var(--shadow-color) / 0.06), 0 18px 40px -16px rgb(var(--shadow-color) / 0.22);
+  --shadow-soft: 0 0 0 0 transparent;
+  --shadow-lift: 0 30px 80px -24px rgb(var(--shadow-color) / 0.18), 0 0 0 1px rgb(var(--shadow-color) / 0.05);
 
-  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  --animate-fade: fade 0.4s ease both;
+  --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade: fade 0.5s ease both;
 }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes fade {
@@ -112,8 +151,14 @@
 @keyframes draw {
   to { stroke-dashoffset: 0; }
 }
-@keyframes caret {
+@keyframes blink {
+  0%, 100% { opacity: 1; }
   50% { opacity: 0; }
+}
+@keyframes pop {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
 }
 @keyframes pulse-ring {
   0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 45%, transparent); }
@@ -131,15 +176,16 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
+    font-feature-settings: "cv11", "ss01", "ss03";
   }
   ::selection {
-    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    background: var(--selection);
+    color: var(--ink);
   }
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: 9999px;
   }
   h1, h2, h3 {
     text-wrap: balance;
@@ -153,32 +199,29 @@
 }
 
 @layer components {
-  /* Editorial small caps label */
+  /* Small, calm label. Sentence case; no shouty tracking. */
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
+    font-weight: 450;
+    letter-spacing: 0;
     color: var(--ink-3);
   }
+  /* Motionsites display type: light weight, tight tracking, near-black. */
   .display {
     font-family: var(--font-display);
-    font-optical-sizing: auto;
-    font-variation-settings: "SOFT" 30, "WONK" 0;
-    letter-spacing: -0.02em;
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    color: var(--ink-display);
+    font-feature-settings: "cv11", "ss01", "ss03", "tnum" 0;
   }
   .numeric {
-    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.01em;
   }
-  .hairline {
-    border-color: var(--line);
-  }
-  .paper-grain {
-    background-image: radial-gradient(color-mix(in srgb, var(--ink) 4%, transparent) 0.6px, transparent 0.6px);
-    background-size: 3px 3px;
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
   .draw-line {
     stroke-dasharray: var(--len, 1000);
@@ -188,12 +231,18 @@
   .caret::after {
     content: "";
     display: inline-block;
-    width: 1px;
+    width: 2px;
     height: 1.05em;
-    margin-left: 1px;
+    margin-left: 2px;
     vertical-align: -0.15em;
-    background: var(--accent);
-    animation: caret 1s steps(1) infinite;
+    background: currentColor;
+    animation: blink 1s step-end infinite;
+  }
+  .animate-blink {
+    animation: blink 1s step-end infinite;
+  }
+  .pop {
+    animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
   .pulse-danger {
     animation: pulse-ring 2s infinite;
@@ -201,6 +250,12 @@
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: var(--line-strong) transparent;
+  }
+  select.appearance-none {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%235A635A' stroke-width='1.5'%3E%3Cpath d='M6 8l4 4 4-4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1rem 1rem;
   }
 }
 

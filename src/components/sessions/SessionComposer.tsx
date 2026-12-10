@@ -144,7 +144,7 @@ export function SessionComposer({ participants, participantId, goals, supportIte
                         key={d}
                         type="button"
                         onClick={() => setDuration(d)}
-                        className={cn('h-10 flex-1 rounded-md border text-[13px]', duration === d ? 'border-ink bg-ink text-bg' : 'border-line-strong text-ink-2 hover:bg-surface-2')}
+                        className={cn('h-10 flex-1 rounded-full border text-[13px]', duration === d ? 'border-ink bg-ink text-bg' : 'border-line-strong text-ink-2 hover:bg-surface-2')}
                       >
                         {d}
                       </button>
@@ -157,7 +157,7 @@ export function SessionComposer({ participants, participantId, goals, supportIte
                       max={600}
                       value={duration || ''}
                       onChange={(e) => setDuration(Number(e.target.value))}
-                      className="h-10 w-20 rounded-md border border-line-strong bg-surface px-2 text-center text-sm"
+                      className="h-10 w-20 rounded-full border border-line-strong bg-surface px-2 text-center text-sm"
                       aria-label="Custom duration in minutes"
                     />
                   </div>
@@ -178,7 +178,7 @@ export function SessionComposer({ participants, participantId, goals, supportIte
                   type="button"
                   onClick={runStructurer}
                   disabled={!participantId || structuring || note.trim().length < 20}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line-strong px-3 text-[12.5px] font-medium text-ink-2 transition-colors hover:bg-surface-2 disabled:opacity-50"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line-strong px-3 text-[12.5px] font-medium text-ink-2 transition-colors hover:bg-surface-2 disabled:opacity-50"
                 >
                   {structuring ? <Loader2 className="size-3.5 animate-spin" /> : <Wand2 className="size-3.5" />}
                   Structure note
@@ -238,7 +238,7 @@ export function SessionComposer({ participants, participantId, goals, supportIte
                         onChange={(e) => setSelectedGoals((cur) => (e.target.checked ? [...cur, g.id] : cur.filter((x) => x !== g.id)))}
                         className="peer sr-only"
                       />
-                      <span className="inline-flex items-center gap-2 rounded-md border border-line-strong px-3 py-2 text-[13px] text-ink-2 transition-colors peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-accent">
+                      <span className="inline-flex items-center gap-2 rounded-xl border border-line-strong px-3 py-2 text-[13px] text-ink-2 transition-colors peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-accent">
                         <span className="numeric text-[11px] text-ink-3">{g.label}</span>
                         {g.title}
                       </span>
@@ -267,8 +267,8 @@ export function SessionComposer({ participants, participantId, goals, supportIte
                   </div>
                   <ul className="scrollbar-thin max-h-72 space-y-2 overflow-y-auto">
                     {findings.map((f) => (
-                      <li key={`${f.ruleId}-${f.start}`} className="rounded-md border border-line p-2.5 text-[12.5px]">
-                        <span className={cn('font-semibold', f.severity === 'block' ? 'text-danger' : f.severity === 'warn' ? 'text-caution' : 'text-info')}>“{f.match}”</span>{' '}
+                      <li key={`${f.ruleId}-${f.start}`} className="rounded-xl border border-line p-2.5 text-[12.5px]">
+                        <span className={cn('font-medium', f.severity === 'block' ? 'text-danger' : f.severity === 'warn' ? 'text-caution' : 'text-info')}>“{f.match}”</span>{' '}
                         <span className="text-ink-2">{f.message}</span>
                         {f.suggestion ? <div className="mt-1 text-ink-3">Try: {f.suggestion}</div> : null}
                       </li>
@@ -305,11 +305,11 @@ export function SessionComposer({ participants, participantId, goals, supportIte
                       value={rate}
                       placeholder={limit ? (limit / 100).toFixed(2) : ''}
                       onChange={(e) => setRate(e.target.value)}
-                      className="h-10 w-full rounded-md border border-line-strong bg-surface px-3 text-sm"
+                      className="h-10 w-full rounded-full border border-line-strong bg-surface px-3 text-sm"
                     />
                   </Field>
                   {line ? (
-                    <div className="rounded-md bg-surface-2/70 p-3 text-[12.5px] text-ink-2">
+                    <div className="rounded-xl bg-surface-2/70 p-3 text-[12.5px] text-ink-2">
                       <span className="numeric">{line.hours.toFixed(2)} h</span> × <span className="numeric">{formatMoney(rateCents ?? 0)}</span> ={' '}
                       <span className="numeric font-medium text-ink">{formatMoney(line.amountCents)}</span>
                       {line.overLimit ? <div className="mt-1 font-medium text-danger">Above the price limit. This cannot be saved.</div> : null}
@@ -343,10 +343,10 @@ export function SessionComposer({ participants, participantId, goals, supportIte
 }
 
 function StructurerPanel({ result, participantId }: { result: StructureResult; participantId: string | null }) {
-  if (!result.ok) return <p className="rounded-md bg-danger-soft px-3 py-2 text-[12.5px] text-danger">{result.error}</p>;
+  if (!result.ok) return <p className="rounded-xl bg-danger-soft px-3 py-2 text-[12.5px] text-danger">{result.error}</p>;
   const d = result.data!;
   return (
-    <div className="space-y-2 rounded-lg border border-line bg-surface-2/60 p-3 text-[12.5px]">
+    <div className="space-y-2 rounded-2xl border border-line bg-surface-2/60 p-3 text-[12.5px]">
       <div className="flex flex-wrap items-center gap-2 text-ink-2">
         <Wand2 className="size-3.5" />
         <span className="font-medium text-ink">Structured {result.provider === 'offline' ? 'offline' : `with ${result.model}`}</span>
@@ -372,7 +372,7 @@ function StructurerPanel({ result, participantId }: { result: StructureResult; p
         </p>
       ) : null}
       {d.riskCues.length ? (
-        <div className="rounded-md border border-danger/30 bg-danger-soft p-2.5">
+        <div className="rounded-xl border border-danger/30 bg-danger-soft p-2.5">
           <div className="font-medium text-danger">Possible risk in this note</div>
           <ul className="mt-1 list-disc space-y-0.5 pl-4 text-ink-2">
             {d.riskCues.map((r) => (

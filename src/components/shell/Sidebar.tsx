@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LogOut, Search, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { Wordmark } from '@/components/ui/logo';
 import { Kbd } from '@/components/ui/misc';
@@ -17,55 +17,47 @@ export interface ShellUser {
   role: string;
 }
 
+/** Motionsites console sidebar: hairline right edge, pill links (active in solid ink), account block at the foot. */
 export function Sidebar({ user, open, onClose, onSearch }: { user: ShellUser; open: boolean; onClose: () => void; onSearch: () => void }) {
   const pathname = usePathname();
-
-  const initials = user.fullName
-    .split(/\s+/)
-    .map((p) => p[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase();
 
   return (
     <>
       <div
-        className={cn('fixed inset-0 z-30 bg-ink/30 backdrop-blur-[1px] transition-opacity lg:hidden', open ? 'opacity-100' : 'pointer-events-none opacity-0')}
+        className={cn('fixed inset-0 z-30 bg-bg/70 backdrop-blur-sm transition-opacity duration-300 lg:hidden', open ? 'opacity-100' : 'pointer-events-none opacity-0')}
         onClick={onClose}
         aria-hidden
       />
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-40 flex w-[264px] flex-col border-r border-line bg-surface transition-transform duration-200 lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-40 flex w-[264px] flex-col border-r border-line bg-bg px-4 py-6 transition-transform duration-300 lg:sticky lg:top-0 lg:h-dvh lg:w-[248px] lg:translate-x-0',
           open ? 'translate-x-0' : '-translate-x-full',
         )}
         aria-label="Primary"
       >
-        <div className="flex h-16 items-center justify-between px-5">
-          <Link href="/app" className="rounded-md" aria-label="Praxis home">
-            <Wordmark />
+        <div className="mb-8 flex items-center justify-between px-2">
+          <Link href="/app" className="rounded-full" aria-label="Praxis home">
+            <Wordmark size="sm" />
           </Link>
-          <button className="rounded-md p-1.5 text-ink-3 hover:bg-surface-2 lg:hidden" onClick={onClose} aria-label="Close menu">
+          <button className="rounded-full p-2 text-ink-3 hover:bg-surface-3/60 lg:hidden" onClick={onClose} aria-label="Close menu">
             <X className="size-4" />
           </button>
         </div>
 
-        <div className="px-3 pb-2">
-          <button
-            onClick={onSearch}
-            className="flex h-9 w-full items-center gap-2 rounded-md border border-line bg-bg px-3 text-[13px] text-ink-3 transition-colors hover:border-line-strong hover:text-ink-2"
-          >
-            <Search className="size-3.5" />
-            <span className="flex-1 text-left">Search or jump to…</span>
-            <Kbd>⌘K</Kbd>
-          </button>
-        </div>
+        <button
+          onClick={onSearch}
+          className="mb-6 flex h-11 w-full items-center gap-2.5 rounded-full border border-line-strong bg-bg px-4 text-sm text-ink-3 transition-colors hover:bg-surface-3/50 hover:text-ink"
+        >
+          <Search className="size-4" />
+          <span className="flex-1 text-left">Search</span>
+          <Kbd>⌘K</Kbd>
+        </button>
 
-        <nav className="scrollbar-thin flex-1 overflow-y-auto px-3 py-2">
+        <nav className="scrollbar-thin -mx-1 flex-1 overflow-y-auto px-1">
           {NAV_GROUPS.map((group) => (
-            <div key={group.label} className="mb-5">
-              <div className="eyebrow px-2.5 pb-1.5">{group.label}</div>
-              <ul className="space-y-0.5">
+            <div key={group.label} className="mb-6">
+              <div className="px-4 pb-2 text-[13px] text-ink-3">{group.label}</div>
+              <ul className="space-y-1">
                 {group.items.map((item) => {
                   const active = isActive(pathname, item.href);
                   const Icon = item.icon;
@@ -76,12 +68,11 @@ export function Sidebar({ user, open, onClose, onSearch }: { user: ShellUser; op
                         aria-current={active ? 'page' : undefined}
                         onClick={onClose}
                         className={cn(
-                          'group relative flex h-9 items-center gap-3 rounded-md px-2.5 text-[13.5px] transition-colors',
-                          active ? 'bg-surface-2 font-medium text-ink' : 'text-ink-2 hover:bg-surface-2/70 hover:text-ink',
+                          'flex items-center gap-3 rounded-full px-4 py-2.5 text-[15px] transition-colors',
+                          active ? 'bg-ink text-bg' : 'text-ink hover:bg-surface-3/60',
                         )}
                       >
-                        {active ? <span className="absolute inset-y-2 -left-3 w-[3px] rounded-r bg-accent" aria-hidden /> : null}
-                        <Icon className={cn('size-[17px]', active ? 'text-ink' : 'text-ink-3 group-hover:text-ink-2')} strokeWidth={1.75} />
+                        <Icon className={cn('size-[17px] shrink-0', active ? 'text-bg' : 'text-ink-3')} strokeWidth={1.6} />
                         {item.label}
                       </Link>
                     </li>
@@ -92,21 +83,16 @@ export function Sidebar({ user, open, onClose, onSearch }: { user: ShellUser; op
           ))}
         </nav>
 
-        <div className="border-t border-line p-3">
-          <div className="flex items-center gap-3 rounded-md px-2 py-2">
-            <div className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-[12px] font-semibold text-bg">{initials}</div>
-            <div className="min-w-0 flex-1">
-              <div className="truncate text-[13.5px] font-medium text-ink">{user.fullName}</div>
-              <div className="truncate text-[12px] text-ink-3">
-                {user.disciplineLabel} · {user.orgName}
-              </div>
-            </div>
-            <form action={signOut}>
-              <button type="submit" className="rounded-md p-2 text-ink-3 transition-colors hover:bg-surface-2 hover:text-ink" aria-label="Sign out" title="Sign out">
-                <LogOut className="size-4" />
-              </button>
-            </form>
-          </div>
+        <div className="mt-4 border-t border-line px-4 pt-5">
+          <p className="truncate text-[15px] text-ink">{user.fullName}</p>
+          <p className="truncate text-[13px] text-ink-3">
+            {user.disciplineLabel} · {user.orgName}
+          </p>
+          <form action={signOut} className="mt-3">
+            <button type="submit" className="text-[13px] font-medium text-accent underline underline-offset-4 transition-opacity hover:opacity-70">
+              Sign out
+            </button>
+          </form>
         </div>
       </aside>
     </>

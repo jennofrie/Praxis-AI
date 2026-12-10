@@ -37,14 +37,14 @@ export function LoginForm({ next, demoHint, signedOut }: { next?: string; demoHi
             type={show ? 'text' : 'password'}
             autoComplete="current-password"
             required
-            className="pr-10"
+            className="pr-14"
             aria-invalid={Boolean(fe.password)}
             aria-describedby={fe.password ? 'password-error' : undefined}
           />
           <button
             type="button"
             onClick={() => setShow((s) => !s)}
-            className="absolute inset-y-0 right-0 grid w-10 place-items-center text-ink-3 hover:text-ink"
+            className="absolute inset-y-1 right-1 grid w-10 place-items-center rounded-full text-ink-3 transition-colors hover:bg-surface-3/60 hover:text-ink"
             aria-label={show ? 'Hide password' : 'Show password'}
           >
             {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -56,7 +56,7 @@ export function LoginForm({ next, demoHint, signedOut }: { next?: string; demoHi
         {!pending ? <ArrowRight /> : null}
       </Button>
       {demoHint ? (
-        <p className="rounded-md border border-dashed border-line-strong bg-surface-2/60 px-3 py-2.5 text-[12.5px] text-ink-3">
+        <p className="rounded-2xl border border-dashed border-line-strong bg-surface-2 px-5 py-3.5 text-[13px] text-ink-3">
           Local demo: <span className="numeric text-ink-2">demo@praxis.local</span> / <span className="numeric text-ink-2">praxis-demo-2026</span>. This hint is hidden in production.
         </p>
       ) : null}

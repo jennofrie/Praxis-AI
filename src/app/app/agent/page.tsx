@@ -41,11 +41,11 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
       <PageHeader eyebrow="Caseload agent" title="Ask your caseload" description="An assistant with read-only tools over your practice’s records. It cannot write, sign or send anything." />
       <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
         <nav className="space-y-1" aria-label="Conversations">
-          <Link href="/app/agent" className="mb-2 flex h-9 items-center gap-2 rounded-md border border-line-strong px-3 text-[13px] font-medium text-ink hover:bg-surface-2">
+          <Link href="/app/agent" className="mb-2 flex h-9 items-center gap-2 rounded-full border border-line-strong px-3 text-[13px] font-medium text-ink hover:bg-surface-2">
             <Plus className="size-4" /> New conversation
           </Link>
           {threads.map((t) => (
-            <Link key={t.id} href={`/app/agent?thread=${t.id}`} className={cn('block rounded-md px-3 py-2 text-[13px]', t.id === activeId ? 'bg-surface-2 text-ink' : 'text-ink-2 hover:bg-surface-2/60')}>
+            <Link key={t.id} href={`/app/agent?thread=${t.id}`} className={cn('block rounded-xl px-3 py-2 text-[13px]', t.id === activeId ? 'bg-surface-2 text-ink' : 'text-ink-2 hover:bg-surface-2/60')}>
               <span className="line-clamp-2">{t.title}</span>
               <span className="text-[11px] text-ink-3">{fmtDateTime(t.updatedAt)}</span>
             </Link>

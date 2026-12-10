@@ -25,7 +25,7 @@ export function NewGoalForm({ participantId }: { participantId: string }) {
       <fieldset>
         <legend className="text-[13px] font-medium text-ink-2">Goal Attainment Scale</legend>
         <p className="mt-0.5 text-[12.5px] text-ink-3">Describe each outcome level in observable terms. 0 is the expected outcome at review.</p>
-        <div className="mt-3 overflow-hidden rounded-lg border border-line">
+        <div className="mt-3 overflow-hidden rounded-2xl border border-line">
           {[...GAS_LEVELS].reverse().map((l) => {
             const name = l.level === -2 ? 'levelM2' : l.level === -1 ? 'levelM1' : l.level === 0 ? 'level0' : l.level === 1 ? 'levelP1' : 'levelP2';
             return <GasRow key={l.level} name={name} level={l.level} label={l.label} />;
@@ -51,7 +51,7 @@ function GasRow({ name, level, label }: { name: string; level: number; label: st
           aria-label={`${label} (${level})`}
           aria-invalid={Boolean(error)}
           placeholder={label}
-          className="h-9 w-full rounded-md bg-transparent px-2 text-[13.5px] text-ink outline-none placeholder:text-ink-3 focus:bg-surface aria-[invalid=true]:bg-danger-soft"
+          className="h-9 w-full rounded-full bg-transparent px-2 text-[13.5px] text-ink outline-none placeholder:text-ink-3 focus:bg-surface aria-[invalid=true]:bg-danger-soft"
         />
       </div>
     </div>
@@ -72,7 +72,7 @@ export function GoalReviewForm({ participantId, goalId, scale, today }: { partic
             <label
               key={l}
               className={cn(
-                'numeric flex h-9 cursor-pointer items-center justify-center rounded-md border text-[13px] transition-colors',
+                'numeric flex h-9 cursor-pointer items-center justify-center rounded-full border text-[13px] transition-colors',
                 level === l ? 'border-ink bg-ink text-bg' : 'border-line-strong text-ink-2 hover:bg-surface-2',
               )}
               title={describe(l)}

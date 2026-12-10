@@ -36,7 +36,7 @@ export default async function MeasuresPage() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-left text-[13.5px]">
                 <thead>
-                  <tr className="border-b border-line text-[11.5px] uppercase tracking-[0.08em] text-ink-3">
+                  <tr className="border-b border-line text-xs uppercase tracking-wide text-ink-3">
                     <th className="px-5 py-3 font-medium">Date</th>
                     <th className="px-3 py-3 font-medium">Participant</th>
                     <th className="px-3 py-3 font-medium">Instrument</th>
@@ -74,7 +74,7 @@ export default async function MeasuresPage() {
             {INSTRUMENT_LIST.map((i) => (
               <div key={i.id} className="py-3.5">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-[14px] font-semibold text-ink">{i.shortName}</span>
+                  <span className="text-[14px] font-medium text-ink">{i.shortName}</span>
                   <span className="numeric text-[11.5px] text-ink-3">RC ≥ {i.reliableChange.value}{i.unit ?? ''}</span>
                 </div>
                 <p className="mt-0.5 text-[12.5px] text-ink-2">{i.description}</p>

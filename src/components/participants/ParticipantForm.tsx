@@ -103,7 +103,7 @@ function Section({ title, description, children }: { title: string; description:
   return (
     <section className="grid gap-6 md:grid-cols-[220px_1fr]">
       <div>
-        <h2 className="text-[14px] font-semibold text-ink">{title}</h2>
+        <h2 className="text-[14px] font-medium text-ink">{title}</h2>
         <p className="mt-1 text-[13px] text-ink-3">{description}</p>
       </div>
       <div>{children}</div>

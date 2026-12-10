@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { LoginForm } from '@/components/auth/LoginForm';
+import { TypedHeadline } from '@/components/marketing/TypedHeadline';
 import { getSession } from '@/server/auth/session';
 
 export const metadata: Metadata = { title: 'Sign in' };
@@ -11,18 +12,17 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const { next, signedOut } = await searchParams;
   return (
     <>
-      <div className="eyebrow mb-3">Welcome back</div>
-      <h1 className="display text-[40px] leading-[1.05] text-ink">Sign in to Praxis</h1>
-      <p className="mt-3 text-[14.5px] text-ink-2">Your caseload, measures and drafts are where you left them.</p>
-      <div className="mt-8">
+      <TypedHeadline text="welcome back." className="mb-6" />
+      <p className="mb-10 max-w-md text-lg leading-relaxed text-ink-2 md:text-xl">Your caseload, measures and drafts are where you left them.</p>
+      <div className="animate-rise [animation-delay:150ms]">
         <LoginForm next={next?.startsWith('/app') ? next : undefined} demoHint={process.env.NODE_ENV !== 'production'} signedOut={Boolean(signedOut)} />
+        <p className="mt-8 text-[15px] text-ink-3">
+          New to Praxis?{' '}
+          <Link href="/signup" className="text-ink underline underline-offset-4 transition-opacity hover:opacity-60">
+            Create a practice workspace
+          </Link>
+        </p>
       </div>
-      <p className="mt-8 text-center text-[13.5px] text-ink-3">
-        New to Praxis?{' '}
-        <Link href="/signup" className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-accent">
-          Create a practice workspace
-        </Link>
-      </p>
     </>
   );
 }

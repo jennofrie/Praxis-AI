@@ -5,20 +5,21 @@ import { cn } from '@/lib/cn';
 type Variant = 'primary' | 'accent' | 'secondary' | 'ghost' | 'danger';
 type Size = 'sm' | 'md' | 'lg';
 
+// Motionsites controls: every button is a pill.
 const base =
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium transition-[background,color,box-shadow,transform] duration-150 select-none disabled:pointer-events-none disabled:opacity-50 active:translate-y-px [&_svg]:size-4 [&_svg]:shrink-0';
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-colors duration-200 select-none disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] [&_svg]:size-4 [&_svg]:shrink-0';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-ink text-bg hover:bg-ink/88 shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]',
-  accent: 'bg-accent text-accent-ink hover:bg-accent-hover shadow-[inset_0_1px_0_rgb(255_255_255/0.15)]',
-  secondary: 'bg-surface text-ink border border-line-strong hover:bg-surface-2',
-  ghost: 'text-ink-2 hover:text-ink hover:bg-surface-2',
-  danger: 'bg-danger text-white hover:bg-danger/90',
+  primary: 'bg-ink text-bg hover:bg-ink/90',
+  accent: 'bg-accent text-accent-ink hover:bg-accent-hover',
+  secondary: 'bg-surface text-ink border border-line-strong hover:bg-surface-3/60',
+  ghost: 'text-ink hover:bg-surface-3/60',
+  danger: 'bg-surface text-danger border border-danger/25 hover:bg-danger-soft',
 };
 
 const sizes: Record<Size, string> = {
-  sm: 'h-8 px-3 text-[13px]',
-  md: 'h-10 px-4 text-sm',
+  sm: 'h-9 px-4 text-[13px]',
+  md: 'h-11 px-5 text-sm',
   lg: 'h-12 px-6 text-[15px]',
 };
 
