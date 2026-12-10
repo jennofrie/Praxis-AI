@@ -9,8 +9,8 @@ Each phase ends on a **gate**: `npm run check` is green, the phase's E2E specs p
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Foundations: Docker Postgres, migrations, forced RLS, auth, design system, app shell, docs reset | ✅ Done |
-| 1 | Landing page, login, signup | ⏳ In progress |
-| 2 | Clinical record: participants, plans and budgets, goals + GAS, care team, consent, session notes (sign/amend), billing, timeline, seed | ☐ |
+| 1 | Landing page, login, signup | ✅ Done |
+| 2 | Clinical record: participants, plans and budgets, goals + GAS, care team, consent, session notes (sign/amend), billing, timeline, seed | ⏳ In progress |
 | 3 | Outcome Measures Lab: PHQ-9, GAD-7, K10, DASS-21, Barthel, TUG; reliable change; critical-item safety flags | ☐ |
 | 4 | Deterministic intelligence: funding forecaster, Compliance Guard, attention engine, Today | ☐ |
 | 5 | AI layer: providers + consent gate + provenance, Note Structurer, Report Studio, Caseload Agent | ☐ |
