@@ -1,11 +1,1 @@
-<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6366F1" /> <!-- Indigo 500 -->
-      <stop offset="100%" stop-color="#8B5CF6" /> <!-- Violet 500 -->
-    </linearGradient>
-  </defs>
-  <path d="M20 4L36 12V28L20 36L4 28V12L20 4Z" stroke="url(#logo-gradient)" stroke-width="3" stroke-linejoin="round" />
-  <path d="M20 12L28 16V24L20 28L12 24V16L20 12Z" fill="url(#logo-gradient)" opacity="0.5" />
-  <circle cx="20" cy="20" r="3" fill="white" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffe4b6"/><stop offset="1" stop-color="#bae0f7"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#03060c"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="url(#g)" stroke-opacity=".55" stroke-width="1.5"/><g transform="translate(14.5 19) scale(1.52)" fill="#fff"><path d="M8.15 0.9 L4.55 0.9 L0.5 9.3 L4.1 9.3 Z"/><path d="M17.0 0 L13.4 0 L6.15 16.4 L9.75 16.4 Z"/><path d="M22.9 0 L19.3 0 L15.0 7.6 L18.6 7.6 Z"/><path d="M22.6 6.9 L19.0 6.9 L14.05 16.4 L17.65 16.4 Z"/></g></svg>

@@ -1,400 +1,194 @@
-# Praxis AI — Clinical Workflow Management Platform
-
 <div align="center">
 
-![Praxis AI](https://img.shields.io/badge/Praxis_AI-Clinical_Platform-142341?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMnM0LjQ4IDEwIDEwIDEwIDEwLTQuNDggMTAtMTBTMTcuNTIgMiAxMiAyem0tMSAxNEg5VjhoMnY4em00IDBoLTJWOGgydjh6Ii8+PC9zdmc+)
-[![Next.js](https://img.shields.io/badge/Next.js-16.1.6-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
-[![React](https://img.shields.io/badge/React-19.2.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://typescriptlang.org)
-[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
-[![Gemini](https://img.shields.io/badge/Google_Gemini-2.5_Pro-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://deepmind.google/technologies/gemini/)
-[![License](https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge)](./SECURITY.md)
+<img src="docs/assets/landing.jpg" alt="Praxis landing page: Evidence-Locked NDIS Reports" width="100%" />
 
-**Designed and developed by [JD Digital Systems](https://jddigitalsystems.com)**
+# Praxis
 
-*AI-powered clinical workflow management for NDIS Occupational Therapists and healthcare professionals*
+**The clinical workbench for NDIS allied health.**
+Occupational therapy · Psychology · Physiotherapy · Speech pathology
+
+*The record writes the report. Deterministic engines check the work. A clinician signs every word.*
+
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-121826?style=flat-square&logo=next.js)](https://nextjs.org)
+[![React 19](https://img.shields.io/badge/React-19-121826?style=flat-square&logo=react)](https://react.dev)
+[![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17_·_forced_RLS-121826?style=flat-square&logo=postgresql&logoColor=white)](db/migrations)
+[![Tests](https://img.shields.io/badge/tests-114_unit_·_55_db_·_34_e2e-5e8b6e?style=flat-square)](docs/TESTING.md)
+[![Claude](https://img.shields.io/badge/AI-Claude_Opus_5.5_·_consent--gated-c4572f?style=flat-square)](docs/AI_AGENTS.md)
 
 </div>
 
 ---
 
-## Overview
+## Why Praxis exists
 
-**Praxis AI** is a production-grade, AI-powered clinical workflow management platform purpose-built for Occupational Therapists and NDIS Support Coordinators across Australia. It brings together participant management, regulatory compliance, and advanced AI tooling into a single, cohesive clinical workspace.
+A general-purpose AI writes fluent text, but on its own it cannot know a participant's history, judge whether a score change is real, prove where a sentence came from, or tell you when a plan budget will run out. Praxis puts language models **inside** a clinical record and wraps them in deterministic checks:
 
-The platform runs 17+ Supabase Edge Functions backed by Google Gemini 2.5 Pro and 2.5 Flash, delivering real-time AI assistance, structured audit outputs, professional PDF exports, and a complete NDIS compliance layer — all under a polished dark/light clinical UI.
+| A general AI on its own… | Praxis… |
+|---|---|
+| sees only what you paste into one conversation | reads the participant's **whole record**: sessions, goals, measures, plan, consent |
+| guesses whether a change matters | applies **published reliable-change thresholds** and severity bands |
+| writes confident sentences with no source | requires a **citation key on every factual sentence**, and rejects drafts that cite missing evidence or use **figures not found in the cited record** |
+| has no idea when funding runs out | **forecasts burn** per plan category from delivered sessions and the price catalogue |
+| forgets your obligations | tracks **note-signing deadlines, consent expiry, critical safety items, reportable incidents and §34 coverage** |
+| can be argued with | **locks signed notes in the database**; corrections are amendments |
 
----
-
-## System Architecture
-
-```mermaid
-graph TB
-    subgraph Client["Frontend Layer — Next.js 16 / React 19"]
-        UI[App Router & RSC]
-        CM[Client Components]
-        DS[Design System<br/>Tailwind CSS 4]
-    end
-
-    subgraph Edge["Supabase Edge Functions — Deno Runtime"]
-        direction TB
-        EF1[Senior Planner Audit]
-        EF2[Report Synthesizer]
-        EF3[Allied Toolkit ×8]
-        EF4[SC Toolkit ×9]
-        SH[_shared/gemini.ts<br/>_shared/cors.ts]
-    end
-
-    subgraph AI["AI Model Tier"]
-        GP[Gemini 2.5 Pro<br/>Premium — Audit & Synthesis]
-        GF[Gemini 2.5 Flash<br/>Standard — Tooling]
-    end
-
-    subgraph Data["Data Layer — Supabase / PostgreSQL"]
-        PG[(PostgreSQL 15<br/>Row Level Security)]
-        AUTH[Supabase Auth<br/>JWT + Magic Link]
-        ST[Storage<br/>Documents & PDFs]
-        RL[Rate Limiter<br/>20 req/hr per user]
-        AL[Audit Log<br/>audit_logs table]
-    end
-
-    subgraph Export["Output Layer"]
-        PDF[jsPDF<br/>Clinical PDF Export]
-        EXP[JSON / CSV Export]
-    end
-
-    UI --> Edge
-    CM --> Edge
-    Edge --> AI
-    Edge --> Data
-    Edge --> SH
-    AI --> GP
-    AI --> GF
-    Data --> PG
-    Data --> AUTH
-    Data --> ST
-    Client --> Export
-```
+The product principle is **evidence before fluency**: AI drafts, deterministic code checks, the clinician decides.
 
 ---
 
-## Clinical Workflow
+## Feature tour
+
+### Today: an explainable attention queue
+<img src="docs/assets/today.png" alt="Today page with attention queue" width="100%" />
+
+Thirteen deterministic rules rank what needs attention across your caseload: overdue NDIS Commission notifications (priority 100), open risks, unsigned notes, consent gaps and expiries, plans ending, budgets projected to run out or under-used, measures due, and stale report drafts. Every item explains itself. Switch between **Mine** and **Practice**.
+
+### Participant record
+Each participant has a 360° workspace (Overview · Goals · Session notes · Measures · Funding · Reports · Safety & consent) and one chronological timeline of everything that happened.
+
+- **Goals with Goal Attainment Scaling**: five observable levels per goal, attainment reviews, and the aggregate **Kiresuk–Sherman T-score** (weighted, ρ = 0.3).
+- **Plans and budgets**: spend is derived from billable sessions priced against the practice's catalogue (remoteness-aware price limits), plus spend recorded for other providers.
+- **Consent register**: AI processing, information sharing, service agreement and telehealth, with expiry states.
+- **Risk register**: severity, monitoring and resolution. **Reportable incidents** get a 24-hour NDIS Commission deadline.
+- **Care team**: internal clinicians and external supports (support coordinators, GPs).
+
+### Session notes that become a legal record
+<img src="docs/assets/composer.png" alt="Session composer with compliance guard and billing" width="100%" />
+
+Write naturally. The **Compliance Guard** lints language as you type (person-first NDIS terminology, quantified change, qualified prognosis), and **blocking** language prevents signing. **Structure note** turns free text into SOAP, links goals, suggests measures and flags risk cues. Billing is computed on the server against the price limit for the participant's location. **Signing locks the note in the database**; corrections are appended as amendments.
+
+### Outcome Measures Lab
+<img src="docs/assets/measures-tab.png" alt="Measure trajectories with reliable change envelopes" width="100%" />
+
+PHQ-9 · GAD-7 · K10 · DASS-21 · Barthel Index · Timed Up and Go, all public domain or free for clinical use. Scoring is exact and repeated on the server, so a tampered form cannot change a score. Trajectories plot severity bands, the **baseline ± reliable-change envelope** and clinical cutoffs, with improvement always upward. A PHQ-9 item 9 endorsement shows a safety prompt **before saving**, and saving raises a risk flag **in the same transaction**. A repeat finding escalates the existing flag rather than duplicating it. Results can be voided once, with a reason, and are never rescored.
+
+### Report Studio: evidence-locked reports
+<img src="docs/assets/report-draft.png" alt="Report Studio with verification and evidence pack" width="100%" />
+
+Five report types: **Progress**, **Functional capacity summary**, **§34 support justification** (structured by s34(1)(a)–(f)), **Plan reassessment** and **Care-team handover**.
+
+1. Praxis builds a numbered **evidence pack** from the record (`P1` participant, `F*` funding, `G*` goals and the GAS summary, `S0` supports summary, `S*` sessions, `M*` measures, `R*` risks).
+2. The drafter (Claude, Gemini or the offline engine) must cite those keys: *"GAD-7 moved from 15 to 9 [M1]."*
+3. `verifyDraft` checks the draft deterministically. It catches **unknown citations**, **figures absent from the cited evidence** (hallucinated numbers) and **uncited factual claims**.
+4. Sign-off additionally requires **no blocking language**, **no `[Clinician to complete …]` placeholders** and an explicit **attestation**. It is re-checked on the server, versioned and locked.
+5. Export a PDF with an evidence appendix, the AHPRA-stamped signature and a verification line. Drafts are watermarked.
+
+### Caseload Agent
+<img src="docs/assets/agent.png" alt="Caseload agent with tool receipts" width="100%" />
+
+Ask *"whose plans end in the next 60 days with more than a third unspent?"* The agent works through **six read-only, tenant-scoped tools** and shows its **receipts**: which tools ran, and links to the records it read. It cannot write, sign or send. With a cloud model, participants without AI-processing consent are **withheld from tool results**, and the agent says so.
+
+### Funding forecaster and Compliance Guard
+<img src="docs/assets/funding.png" alt="Caseload funding forecasts" width="49%" /> <img src="docs/assets/compliance.png" alt="Practice compliance" width="49%" />
+
+Caseload-wide forecasts with projected exhaustion dates, and a compliance page showing the on-time signing rate, consent gaps, language in drafts and measurement cadence. Every change to the clinical record is in the append-only **audit log**.
+
+---
+
+## Architecture
 
 ```mermaid
 flowchart LR
-    A([Session / Document<br/>Intake]) --> B[AI Domain<br/>Mapping]
-    B --> C{Tool<br/>Selection}
-
-    C --> D1[Allied Toolkit<br/>8 OT Tools]
-    C --> D2[SC Toolkit<br/>9 SC Tools]
-    C --> D3[Senior Planner<br/>Audit]
-    C --> D4[Report<br/>Synthesizer]
-
-    D1 --> E[Gemini Processing<br/>with §34 Compliance]
-    D2 --> E
-    D3 --> E
-    D4 --> E
-
-    E --> F[Confidence Scoring<br/>& Structured Output]
-    F --> G{Review<br/>Required?}
-
-    G -- Yes --> H[Human Review<br/>& Edit Workflow]
-    G -- No  --> I[Approved Output]
-    H --> I
-
-    I --> J1[PDF Export<br/>Navy Clinical Theme]
-    I --> J2[Supabase Storage<br/>Audit Trail]
-    I --> J3[NDIS Compliance<br/>Record]
+  B[Browser] -->|Server Actions / RSC| N[Next.js 16 App Router]
+  N --> A[src/server/auth<br/>scrypt · hashed session tokens · lockout]
+  N --> D[src/domain<br/>pure clinical engines]
+  N --> AI[src/server/ai<br/>consent gate · providers · provenance]
+  N -->|withTenant: app.org_id| PG[(PostgreSQL 17<br/>forced RLS · integrity triggers<br/>append-only audit log)]
+  AI -->|consented data only| C[Claude Opus 5.5]
+  AI -.-> G[Gemini]
+  AI --> O[Offline engine]
 ```
+
+- **Two layers of tenant isolation.** The app connects as `praxis_app` (NOBYPASSRLS). Every tenant table has **forced** row-level security on `app.org_id`, set per transaction by `withTenant()`, and queries also filter by organisation. Integration tests prove a guessed ID from another practice returns nothing.
+- **Pure clinical logic.** Scoring, reliable change, GAS, funding forecasts, attention rules, the language linter, §34 coverage and citation verification live in `src/domain` with no I/O, and are unit-tested.
+- **The database enforces integrity.** Triggers lock signed notes and reports, allow measures only to be voided, and write an audit row for every clinical change.
+- **AI is advisory and logged.** The consent gate, provider routing, one repair retry, offline fallback and an `ai_runs` provenance row apply to every call.
+
+Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DATA_MODEL.md](docs/DATA_MODEL.md) · [docs/AI_AGENTS.md](docs/AI_AGENTS.md) · [docs/CLINICAL_SAFETY.md](docs/CLINICAL_SAFETY.md)
 
 ---
 
-## Feature Matrix
+## Quick start
 
-### Core Platform
+Requirements: Node ≥ 22, Docker.
 
-| Feature | Description | Status |
-|---|---|---|
-| Dashboard Analytics | Real-time KPIs: active participants, billable hours, AI queue, pending approvals | Live |
-| Participant Management | Full lifecycle: profiles, NDIS numbers, status tracking, consent management | Live |
-| AI-Powered Reports | Automated clinical report generation with confidence scoring and review queue | Live |
-| NDIS Plans | Plan tracking with Core / Capacity / Capital budget breakdowns | Live |
-| Audit Logging | Every data access and AI invocation logged to `audit_logs` with user context | Live |
-| Active Sessions Panel | Real-time presence tracking: Online / Idle / Offline per user | Live |
-| Dark Mode | Full light/dark clinical theme with CSS variable system | Live |
-| Role-Based Access | Admin / Clinician / Viewer RBAC via Supabase RLS | Live |
-
-### Allied Toolkit — 8 OT Tools
-
-| Tool | Function |
-|---|---|
-| AT Justification | Assistive technology funding justification with §34 criteria mapping |
-| Evidence Matrix | Clinical evidence matrix builder for NDIS submissions |
-| FCA Pipeline | Functional Capacity Assessment intake-to-domain-mapping workflow |
-| Goal Progress | NDIS goal progress tracking with AI narrative generation |
-| Quality Checker | Clinical document quality review and language compliance check |
-
-### SC Toolkit — 9 Support Coordinator Tools
-
-| Tool | Function |
-|---|---|
-| Senior Planner Audit | Enterprise §34 compliance auditor — 3-pass AI pipeline, structured findings, navy PDF |
-| Report Synthesizer | 5-persona NDIS report writer (SC L2, SSC L3, Plan Review, OT, Progress) with drag-and-drop upload |
-| CoC Cover Letter | Change of Circumstances cover letter generator with structured JSON output |
-| Justification Drafter | LC-AT justification drafting with Section 34 compliance (premium tier) |
-| Plan Management Expert | NDIS plan management chatbot with document analysis |
-| Budget Forecaster | Core / Capacity / Capital budget tracking and point-in-time snapshots |
-| Case Notes | Visual case notes via AI text-to-note and image-to-note (multimodal) |
-| Weekly Summary | AI-generated weekly activity summaries for Support Coordinators |
-| Roster Analyzer | Roster analysis and support worker scheduling insights |
-
----
-
-## Technology Stack
-
-### Frontend
-
-| Technology | Version | Purpose |
-|---|---|---|
-| Next.js | 16.1.6 | React framework — App Router, RSC, Server Actions |
-| React | 19.2.3 | UI component runtime |
-| TypeScript | 5 | Full-stack type safety |
-| Tailwind CSS | 4 | Utility-first styling with custom clinical design system |
-| Lucide React | 0.563.0 | Clinical-appropriate icon set |
-| Chart.js + react-chartjs-2 | 4.5.1 | Dashboard analytics and data visualisation |
-| jsPDF | 4.0.0 | Client-side clinical PDF generation |
-| pdf.js (pdfjs-dist) | 4.10.38 | In-browser PDF parsing for document upload |
-| mammoth | 1.11.0 | DOCX-to-text extraction for report upload |
-
-### Backend & Infrastructure
-
-| Technology | Purpose |
-|---|---|
-| Supabase PostgreSQL 15 | Primary database with Row Level Security (RLS) |
-| Supabase Edge Functions (Deno) | 17+ serverless functions for all AI and data processing |
-| Supabase Auth | JWT authentication, magic link, session management |
-| Supabase Storage | Document and PDF file storage |
-| Google Gemini 2.5 Pro | Premium AI model — Senior Planner Audit, Report Synthesizer |
-| Google Gemini 2.5 Flash | Standard AI model — Allied Toolkit, SC Toolkit tools |
-
-### Security & Compliance
-
-| Layer | Implementation |
-|---|---|
-| Row Level Security | All tables scoped by `auth.uid()` — zero cross-user data leakage |
-| AI Rate Limiting | 20 AI requests/hour per user via `ai_rate_limits` table |
-| Prompt Injection Defence | 13-pattern detection in `src/lib/ai-security.ts`, 2000-char input cap |
-| Audit Logging | Every AI call and data access → `audit_logs` via `POST /api/audit` |
-| Input Validation | Zod schemas on all API boundaries |
-| NDIS Compliance | §34(1)(a)–(f) criteria enforced in audit prompts |
-| Privacy Act 1988 | Australian Privacy Principles compliant data handling |
-
----
-
-## Project Structure
-
-```
-Praxis-AI/
-├── src/
-│   ├── app/
-│   │   ├── (authenticated)/        # Protected application routes
-│   │   │   ├── dashboard/          # Analytics & KPI dashboard
-│   │   │   ├── participants/       # Participant management
-│   │   │   ├── reports/            # Reports & documentation centre
-│   │   │   ├── ndis-plans/         # NDIS plan management
-│   │   │   ├── toolkit/            # Allied Toolkit (8 OT tools)
-│   │   │   ├── sc-toolkit/         # SC Toolkit (9 SC tools)
-│   │   │   ├── audits/             # Senior Planner Audit + presence panel
-│   │   │   ├── ai/                 # AI assistant interface
-│   │   │   └── settings/           # Organisation & user settings
-│   │   ├── api/                    # Next.js API routes
-│   │   ├── auth/                   # Auth callback handlers
-│   │   ├── login/                  # Authentication pages
-│   │   └── signup/
-│   ├── components/                 # Reusable UI components
-│   ├── lib/                        # Utilities, AI security, PDF helpers
-│   └── types/                      # Shared TypeScript interfaces
-├── supabase/
-│   ├── functions/                  # 17+ Deno Edge Functions
-│   │   ├── _shared/                # Shared gemini.ts + cors.ts helpers
-│   │   ├── senior-planner-audit/   # §34 compliance auditor
-│   │   ├── synthesize-report/      # 5-persona report synthesizer
-│   │   ├── coc-eligibility-assessor/
-│   │   ├── fca-pipeline/
-│   │   └── ...                     # 13 additional Edge Functions
-│   └── migrations/                 # 11+ SQL migration files
-├── docs/                           # Comprehensive technical documentation
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-└── SECURITY.md
-```
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- **Node.js** 20.x or higher
-- **npm** or **pnpm**
-- **Supabase CLI** (`npm install -g supabase`)
-- **Supabase Account** — for database and Edge Functions
-- **Google Gemini API Key** — for all AI features
-
-### Installation
-
-**1. Clone the repository**
-```bash
-git clone <repository-url>
-cd Praxis-AI
-```
-
-**2. Install dependencies**
 ```bash
 npm install
+cp .env.example .env.local          # local database URLs are pre-filled
+npm run db:up                       # PostgreSQL 17 on localhost:54329
+npm run db:migrate                  # forward-only, checksummed migrations
+npm run db:seed                     # synthetic demo practice
+npm run dev                         # http://localhost:3000
 ```
 
-**3. Configure environment variables**
-```bash
-cp .env.example .env.local
-```
+Sign in with **`demo@praxis.local` / `praxis-demo-2026`** (also `hana@`, `ben@`, `chloe@praxis.local`; `north@praxis.local` belongs to a second organisation for isolation checks). All demo data is fictional.
 
-Set the following in `.env.local`:
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key   # server-side only
-```
+### AI configuration (optional)
 
-Set `GEMINI_API_KEY` as an Edge Function secret in the Supabase dashboard.
-
-**4. Link Supabase project and run migrations**
-```bash
-supabase link --project-ref your-project-ref
-supabase db push
-```
-
-**5. Deploy Edge Functions**
-```bash
-supabase functions deploy
-```
-
-**6. Start development server**
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) to access the platform.
-
-### Production Build
+Praxis works fully **without** an AI key: the offline engine drafts from the evidence pack, and every draft is still verified.
 
 ```bash
-npm run build
-npm start
+# .env.local
+ANTHROPIC_API_KEY=...               # or run `ant auth login` and set PRAXIS_AI_PROVIDER=anthropic
+PRAXIS_ANTHROPIC_MODEL=claude-opus-5-5
+# GEMINI_API_KEY=...                # alternative provider
+# PRAXIS_AI_PROVIDER=offline        # force the offline engine
+```
+
+---
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run check` | Typecheck, lint, unit, database tests and production build (the phase gate) |
+| `npm run test:unit` | Domain engines (114 tests) |
+| `npm run test:db` | Real-Postgres tests: RLS isolation, triggers, auth, server actions, AI layer with a mocked provider (55 tests) |
+| `npm run test:e2e` | Playwright on desktop and mobile (36 tests). Run `npm run db:seed` first |
+| `npm run db:reset` | Drop, migrate and seed the local database (localhost only) |
+
+---
+
+## Project layout
+
+```
+db/
+  init/            Docker init: least-privilege app role, test database
+  migrations/      0001 core+auth · 0002 clinical · 0003 reports/AI · 0004 RLS · 0005 integrity · 0006 catalogue
+scripts/db/        migrate.mjs (checksums) · reset.mjs · seed.ts (synthetic practice)
+src/
+  domain/          Pure engines: measures/, compliance/, funding, gas, attention, evidence, report-drafting, report-check
+  server/          auth/, db/, participants/, plans/, goals/, sessions/, measures/, safety/, reports/, settings/, ai/, pdf/
+  components/      ui/ (design system), shell/, neural/, landing/, participants/, sessions/, measures/, reports/, agent/, …
+  app/             / (landing) · (auth)/login|signup · app/** (workspace)
+tests/             unit/ · db/ · e2e/
+docs/              Architecture, data model, AI, safety, design system, testing, roadmap, ADRs
 ```
 
 ---
 
 ## Documentation
 
-| Document | Description |
+| Document | Purpose |
 |---|---|
-| [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | System architecture, data models, scalability strategy |
-| [API.md](./docs/API.md) | Complete API reference and Edge Function integration |
-| [DEPLOYMENT.md](./docs/DEPLOYMENT.md) | Deployment, environments, CI/CD pipeline |
-| [TESTING.md](./docs/TESTING.md) | Testing strategies, coverage requirements, E2E workflows |
-| [CONTRIBUTING.md](./CONTRIBUTING.md) | Contribution guidelines, coding standards, PR process |
-| [SECURITY.md](./SECURITY.md) | Security policies, vulnerability reporting, compliance |
-| [CHANGELOG.md](./CHANGELOG.md) | Full version history and release notes |
+| [AGENTS.md](AGENTS.md) | Rules for AI coding agents and contributors (invariants, workflow) |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | The living plan and phase status |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System design, request flow, decisions |
+| [docs/DATA_MODEL.md](docs/DATA_MODEL.md) | Tables, RLS, triggers, grants |
+| [docs/AI_AGENTS.md](docs/AI_AGENTS.md) | Providers, consent gate, Report Studio, Caseload Agent |
+| [docs/CLINICAL_SAFETY.md](docs/CLINICAL_SAFETY.md) | Instruments, thresholds, safety flags, record integrity, limits |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Tokens, typography, components, motion |
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Local setup, conventions, adding features safely |
+| [docs/TESTING.md](docs/TESTING.md) | Test strategy and how to run each layer |
+| [docs/SUPABASE_MIGRATION.md](docs/SUPABASE_MIGRATION.md) | Moving hosting to Supabase Postgres |
+| [docs/adr/](docs/adr) | Architecture decision records |
+| [SECURITY.md](SECURITY.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md) | Policies and history |
 
 ---
 
-## Database Schema
+## Important limits
 
-The platform uses 11+ SQL migrations defining the following core tables:
+Praxis is a clinical documentation and decision-support tool. It does not make NDIA decisions or legal determinations. AI output is a draft until a qualified clinician signs it. Seeded price limits and reliable-change thresholds are starting values, labelled with their sources; each practice must verify them against current NDIS Pricing Arrangements and its own clinical governance.
 
-```
-auth.users (Supabase managed)
-    └── profiles                  ← Extended user profile, RBAC role
-         ├── participants          ← NDIS participant records
-         │    ├── ndis_plans       ← Plan budgets and goals
-         │    ├── report_audits    ← §34 audit outputs
-         │    └── coc_assessments  ← Change of Circumstances records
-         ├── synthesized_reports   ← Report Synthesizer outputs (all 5 personas)
-         ├── coc_cover_letter_history
-         ├── budgets + budget_snapshots
-         ├── plan_management_queries
-         ├── case_notes_history
-         ├── activity_logs
-         ├── ai_rate_limits        ← 20 req/hr sliding window
-         └── audit_logs            ← Immutable access + AI invocation log
-```
-
-All tables are protected by Row Level Security policies scoped to `auth.uid()`.
-
----
-
-## Roadmap
-
-### Current — Live
-- [x] Full participant and NDIS plan management
-- [x] AI-powered report generation with human review workflow
-- [x] 17+ Supabase Edge Functions deployed to production
-- [x] Allied Toolkit — 8 AI-powered OT tools
-- [x] SC Toolkit — 9 AI-powered Support Coordinator tools
-- [x] Senior Planner Audit — enterprise §34 compliance auditor with navy PDF
-- [x] Report Synthesizer — 5-persona professional NDIS report writer
-- [x] Audit logging and presence tracking
-- [x] Gemini 2.5 Pro/Flash tiered AI pipeline
-
-### Upcoming
-- [ ] Mobile applications (iOS / Android)
-- [ ] Voice-to-text clinical notes
-- [ ] Predictive participant analytics
-- [ ] Multi-tenancy organisation management
-- [ ] Integration marketplace (My Aged Care, PRODA)
-
----
-
-## Compliance
-
-Praxis AI is designed to meet the following regulatory requirements:
-
-- **NDIS Quality and Safeguards Commission** — Practice Standards and §34 criteria
-- **Privacy Act 1988** — Australian Privacy Principles (APPs)
-- **Healthcare Data Security** — Encryption at rest (AES-256) and in transit (TLS 1.3)
-- **ISO 27001** — Information Security Management framework alignment
-- **OWASP Top 10** — Mitigated across all application layers
-
----
-
-## Support
-
-**Developed and maintained by**: [JD Digital Systems](https://jddigitalsystems.com)
-
-| Channel | Contact |
-|---|---|
-| Technical Support | support@jddigitalsystems.com |
-| Security Issues | security@jddigitalsystems.com |
-| Product Enquiries | product@jddigitalsystems.com |
-| Website | [https://jddigitalsystems.com](https://jddigitalsystems.com) |
-
-For security vulnerabilities, please follow the responsible disclosure process outlined in [SECURITY.md](./SECURITY.md). Do not create public GitHub issues for security reports.
-
----
-
-## License
-
-Copyright &copy; 2024–2026 JD Digital Systems. All rights reserved.
-
-This software is proprietary and confidential. Unauthorised copying, distribution, or use of this software, via any medium, is strictly prohibited without prior written permission from JD Digital Systems.
-
----
-
-<div align="center">
-
-**JD Digital Systems — Transforming Healthcare Through Technology**
-
-[Website](https://jddigitalsystems.com) &nbsp;|&nbsp; [Support](mailto:support@jddigitalsystems.com) &nbsp;|&nbsp; [Security](mailto:security@jddigitalsystems.com)
-
-</div>
+<sub>Built by JD Digital Systems. Proprietary. See SECURITY.md for responsible disclosure.</sub>
