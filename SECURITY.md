@@ -17,7 +17,7 @@ Email **security@jddigitalsystems.com** with steps to reproduce. Do not open a p
 | Authorisation | Every Server Action calls `requireSession()` or `requireAdmin()` and validates input with zod. Only the author edits or signs drafts. Only the administering clinician or an admin voids a measure. Only an admin resolves a reportable incident. |
 | Record integrity | Database triggers lock signed notes and reports and make measures void-only. The audit log is append-only and attributed to the actor. |
 | AI and privacy | Consent gate before any cloud model. Participants without consent are withheld from agent tools, and offline-era answers are never replayed to a cloud model. Record text is delimited as untrusted data. Every run is provenance-logged. There is a per-user hourly cap. |
-| Web | CSP (`connect-src 'self'`), `X-Frame-Options: DENY`, `nosniff`, referrer and permissions policies, HSTS in production. Server Actions have Next's origin check. There is no `dangerouslySetInnerHTML` except the static theme bootstrap. |
+| Web | CSP (`connect-src 'self'`; images and media also from the two Motionsites CDN hosts, used only for the public footage), `X-Frame-Options: DENY`, `nosniff`, referrer and permissions policies, HSTS in production. Server Actions have Next's origin check. The only `dangerouslySetInnerHTML` is the constant `<video>` markup for the footage (fixed URLs, no user data), rendered as markup so iOS keeps the `muted` attribute. |
 | Supply chain | `npm audit`: 0 known vulnerabilities at release. AI provider SDKs are official. |
 | Local development | The Postgres container binds to `127.0.0.1` only. Its credentials are local-only and must never be reused. |
 

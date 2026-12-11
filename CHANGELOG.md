@@ -22,6 +22,7 @@ A ground-up rebuild into an evidence-grounded clinical workbench for NDIS allied
   The light/dark toggle is removed.
 - This replaces the short-lived QC-Voice-Agent design (Inter, white canvas, mouse-scrubbed hero), which the owner did not like. Its media sync script is gone.
 - E2E covers the video attributes, the no-scroll rule, and the panels opening and closing from the nav (desktop and phone).
+- Docs brought in line with the NEURAL system: AGENTS, ARCHITECTURE, SECURITY (CSP hosts, the video markup), ROADMAP and the v2 spec's design section. The completed v2 task plan (`docs/superpowers/plans/`) is retired; this changelog and the roadmap record what shipped.
 
 ### Phase 6: hardening and release
 - An independent security review led to ten fixes, each with a regression test (see SECURITY.md). The main ones: no consent leak through agent history, per-account login caps, author-only report edits, same-organisation reference triggers, admin-only role and pricing changes, session revocation on password change, and the database bound to localhost.

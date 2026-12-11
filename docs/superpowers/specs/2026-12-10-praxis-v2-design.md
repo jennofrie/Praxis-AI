@@ -87,12 +87,8 @@ Decisions:
 `organisations`, `app_users`, `user_sessions`, `login_attempts`, `participants`, `care_team`, `consents`, `ndis_plans`, `plan_budgets`, `goals`, `gas_scales`, `goal_reviews`, `support_items`, `sessions`, `session_amendments`, `measure_administrations`, `risk_flags`, `reports`, `report_versions`, `ai_runs`, `audit_log`, `agent_threads`, `agent_messages`, `org_settings`.
 Full detail is in `docs/DATA_MODEL.md`.
 
-## 6. Design language — "Clinical Editorial"
-- **Paper and ink:** warm paper `#F5F3EE` and ink `#121826`. Dark mode uses `#0C0F16` with warm greys.
-- **One accent:** clay `#C4572F`, used sparingly for focus and primary action. Signal colours are muted: sage `#5E8B6E`, ochre `#B98A2E`, brick `#B4453A`, slate-blue `#4A6A8C`.
-- **Typography:** *Fraunces* (display serif, optical size) for headings and big numbers; *Geist* for UI; *Geist Mono* for identifiers and tabular figures.
-- No gradient blobs, no sparkle icons, no glassmorphism, no emoji. Hairline rules, generous whitespace, editorial hierarchy and small-caps labels.
-- Motion is purposeful: line-draw on charts, citation chips that resolve, and reduced-motion respected.
+## 6. Design language
+The visual system is the Motionsites **NEURAL** package: the landing page is built exactly to its specification, and sign-in and every workspace page carry the same footage, Sora type, navy ground and gold-to-blue glass. It replaced the original "Clinical Editorial" direction (11 Dec 2026). The current source of truth is [`docs/DESIGN_SYSTEM.md`](../../DESIGN_SYSTEM.md).
 
 ## 7. Safety and compliance requirements
 - Clinical notes are immutable after signing; amendments keep the original text, a reason, the author and a timestamp.

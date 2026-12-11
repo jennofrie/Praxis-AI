@@ -1,6 +1,6 @@
 # Roadmap
 
-The living plan for Praxis. Tick items here as they land. The design rationale is in [`superpowers/specs/2026-12-10-praxis-v2-design.md`](superpowers/specs/2026-12-10-praxis-v2-design.md); the task-level plan is in [`superpowers/plans/2026-12-10-praxis-v2.md`](superpowers/plans/2026-12-10-praxis-v2.md).
+The living plan for Praxis. Tick items here as they land. The product rationale is in [`superpowers/specs/2026-12-10-praxis-v2-design.md`](superpowers/specs/2026-12-10-praxis-v2-design.md), and what shipped in each phase is in [`CHANGELOG.md`](../CHANGELOG.md). The v2 task-level plan was retired once every phase was done.
 
 Each phase ends on a **gate**: `npm run check` is green, the phase's E2E specs pass, and the flows have been reviewed in a real browser. The next phase starts only after its gate.
 

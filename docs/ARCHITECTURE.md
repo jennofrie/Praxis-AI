@@ -50,4 +50,4 @@ sequenceDiagram
 
 ## Security headers
 
-Set in `next.config.ts`: CSP (self-only connect; inline scripts for the theme bootstrap and Next runtime), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, and HSTS in production.
+Set in `next.config.ts`: CSP (self-only connect; inline scripts for the Next runtime; `img-src` and `media-src` also allow the two Motionsites CDN hosts that serve the landing and sign-in footage), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, and HSTS in production.

@@ -21,7 +21,7 @@ Before changing behaviour, read `docs/ROADMAP.md` (phase status) and the doc for
 - Local stack: `npm run db:up && npm run db:migrate && npm run db:seed`, then `npm run dev`. The demo login is printed by the seed.
 - Phase gate before every commit that changes code: `npm run check` (typecheck, lint, unit, db and build). Run `npm run test:e2e` when a user flow changed. Report anything skipped.
 - Each feature change also updates its doc and a line in `CHANGELOG.md`. `docs/ROADMAP.md` is the living plan; tick work there, never in a new file.
-- Design work uses the tokens in `src/app/globals.css` and the primitives in `src/components/ui/`. Use semantic token classes (`bg-surface`, `text-ink-2`), never raw hex.
+- Design work follows `docs/DESIGN_SYSTEM.md` (Motionsites NEURAL): the tokens and glass recipes in `src/app/globals.css` and the primitives in `src/components/ui/`. Use semantic token classes (`bg-surface`, `text-ink-2`, `border-hair`), never raw hex. The landing page is built to the NEURAL spec in `src/app/neural.css`, scoped under `.neural`; change its locked coordinates only deliberately.
 - Keep edits surgical and state your assumptions. When requirements are ambiguous, name the interpretations before choosing.
 - Never inspect, print or commit `.env*`, credentials or real participant data.
 
